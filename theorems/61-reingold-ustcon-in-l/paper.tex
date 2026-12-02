@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps and the Zig-Zag Product}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, 100\% constructive, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib, zero \texttt{Classical.choice}) formalization of the rotation-map, graph-squaring, and Reingold--Vadhan--Wigderson zig-zag product algebra underlying Omer Reingold's proof of $\mathrm{USTCON} \in \mathbf{L}$ (STOC 2005 / JACM 2008, 2009 G\"odel Prize).
+\end{abstract}
+
+\section{Historical Context}
+Reingold, Vadhan, and Wigderson (2000/2002) introduced the zig-zag graph product $G \mathbin{\textcircled{z}} H$, and Omer Reingold (2005/2008) iterated graph squaring and zig-zag products via local rotation maps to prove $\mathbf{SL} = \mathbf{L}$ ($\mathrm{USTCON} \in \mathbf{L}$).
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/61-reingold-ustcon-in-l/Theorem.lean} under \texttt{ComplexityTheory.ReingoldUSTCON}.
+
+\begin{theorem}[Involution Symmetry of Squaring and Zig-Zag (\texttt{rotSquare\_invol}, \texttt{zigZag\_invol})]
+For any involutive rotation graphs $G$ and $H$, both the graph square $G^2$ and the zig-zag product $G \mathbin{\textcircled{z}} H$ have exact involutive rotation maps.
+\end{theorem}
+
+\begin{theorem}[Connectivity Preservation and Log-Space Recursion (\texttt{zigZag\_reach\_implies\_orig\_reach}, \texttt{orig\_adj\_lifts\_to\_zigZag}, \texttt{reingold\_stack\_space\_linear})]
+Walks in $G \mathbin{\textcircled{z}} H$ project to walks in $G$, edges in $G$ lift to zig-zag edges, and $k$ nested recursion levels store $(k + 1) \cdot c = O(\log n)$ bits of port labels.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice} across all seven theorems.
+
+\end{document}

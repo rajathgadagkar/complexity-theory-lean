@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Raz's Parallel Repetition Framework and the Fortnow--Feige--Lov\'asz Counterexample}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, 100\% constructive, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib, zero \texttt{Classical.choice}) formalization of two-prover one-round games, parallel repetition completeness, the Fortnow--Feige--Lov\'asz non-multiplicativity counterexample ($\mathrm{val}(G_{\mathrm{FFL}}) \le 1/2$ yet $\mathrm{val}(G_{\mathrm{FFL}}^{\otimes 2}) \ge 1/2 > 1/4$), and Raz's exponential decay recurrence.
+\end{abstract}
+
+\section{Historical Context}
+Fortnow (1989) and Feige (1991) demonstrated that parallel repetition of two-prover games does not naively multiply game values. Ran Raz (STOC 1995 / SIAM J.\ Comput.\ 1998) proved that parallel repetition nevertheless yields exponential decay $\mathrm{val}(G^{\otimes k}) \le (1 - \gamma)^k$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/60-raz-parallel-repetition-core/Theorem.lean} under \texttt{ComplexityTheory.RazParallelRepetition}.
+
+\begin{theorem}[Fortnow--Feige--Lov\'asz Counterexample (\texttt{ffl\_single\_game\_le\_half}, \texttt{ffl\_parallel\_game\_eq\_half})]
+Every deterministic strategy pair $(f, g)$ wins at most $2$ out of $4$ questions in $G_{\mathrm{FFL}}$ ($\mathrm{val} \le 1/2$), yet the explicit correlated strategy $(\mathrm{fflParAlice}, \mathrm{fflParBob})$ wins $8$ out of $16$ questions in $G_{\mathrm{FFL}}^{\otimes 2}$ ($\mathrm{val} \ge 1/2 > 1/4$, verified by pure kernel \texttt{rfl} with zero axioms).
+\end{theorem}
+
+\begin{theorem}[Exponential Decay Recurrence (\texttt{raz\_exponential\_decay})]
+Whenever each unconditioned parallel-repetition coordinate contracts winning probability by $(q - p)/q$, after $k$ rounds $\mathrm{wins}(k) \cdot q^k \le (q - p)^k \cdot \mathrm{wins}(0)$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice} across all four theorems.
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$)}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, 100\% constructive, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib, zero \texttt{Classical.choice}) formalization of the logical and quantitative core of Ryan Williams's algorithms-to-lower-bounds theorem (STOC 2010 / CCC 2011 / JACM 2014). We formalize succinct witness verification via Circuit-UNSAT, speedup budget arithmetic, and the proof that any nontrivial $o(2^n)$-time $\mathcal{C}$-SAT algorithm implies $\mathbf{NEXP} \not\subseteq \mathcal{C}$ (in particular $\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$).
+\end{abstract}
+
+\section{Historical Context}
+Ryan Williams (2010/2011/2014) broke the two-decade $\mathbf{ACC}^0$ lower-bound barrier by establishing that nontrivial Circuit-SAT algorithms beating $2^n$ brute force yield superpolynomial circuit lower bounds against $\mathbf{NEXP}$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/59-williams-nexp-not-in-acc0/Theorem.lean} under \texttt{ComplexityTheory.WilliamsACC0}.
+
+\begin{lemma}[Succinct Witness to Circuit-UNSAT (\texttt{succinct\_witness\_unsat\_iff}, \texttt{fastSAT\_verifies\_succinct\_witness})]
+A succinct witness circuit $W$ passes a local verifier on all $N$ positions iff the negated error circuit $y \mapsto \neg\,\mathrm{check}(W(y), y)$ is unsatisfiable.
+\end{lemma}
+
+\begin{theorem}[Algorithms Imply Lower Bounds (\texttt{williams\_algo\_implies\_lower\_bound}, \texttt{williams\_nexp\_not\_in\_acc0})]
+In any \texttt{WilliamsSystem}, the existence of a nontrivial $o(2^n)$-time $\mathcal{C}$-SAT algorithm implies $\neg(\mathbf{NEXP} \subseteq \mathcal{C})$ (proved with zero axioms).
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice} across all five theorems.
+
+\end{document}

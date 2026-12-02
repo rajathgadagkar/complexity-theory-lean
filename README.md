@@ -64,6 +64,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 56 | **Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$)** (Adleman 1978) | [`Theorem.lean`](theorems/56-adlemans-theorem-bpp-ppoly/Theorem.lean) | [`proof.md`](theorems/56-adlemans-theorem-bpp-ppoly/proof.md) | [`audit.md`](theorems/56-adlemans-theorem-bpp-ppoly/audit.md) | [`paper.tex`](theorems/56-adlemans-theorem-bpp-ppoly/paper.tex) · [`paper.pdf`](theorems/56-adlemans-theorem-bpp-ppoly/paper.pdf) |
 | 57 | **The Aaronson–Wigderson Algebrization Barrier** (Aaronson–Wigderson 2008/2009) | [`Theorem.lean`](theorems/57-aaronson-wigderson-algebrization/Theorem.lean) | [`proof.md`](theorems/57-aaronson-wigderson-algebrization/proof.md) | [`audit.md`](theorems/57-aaronson-wigderson-algebrization/audit.md) | [`paper.tex`](theorems/57-aaronson-wigderson-algebrization/paper.tex) · [`paper.pdf`](theorems/57-aaronson-wigderson-algebrization/paper.pdf) |
 | 58 | **Dinur's PCP Gap Amplification Theorem** (Dinur 2006/2007) | [`Theorem.lean`](theorems/58-dinur-pcp-gap-amplification/Theorem.lean) | [`proof.md`](theorems/58-dinur-pcp-gap-amplification/proof.md) | [`audit.md`](theorems/58-dinur-pcp-gap-amplification/audit.md) | [`paper.tex`](theorems/58-dinur-pcp-gap-amplification/paper.tex) · [`paper.pdf`](theorems/58-dinur-pcp-gap-amplification/paper.pdf) |
+| 59 | **Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$: Algorithms to Lower Bounds)** (Williams 2010/2011/2014) | [`Theorem.lean`](theorems/59-williams-nexp-not-in-acc0/Theorem.lean) | [`proof.md`](theorems/59-williams-nexp-not-in-acc0/proof.md) | [`audit.md`](theorems/59-williams-nexp-not-in-acc0/audit.md) | [`paper.tex`](theorems/59-williams-nexp-not-in-acc0/paper.tex) · [`paper.pdf`](theorems/59-williams-nexp-not-in-acc0/paper.pdf) |
+| 60 | **Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample** (Fortnow 1989, Feige 1991, Raz 1995/1998) | [`Theorem.lean`](theorems/60-raz-parallel-repetition-core/Theorem.lean) | [`proof.md`](theorems/60-raz-parallel-repetition-core/proof.md) | [`audit.md`](theorems/60-raz-parallel-repetition-core/audit.md) | [`paper.tex`](theorems/60-raz-parallel-repetition-core/paper.tex) · [`paper.pdf`](theorems/60-raz-parallel-repetition-core/paper.pdf) |
+| 61 | **Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product** (RVW 2000, Reingold 2005/2008) | [`Theorem.lean`](theorems/61-reingold-ustcon-in-l/Theorem.lean) | [`proof.md`](theorems/61-reingold-ustcon-in-l/proof.md) | [`audit.md`](theorems/61-reingold-ustcon-in-l/audit.md) | [`paper.tex`](theorems/61-reingold-ustcon-in-l/paper.tex) · [`paper.pdf`](theorems/61-reingold-ustcon-in-l/paper.pdf) |
+| 62 | **Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$** (Gill 1977, Valiant 1979) | [`Theorem.lean`](theorems/62-toda-valiant-counting-classes/Theorem.lean) | [`proof.md`](theorems/62-toda-valiant-counting-classes/proof.md) | [`audit.md`](theorems/62-toda-valiant-counting-classes/audit.md) | [`paper.tex`](theorems/62-toda-valiant-counting-classes/paper.tex) · [`paper.pdf`](theorems/62-toda-valiant-counting-classes/paper.pdf) |
 
 ---
 
@@ -576,11 +580,45 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `dinur_round_invariant`, `dinur_log_rounds_constant_gap`, & `dinur_poly_size_bound`: Exact $2^k$ amplification invariant proving $\lfloor \log_2 m \rfloor + 1$ rounds reach constant gap $p / q$ with exact polynomial size $\le 2^c \cdot m^{c + 1}$.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 5 theorems (`dinur_completeness_preserved` uses **zero axioms**; remaining 4 use `[propext, Quot.sound]`).
 
+### 59. Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$: Algorithms to Lower Bounds)
+- **Directory:** [`theorems/59-williams-nexp-not-in-acc0/`](theorems/59-williams-nexp-not-in-acc0/)
+- **Historical Context:** Ryan Williams (STOC 2010 / CCC 2011 / JACM 2014) broke the two-decade $\mathbf{ACC}^0$ lower-bound barrier by proving that any nontrivial $o(2^n)$-time $\mathcal{C}$-SAT algorithm implies $\mathbf{NEXP} \not\subseteq \mathcal{C}$.
+- **Formalized Statements:**
+  - `succinct_witness_unsat_iff` & `fastSAT_verifies_succinct_witness`: Exact reduction of succinct witness verification to Circuit-UNSAT.
+  - `williams_algo_implies_lower_bound`, `williams_nexp_not_in_acc0`, & `williams_savings_beat_overhead`: Speedup budget arithmetic and proof that fast $\mathcal{C}$-SAT implies $\neg(\mathbf{NEXP} \subseteq \mathcal{C})$.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 5 theorems (main lower-bound theorems use **zero axioms**; remaining 3 use `[propext]`).
+
+### 60. Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample
+- **Directory:** [`theorems/60-raz-parallel-repetition-core/`](theorems/60-raz-parallel-repetition-core/)
+- **Historical Context:** Fortnow (1989) and Feige (1991) proved that two-prover parallel repetition is non-multiplicative; Ran Raz (STOC 1995 / SIAM J. Comput. 1998) proved that it nevertheless decays exponentially as $(1 - \gamma)^k$.
+- **Formalized Statements:**
+  - `parRep2_completeness`: Product strategies preserve value $1$ under parallel repetition.
+  - `ffl_single_game_le_half` & `ffl_parallel_game_eq_half`: Exact Fortnow–Feige–Lovász counterexample proving $\mathrm{val}(G_{\mathrm{FFL}}) \le 1/2$ over all 256 strategies yet $\mathrm{val}(G_{\mathrm{FFL}}^{\otimes 2}) \ge 8/16 = 1/2 > 1/4$.
+  - `raz_exponential_decay`: Exact integer exponential decay recurrence `wins k * q^k ≤ (q - p)^k * wins 0`.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`ffl_parallel_game_eq_half` verified by pure kernel `rfl` with **zero axioms**).
+
+### 61. Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product
+- **Directory:** [`theorems/61-reingold-ustcon-in-l/`](theorems/61-reingold-ustcon-in-l/)
+- **Historical Context:** Reingold, Vadhan, and Wigderson (2000/2002) introduced the zig-zag product $G \text{ ⓩ } H$, and Omer Reingold (STOC 2005 / JACM 2008, 2009 Gödel Prize) iterated graph squaring and zig-zag products to prove $\mathrm{USTCON} \in \mathbf{L}$ ($\mathbf{SL} = \mathbf{L}$).
+- **Formalized Statements:**
+  - `rotAdj_symm`, `rotSquare_invol`, & `zigZag_invol`: Exact involution symmetry of regular rotation maps, graph squaring $G^2$, and the 3-step RVW zig-zag product $G \text{ ⓩ } H$.
+  - `rotSquare_adj_implies_reach`, `zigZag_reach_implies_orig_reach`, `orig_adj_lifts_to_zigZag`, & `reingold_stack_space_linear`: Exact connectivity preservation and $(k + 1) \cdot c = O(\log n)$ recursion stack space.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 7 theorems (`rotAdj_symm` uses **zero axioms**; involution and reachability theorems use `[propext]`).
+
+### 62. Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$
+- **Directory:** [`theorems/62-toda-valiant-counting-classes/`](theorems/62-toda-valiant-counting-classes/)
+- **Historical Context:** John Gill (1977) introduced $\mathbf{PP}$ and proved $\mathbf{PP} = \mathbf{coPP}$ and $\mathbf{PP} \subseteq \mathbf{PSPACE}$; Leslie Valiant (1979) introduced $\sharp\mathbf{P}$.
+- **Formalized Statements:**
+  - `sharpp_closed_add` & `sharpp_closed_mul`: Exact addition and multiplication closure of $\sharp\mathbf{P}$ via disjoint-union and Cartesian-product witness spaces.
+  - `pp_strict_majority_complement` & `pp_closed_complement`: Tie-free odd-domain padding proving $\mathbf{PP} = \mathbf{coPP}$.
+  - `streamingCount_eq_countAcc` & `pp_streaming_decider_correct`: Exact $O(m)$-space streaming witness counter proving $\mathbf{PP} \subseteq \mathbf{PSPACE}$.
+- **Proof Architecture & Axioms:** `sharpp_closed_add`, `streamingCount_eq_countAcc`, and `pp_streaming_decider_correct` use `[propext]` only; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **58/58** roadmap theorems (Phase 1: 34/34 + Phase 2: 24/24) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **62/62** roadmap theorems (Phase 1: 34/34 + Phase 2: 28/28) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -650,6 +688,10 @@ All **58/58** roadmap theorems (Phase 1: 34/34 + Phase 2: 24/24) are formalized 
 - [x] Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$) (`56-adlemans-theorem-bpp-ppoly`)
 - [x] The Aaronson–Wigderson Algebrization Barrier (`57-aaronson-wigderson-algebrization`)
 - [x] Dinur's PCP Gap Amplification Theorem (`58-dinur-pcp-gap-amplification`)
+- [x] Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$: Algorithms to Lower Bounds) (`59-williams-nexp-not-in-acc0`)
+- [x] Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample (`60-raz-parallel-repetition-core`)
+- [x] Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product (`61-reingold-ustcon-in-l`)
+- [x] Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$ (`62-toda-valiant-counting-classes`)
 
 ---
 

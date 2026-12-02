@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Counting Complexity: Closure of $\sharp\mathbf{P}$, $\mathbf{PP} = \mathbf{coPP}$, and $\mathbf{PP} \subseteq \mathbf{PSPACE}$}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the foundational closure and space-inclusion theorems of counting complexity (Gill 1977; Valiant 1979): exact closure of $\sharp\mathbf{P}$ under addition and multiplication, tie-free complementation proving $\mathbf{PP} = \mathbf{coPP}$, and an exact $O(m)$-space streaming witness counter proving $\mathbf{PP} \subseteq \mathbf{PSPACE}$.
+\end{abstract}
+
+\section{Historical Context}
+John Gill (1977) introduced $\mathbf{PP}$ and established $\mathbf{PP} = \mathbf{coPP}$ and $\mathbf{PP} \subseteq \mathbf{PSPACE}$; Leslie G.~Valiant (1979) introduced $\sharp\mathbf{P}$, whose closure under addition and multiplication underpins the Counting Hierarchy and Toda's Theorem.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/62-toda-valiant-counting-classes/Theorem.lean} under \texttt{ComplexityTheory.CountingClasses}.
+
+\begin{theorem}[$\sharp\mathbf{P}$ Closure (\texttt{sharpp\_closed\_add}, \texttt{sharpp\_closed\_mul})]
+Disjoint-union and Cartesian-product verifiers satisfy $\mathrm{count}(V_1 \oplus V_2) = \mathrm{count}(V_1) + \mathrm{count}(V_2)$ and $\mathrm{count}(V_1 \times V_2) = \mathrm{count}(V_1) \cdot \mathrm{count}(V_2)$.
+\end{theorem}
+
+\begin{theorem}[$\mathbf{PP} = \mathbf{coPP}$ and $\mathbf{PP} \subseteq \mathbf{PSPACE}$ (\texttt{pp\_closed\_complement}, \texttt{pp\_streaming\_decider\_correct})]
+Padding any even witness space of size $2M$ with one dummy rejecting branch eliminates ties so bit-flipping decides the exact complement language; iterating over $\{0, \dots, 2^m - 1\}$ with a single accumulator decides $\mathbf{PP}$ in $O(m)$ space.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}
