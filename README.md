@@ -12,6 +12,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 04 | **Savitch's Midpoint Reachability Recursion & $\mathbf{PSPACE} = \mathbf{NPSPACE}$** (Savitch 1970) | [`Theorem.lean`](theorems/04-savitch-midpoint-reachability/Theorem.lean) | [`proof.md`](theorems/04-savitch-midpoint-reachability/proof.md) | [`audit.md`](theorems/04-savitch-midpoint-reachability/audit.md) | [`paper.tex`](theorems/04-savitch-midpoint-reachability/paper.tex) · [`paper.pdf`](theorems/04-savitch-midpoint-reachability/paper.pdf) |
 | 05 | **The Schwartz–Zippel Lemma** (DeMillo–Lipton 1978, Zippel 1979, Schwartz 1980) | [`Theorem.lean`](theorems/05-schwartz-zippel-lemma/Theorem.lean) | [`proof.md`](theorems/05-schwartz-zippel-lemma/proof.md) | [`audit.md`](theorems/05-schwartz-zippel-lemma/audit.md) | [`paper.tex`](theorems/05-schwartz-zippel-lemma/paper.tex) · [`paper.pdf`](theorems/05-schwartz-zippel-lemma/paper.pdf) |
 | 06 | **Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$** (Yao 1979) | [`Theorem.lean`](theorems/06-communication-complexity-fooling-sets/Theorem.lean) | [`proof.md`](theorems/06-communication-complexity-fooling-sets/proof.md) | [`audit.md`](theorems/06-communication-complexity-fooling-sets/audit.md) | [`paper.tex`](theorems/06-communication-complexity-fooling-sets/paper.tex) · [`paper.pdf`](theorems/06-communication-complexity-fooling-sets/paper.pdf) |
+| 07 | **Deterministic Time Hierarchy Theorem & $\mathbf{P} \subsetneq \mathbf{EXP}$** (Hartmanis–Stearns 1965, Hennie–Stearns 1966) | [`Theorem.lean`](theorems/07-time-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/07-time-hierarchy-theorem/proof.md) | [`audit.md`](theorems/07-time-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/07-time-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/07-time-hierarchy-theorem/paper.pdf) |
+| 08 | **Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$** (Stearns–Hartmanis–Lewis 1965) | [`Theorem.lean`](theorems/08-space-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/08-space-hierarchy-theorem/proof.md) | [`audit.md`](theorems/08-space-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/08-space-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/08-space-hierarchy-theorem/paper.pdf) |
+| 09 | **Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)** (Ladner 1975) | [`Theorem.lean`](theorems/09-ladners-theorem/Theorem.lean) | [`proof.md`](theorems/09-ladners-theorem/proof.md) | [`audit.md`](theorems/09-ladners-theorem/audit.md) | [`paper.tex`](theorems/09-ladners-theorem/paper.tex) · [`paper.pdf`](theorems/09-ladners-theorem/paper.pdf) |
+| 10 | **Immerman–Szelepcsényi Theorem (Inductive Counting & $\mathbf{NL} = \mathbf{coNL}$)** (Immerman 1988, Szelepcsényi 1988) | [`Theorem.lean`](theorems/10-immerman-szelepcsenyi-nl-conl/Theorem.lean) | [`proof.md`](theorems/10-immerman-szelepcsenyi-nl-conl/proof.md) | [`audit.md`](theorems/10-immerman-szelepcsenyi-nl-conl/audit.md) | [`paper.tex`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.tex) · [`paper.pdf`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.pdf) |
 
 ## Formalization Roadmap
 
@@ -22,11 +26,11 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] 2-SAT Implication Graph Characterization (`02-2sat-implication-graph`)
 - [x] Vertex Cover–Independent Set Duality & $\mathrm{SAT} \le_p \mathrm{INDSET} / \mathrm{VERTEXCOVER}$ (`03-sat-indset-vertexcover-reductions`)
 - [x] Savitch's Midpoint Reachability & $\mathbf{PSPACE} = \mathbf{NPSPACE}$ (`04-savitch-midpoint-reachability`)
-- [ ] Deterministic Time Hierarchy Theorem ($\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$, $\mathbf{P} \subsetneq \mathbf{EXP}$)
-- [ ] Space Hierarchy Theorem ($\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$)
+- [x] Deterministic Time Hierarchy Theorem ($\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$, $\mathbf{P} \subsetneq \mathbf{EXP}$) (`07-time-hierarchy-theorem`)
+- [x] Space Hierarchy Theorem ($\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$, $\mathbf{L} \subsetneq \mathbf{PSPACE}$) (`08-space-hierarchy-theorem`)
 - [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
-- [ ] Ladner's Theorem ($\mathbf{P} \neq \mathbf{NP} \implies \mathbf{NPI} \neq \emptyset$ via delayed diagonalization)
-- [ ] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting)
+- [x] Ladner's Theorem ($\mathbf{P} \neq \mathbf{NP} \implies \mathbf{NPI} \neq \emptyset$ via delayed diagonalization) (`09-ladners-theorem`)
+- [x] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting) (`10-immerman-szelepcsenyi-nl-conl`)
 - [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
 - [ ] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles)
 - [ ] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$)

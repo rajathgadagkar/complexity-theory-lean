@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{The Deterministic Time Hierarchy Theorem and $\mathbf{P} \subsetneq \mathbf{EXP}$:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency, constructive Lean 4 formalization of the Deterministic Time Hierarchy Theorem (Hartmanis--Stearns 1965, Hennie--Stearns 1966) and its corollaries $\mathbf{DTIME}(n^a) \subsetneq \mathbf{DTIME}(n^b)$ ($a < b$) and $\mathbf{P} \subsetneq \mathbf{EXP}$. All asymptotic inequalities over $\mathbb{N}$ are proved from first principles without invoking classical choice.
+\end{abstract}
+
+\section{Historical Background}
+Hartmanis and Stearns (1965) established the first Time Hierarchy Theorem by replacing the nonexistent halting oracle in Turing's diagonalization with a clocked universal simulator. Hennie and Stearns (1966) reduced universal simulation overhead to $O(T \log T)$, yielding the tight separation condition $f(n)\log f(n) = o(g(n))$.
+
+\section{Main Results}
+\begin{theorem}[Deterministic Time Hierarchy Theorem]
+Let $f, g : \mathbb{N} \to \mathbb{N}$ with $g$ time-constructible and $f(n)(\log_2(f(n)) + 1) = o(g(n))$. Then
+\[
+  \mathbf{DTIME}(f(n)) \subsetneq \mathbf{DTIME}(g(n)).
+\]
+\end{theorem}
+
+\begin{corollary}
+For all $a < b$, $\mathbf{DTIME}(n^a) \subsetneq \mathbf{DTIME}(n^b)$. Moreover, $\mathbf{P} \subseteq \mathbf{DTIME}(2^n) \subsetneq \mathbf{DTIME}(2^{2n}) \subseteq \mathbf{EXP}$, hence $\mathbf{P} \subsetneq \mathbf{EXP}$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, zero \texttt{sorry}, and only the axioms \texttt{propext} and \texttt{Quot.sound}.
+
+\end{document}

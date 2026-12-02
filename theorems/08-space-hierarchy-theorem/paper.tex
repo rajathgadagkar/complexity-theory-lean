@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{The Space Hierarchy Theorem and $\mathbf{L} \subsetneq \mathbf{PSPACE}$:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Deterministic Space Hierarchy Theorem (Stearns--Hartmanis--Lewis, 1965) in pure Lean 4, proving $\mathbf{DSPACE}(f(n)) \subsetneq \mathbf{DSPACE}(g(n))$ whenever $g$ is space-constructible and $f(n) = o(g(n))$, together with its corollaries $\mathbf{DSPACE}(n^a) \subsetneq \mathbf{DSPACE}(n^b)$ ($a < b$) and $\mathbf{L} \subsetneq \mathbf{PSPACE}$.
+\end{abstract}
+
+\section{Historical Background}
+Stearns, Hartmanis, and Lewis (1965) showed that deterministic memory forms a strict hierarchy without any logarithmic gap: because a universal simulator can pack any fixed machine's work tapes into a constant-factor wider alphabet (and detect infinite loops with a $2^{O(g(n))}$ binary counter in $O(g(n))$ cells), $f(n) = o(g(n))$ suffices for strict separation.
+
+\section{Main Results}
+\begin{theorem}[Space Hierarchy Theorem]
+If $g : \mathbb{N} \to \mathbb{N}$ is space-constructible and $f(n) = o(g(n))$, then
+\[
+  \mathbf{DSPACE}(f(n)) \subsetneq \mathbf{DSPACE}(g(n)).
+\]
+\end{theorem}
+
+\begin{corollary}
+For all $a < b$, $\mathbf{DSPACE}(n^a) \subsetneq \mathbf{DSPACE}(n^b)$. Furthermore, since $\log_2 n + 1 = o(n)$, $\mathbf{L} \subsetneq \mathbf{DSPACE}(n) \subseteq \mathbf{PSPACE}$, hence $\mathbf{L} \subsetneq \mathbf{PSPACE}$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, zero \texttt{sorry}, and only \texttt{propext} and \texttt{Quot.sound}.
+
+\end{document}

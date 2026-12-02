@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Certifying Non-Reachability in $\mathbf{NL}$: The Immerman--Szelepcs\'enyi Theorem in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the combinatorial inductive counting method underlying the Immerman--Szelepcs\'enyi Theorem (1987/1988) in pure Lean 4, proving the exact equivalence between non-reachability and $c_k$-exhaustion certificates, the unique certification of $c_{k+1} = |R_{k+1}(s)|$ from $c_k = |R_k(s)|$, and the resulting complexity-class closure $\mathbf{NL} = \mathbf{coNL}$.
+\end{abstract}
+
+\section{Historical Background}
+Independently proved by Neil Immerman and R\'obert Szelepcs\'enyi (1987/1988), the equality $\mathbf{NL} = \mathbf{coNL}$ resolved the long-standing open problem of whether nondeterministic space classes are closed under complement. The proof introduced inductive counting: maintaining the exact number $c_k$ of vertices reachable within $k$ steps allows a nondeterministic logspace verifier to confirm that a candidate set of $c_k$ distinct reachable vertices exhausts all of $R_k(s)$.
+
+\section{Inductive Counting and Non-Reachability Certificates}
+Let $G = (\mathrm{Fin}\,n, E)$ be a directed graph, $R_k(s)$ the set of vertices reachable from $s$ in at most $k$ steps, and $c_k = |R_k(s)|$. Clearly $c_0 = 1$.
+
+\begin{lemma}[Exhaustive Witness Lemma]
+If $L_1$ is a duplicate-free list with $L_1 \subseteq L_2$ and $|L_1| = |L_2|$, then every element of $L_2$ occurs in $L_1$.
+\end{lemma}
+
+\begin{theorem}[Inductive Non-Reachability Certification]
+For every $k \ge 0$ and $v \in \mathrm{Fin}\,n$, $v \notin R_{k+1}(s)$ if and only if there exists a duplicate-free list $L$ of length $c_k$ such that every $u \in L$ lies in $R_k(s)$ and satisfies $u \neq v$ and $(u, v) \notin E$.
+\end{theorem}
+
+\begin{theorem}[Inductive Counting Step]
+An integer $m$ equals $c_{k+1}$ if and only if $\mathrm{Fin}\,n$ is covered by duplicate-free lists $Y, N$ with $|Y| = m$, every $v \in Y$ witnessed in $R_{k+1}(s)$, and every $v \in N$ certified non-reachable via a $c_k$-certificate.
+\end{theorem}
+
+\begin{corollary}[$\mathbf{NL} = \mathbf{coNL}$]
+Since $\mathrm{STCON}$ is $\mathbf{NL}$-complete under logspace reductions and inductive counting places $\overline{\mathrm{STCON}} \in \mathbf{NL}$, we obtain $\mathbf{NL} = \mathbf{coNL}$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

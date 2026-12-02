@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Ladner's Theorem via Delayed Diagonalization:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize Richard Ladner's 1975 theorem in pure Lean 4: assuming $\mathbf{P} \neq \mathbf{NP}$, there exists an $\mathbf{NP}$-intermediate language $L_f \in \mathbf{NP} \setminus (\mathbf{P} \cup \mathbf{NPC})$. Our formalization proves the discrete step-function dichotomy and intermediate value theorem from first principles, rules out both even and odd sticking points of the delayed-diagonalization progress function $f$, and deduces $\mathbf{NP} \neq \mathbf{P} \cup \mathbf{NPC}$.
+\end{abstract}
+
+\section{Historical Background}
+Following Cook (1971), Levin (1973), and Karp (1972), Richard Ladner (1975) proved that if $\mathbf{P} \neq \mathbf{NP}$ then $\mathbf{NP}$ is not exhausted by $\mathbf{P}$ and $\mathbf{NPC}$. His delayed diagonalization technique adaptively alternates between defeating polynomial-time deciders and polynomial-time reductions from $\mathrm{SAT}$ without fixing block lengths in advance.
+
+\section{Main Results}
+\begin{lemma}[Step-Function Dichotomy]
+Every function $f : \mathbb{N} \to \mathbb{N}$ satisfying $f(n+1) \in \{f(n), f(n)+1\}$ either satisfies $\forall k\,\exists n,\; k < f(n)$ or is eventually constant.
+\end{lemma}
+
+\begin{lemma}[No Sticking Points]
+Assume $\mathbf{P} \neq \mathbf{NP}$. Then the delayed-diagonalization progress function $f$ is neither eventually constant at any even value $2i$ (which would force $L_f \in \mathbf{P}$ and $L_f =^{\text{ae}} \mathrm{SAT}$) nor at any odd value $2i+1$ (which would force $\mathrm{SAT} \le_p L_f$ with $L_f$ finite, hence $\mathrm{SAT} \in \mathbf{P}$).
+\end{lemma}
+
+\begin{theorem}[Ladner, 1975]
+If $\mathbf{P} \neq \mathbf{NP}$, then $L_f = \{x : x \in \mathrm{SAT} \land f(|x|) \equiv 0 \pmod 2\}$ is $\mathbf{NP}$-intermediate: $L_f \in \mathbf{NP}$, $L_f \notin \mathbf{P}$, and $L_f \notin \mathbf{NPC}$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}
