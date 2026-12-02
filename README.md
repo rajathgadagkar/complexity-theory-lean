@@ -72,6 +72,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 64 | **Yao's XOR Lemma (Hardness Amplification from Hardcore Sets)** (Yao 1982, GNW 1995, Impagliazzo 1995) | [`Theorem.lean`](theorems/64-yaos-xor-lemma/Theorem.lean) | [`proof.md`](theorems/64-yaos-xor-lemma/proof.md) | [`audit.md`](theorems/64-yaos-xor-lemma/audit.md) | [`paper.tex`](theorems/64-yaos-xor-lemma/paper.tex) · [`paper.pdf`](theorems/64-yaos-xor-lemma/paper.pdf) |
 | 65 | **Ambainis's Quantum Adversary Bound** (Ambainis 2000/2002) | [`Theorem.lean`](theorems/65-ambainis-quantum-adversary/Theorem.lean) | [`proof.md`](theorems/65-ambainis-quantum-adversary/proof.md) | [`audit.md`](theorems/65-ambainis-quantum-adversary/audit.md) | [`paper.tex`](theorems/65-ambainis-quantum-adversary/paper.tex) · [`paper.pdf`](theorems/65-ambainis-quantum-adversary/paper.pdf) |
 | 66 | **Sipser–Spielman Expander Codes (Linear-Time Decoding)** (Sipser–Spielman 1996) | [`Theorem.lean`](theorems/66-sipser-spielman-expander-codes/Theorem.lean) | [`proof.md`](theorems/66-sipser-spielman-expander-codes/proof.md) | [`audit.md`](theorems/66-sipser-spielman-expander-codes/audit.md) | [`paper.tex`](theorems/66-sipser-spielman-expander-codes/paper.tex) · [`paper.pdf`](theorems/66-sipser-spielman-expander-codes/paper.pdf) |
+| 67 | **Rice's Theorem (Undecidability of Non-Trivial Semantic Properties)** (Rice 1953) | [`Theorem.lean`](theorems/67-rices-theorem/Theorem.lean) | [`proof.md`](theorems/67-rices-theorem/proof.md) | [`audit.md`](theorems/67-rices-theorem/audit.md) | [`paper.tex`](theorems/67-rices-theorem/paper.tex) · [`paper.pdf`](theorems/67-rices-theorem/paper.pdf) |
+| 68 | **Spira's Formula Depth Balancing Theorem ($O(\log L)$ Depth)** (Spira 1971) | [`Theorem.lean`](theorems/68-spira-formula-balancing/Theorem.lean) | [`proof.md`](theorems/68-spira-formula-balancing/proof.md) | [`audit.md`](theorems/68-spira-formula-balancing/audit.md) | [`paper.tex`](theorems/68-spira-formula-balancing/paper.tex) · [`paper.pdf`](theorems/68-spira-formula-balancing/paper.pdf) |
+| 69 | **Nisan's Space-Bounded PRG ($\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$)** (Nisan 1990) | [`Theorem.lean`](theorems/69-nisan-space-prg/Theorem.lean) | [`proof.md`](theorems/69-nisan-space-prg/proof.md) | [`audit.md`](theorems/69-nisan-space-prg/audit.md) | [`paper.tex`](theorems/69-nisan-space-prg/paper.tex) · [`paper.pdf`](theorems/69-nisan-space-prg/paper.pdf) |
+| 70 | **Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability** (Håstad 1997/2001) | [`Theorem.lean`](theorems/70-hastad-3bit-pcp-max3sat/Theorem.lean) | [`proof.md`](theorems/70-hastad-3bit-pcp-max3sat/proof.md) | [`audit.md`](theorems/70-hastad-3bit-pcp-max3sat/audit.md) | [`paper.tex`](theorems/70-hastad-3bit-pcp-max3sat/paper.tex) · [`paper.pdf`](theorems/70-hastad-3bit-pcp-max3sat/paper.pdf) |
 
 ---
 
@@ -650,11 +654,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `exists_majority_unsat_var`, `flip_strictly_decreases_syndrome`, & `sipser_spielman_decoding`: Majority-unsatisfied variable pigeonhole, strict syndrome decrease, and $O(n)$-step decoding convergence.
 - **Proof Architecture & Axioms:** `unique_neighbor_expansion`, `expander_code_min_distance`, `flip_strictly_decreases_syndrome`, and `sipser_spielman_decoding` use `[propext, Quot.sound]`; `exists_majority_unsat_var` uses `[propext, Classical.choice, Quot.sound]`.
 
+### 67. Rice's Theorem (Undecidability of Non-Trivial Semantic Properties)
+- **Directory:** [`theorems/67-rices-theorem/`](theorems/67-rices-theorem/)
+- **Historical Context:** Henry Gordon Rice (1953) generalized Turing's Halting Theorem by proving that every nontrivial extensional property of partial computable functions is undecidable.
+- **Formalized Statements:**
+  - `rices_theorem`: Any nontrivial semantic property $P$ over a computability model with undecidable halting and effective $s$-$m$-$n$ composition (`gate`) is undecidable.
+  - `emptiness_undecidable` & `eq_program_undecidable`: Undecidability of language emptiness and semantic program equivalence.
+- **Proof Architecture & Axioms:** Halting reduction via `gate c x c₀` / `gate c x c₁` case-splitting on `P M.bot`. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 68. Spira's Formula Depth Balancing Theorem
+- **Directory:** [`theorems/68-spira-formula-balancing/`](theorems/68-spira-formula-balancing/)
+- **Historical Context:** Philip M. Spira (1971) proved that every Boolean formula of leaf-size $L$ can be transformed into an equivalent De Morgan formula of depth $O(\log L)$, showing polynomial-size formulas characterize $\mathbf{NC}^1$.
+- **Formalized Statements:**
+  - `ctx_eval_mux` & `findSep_bounds`: 1-hole context multiplexer decomposition and heavy-subtree separator guaranteeing $|G| \le \mathrm{limit}$ and $\mathrm{limit} + 1 \le 2|G|$.
+  - `spira_depth_balancing`: Every formula of size $\le \mathrm{spiraCap}(k) \approx 2(3/2)^k$ has an equivalent formula of depth $\le 3k + 2$.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`[propext]` and `[propext, Quot.sound]`).
+
+### 69. Nisan's Space-Bounded PRG ($\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$)
+- **Directory:** [`theorems/69-nisan-space-prg/`](theorems/69-nisan-space-prg/)
+- **Historical Context:** Noam Nisan (1990/1992) constructed an explicit $O(\log^2 n)$-seed pseudorandom generator via recursive pairwise-independent hash composition, proving $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$.
+- **Formalized Statements:**
+  - `nisanPRG_length` & `nisanPRG_succ`: Recursive generator $G_{k+1}(x, h :: hs) = G_k(x, hs) \mathbin{\Vert} G_k(h(x), hs)$ producing $2^k$ blocks.
+  - `nisan_doubling_error`, `nisan_bpl_error_bound`, & `nisanSeedBits_eq`: Exact $(2^k - 1)\delta$ error bound, $1/6$ $\mathbf{BPL}$ error control, and $(k+1)s = O(\log^2 n)$ seed-space bound.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`nisanPRG_succ` uses **zero axioms**; remaining 4 use `[propext, Quot.sound]`).
+
+### 70. Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability
+- **Directory:** [`theorems/70-hastad-3bit-pcp-max3sat/`](theorems/70-hastad-3bit-pcp-max3sat/)
+- **Historical Context:** Johan Håstad (STOC 1997 / JACM 2001, 2011 Gödel Prize) used the Long Code 3-bit PCP to prove optimal $7/8 + \varepsilon$ inapproximability for Max-3SAT.
+- **Formalized Statements:**
+  - `longCode_completeness` & `random_3sat_seven_eighths`: Perfect 3-query parity completeness for Long Code dictators and exact $7/8$ satisfiability of every 3-literal clause.
+  - `linEq4Clauses_spec`, `total3SATClauses_eq`, & `hastad_max3sat_seven_eighths_gap`: Exact 4-clause 3LIN-to-3SAT gadget and $(4m - \varepsilon)$ vs. $(\frac{7}{8}(4m) + \varepsilon)$ gap.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`random_3sat_seven_eighths` and `linEq4Clauses_spec` use **zero axioms**; remaining 3 use `[propext, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
 
-All **66/66** roadmap theorems (Phase 1: 34/34 + Phase 2: 32/32) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **70/70** roadmap theorems (Phase 1: 34/34 + Phase 2: 36/36) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -732,6 +768,10 @@ All **66/66** roadmap theorems (Phase 1: 34/34 + Phase 2: 32/32) are formalized 
 - [x] Yao's XOR Lemma — Hardness Amplification from Hardcore Sets (`64-yaos-xor-lemma`)
 - [x] Ambainis's Quantum Adversary Bound (`65-ambainis-quantum-adversary`)
 - [x] Sipser–Spielman Expander Codes — Linear-Time Decoding (`66-sipser-spielman-expander-codes`)
+- [x] Rice's Theorem — Undecidability of Non-Trivial Semantic Properties (`67-rices-theorem`)
+- [x] Spira's Formula Depth Balancing Theorem (`68-spira-formula-balancing`)
+- [x] Nisan's Space-Bounded PRG — $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$ (`69-nisan-space-prg`)
+- [x] Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
 
 ---
 

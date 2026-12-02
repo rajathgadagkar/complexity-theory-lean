@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Nisan's Space-Bounded PRG}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the recursive construction, error-accumulation recurrence, and $O(\log^2 n)$ seed-space bound of Noam Nisan's pseudorandom generator for space-bounded computation ($\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$, STOC 1990).
+\end{abstract}
+
+\section{Historical Context}
+In 1990, Noam Nisan constructed an explicit pseudorandom generator stretching $O(\log^2 n)$ bits to $n^{O(1)}$ bits that fools polynomial-width branching programs, yielding $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/69-nisan-space-prg/Theorem.lean} under \texttt{ComplexityTheory.NisanPRG}.
+
+\begin{lemma}[Recursive Generator and Block Length (\texttt{nisanPRG\_succ}, \texttt{nisanPRG\_length})]
+Defining $G_0(x) = [x]$ and $G_{k+1}(x, h :: hs) = G_k(x, hs) \mathbin{\Vert} G_k(h(x), hs)$, the generator produces exactly $2^k$ blocks from $k$ hash keys.
+\end{lemma}
+
+\begin{theorem}[Error Accumulation and $\mathbf{BPL}$ Seed Bound (\texttt{nisan\_doubling\_error}, \texttt{nisan\_bpl\_error\_bound}, \texttt{nisanSeedBits\_eq})]
+If $\mathrm{err}(0) = 0$ and $\mathrm{err}(k+1) \le 2\,\mathrm{err}(k) + \delta$, then $\mathrm{err}(k) \le (2^k - 1)\delta$. Choosing $s = O(\log n)$ hash bits so that $6 \cdot 2^k \delta \le D$ keeps total error $\le D/6$ using $(k+1)s = O(\log^2 n)$ bits of space.
+\end{theorem}
+
+\section{Machine Verification}
+Verified constructively in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only \texttt{propext} and \texttt{Quot.sound}.
+
+\end{document}
