@@ -101,6 +101,11 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 93 | **Grädel's Theorem ($\mathbf{NL} = \mathbf{SO}\text{-Krom}$)** (Grädel 1991/1992) | [`Theorem.lean`](theorems/93-gradels-theorem-nl-so-krom/Theorem.lean) | [`proof.md`](theorems/93-gradels-theorem-nl-so-krom/proof.md) | [`audit.md`](theorems/93-gradels-theorem-nl-so-krom/audit.md) | [`paper.tex`](theorems/93-gradels-theorem-nl-so-krom/paper.tex) · [`paper.pdf`](theorems/93-gradels-theorem-nl-so-krom/paper.pdf) |
 | 94 | **The First-Order 0–1 Law on Random Graphs** (Glebskii et al. 1969, Fagin 1976) | [`Theorem.lean`](theorems/94-fo-zero-one-law-random-graphs/Theorem.lean) | [`proof.md`](theorems/94-fo-zero-one-law-random-graphs/proof.md) | [`audit.md`](theorems/94-fo-zero-one-law-random-graphs/audit.md) | [`paper.tex`](theorems/94-fo-zero-one-law-random-graphs/paper.tex) · [`paper.pdf`](theorems/94-fo-zero-one-law-random-graphs/paper.pdf) |
 | 95 | **The Pumping Lemma (Regular & CFG) and Ogden's Lemma** (Rabin–Scott 1959, BPS 1961, Ogden 1968) | [`Theorem.lean`](theorems/95-pumping-and-ogdens-lemmas/Theorem.lean) | [`proof.md`](theorems/95-pumping-and-ogdens-lemmas/proof.md) | [`audit.md`](theorems/95-pumping-and-ogdens-lemmas/audit.md) | [`paper.tex`](theorems/95-pumping-and-ogdens-lemmas/paper.tex) · [`paper.pdf`](theorems/95-pumping-and-ogdens-lemmas/paper.pdf) |
+| 96 | **The CYK Algorithm and Parikh's Theorem** (Cocke–Younger–Kasami 1967, Parikh 1966) | [`Theorem.lean`](theorems/96-cyk-and-parikhs-theorem/Theorem.lean) | [`proof.md`](theorems/96-cyk-and-parikhs-theorem/proof.md) | [`audit.md`](theorems/96-cyk-and-parikhs-theorem/audit.md) | [`paper.tex`](theorems/96-cyk-and-parikhs-theorem/paper.tex) · [`paper.pdf`](theorems/96-cyk-and-parikhs-theorem/paper.pdf) |
+| 97 | **Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$** (Karp 1972, GJS 1976) | [`Theorem.lean`](theorems/97-karp-3sat-3col-hamcycle/Theorem.lean) | [`proof.md`](theorems/97-karp-3sat-3col-hamcycle/proof.md) | [`audit.md`](theorems/97-karp-3sat-3col-hamcycle/audit.md) | [`paper.tex`](theorems/97-karp-3sat-3col-hamcycle/paper.tex) · [`paper.pdf`](theorems/97-karp-3sat-3col-hamcycle/paper.pdf) |
+| 98 | **Black–White Pebbling Games and Time–Space Tradeoffs** (Cook 1974, PTC 1977, GLT 1980) | [`Theorem.lean`](theorems/98-black-white-pebbling-tradeoffs/Theorem.lean) | [`proof.md`](theorems/98-black-white-pebbling-tradeoffs/proof.md) | [`audit.md`](theorems/98-black-white-pebbling-tradeoffs/audit.md) | [`paper.tex`](theorems/98-black-white-pebbling-tradeoffs/paper.tex) · [`paper.pdf`](theorems/98-black-white-pebbling-tradeoffs/paper.pdf) |
+| 99 | **Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification** (Chor–Goldreich 1989, Cohen–Wigderson 1989) | [`Theorem.lean`](theorems/99-pairwise-hitting-chebyshev/Theorem.lean) | [`proof.md`](theorems/99-pairwise-hitting-chebyshev/proof.md) | [`audit.md`](theorems/99-pairwise-hitting-chebyshev/audit.md) | [`paper.tex`](theorems/99-pairwise-hitting-chebyshev/paper.tex) · [`paper.pdf`](theorems/99-pairwise-hitting-chebyshev/paper.pdf) |
+| 100 | **Gödel's Speedup Theorem** (Gödel 1936) | [`Theorem.lean`](theorems/100-godels-speedup-theorem/Theorem.lean) | [`proof.md`](theorems/100-godels-speedup-theorem/proof.md) | [`audit.md`](theorems/100-godels-speedup-theorem/audit.md) | [`paper.tex`](theorems/100-godels-speedup-theorem/paper.tex) · [`paper.pdf`](theorems/100-godels-speedup-theorem/paper.pdf) |
 
 ---
 
@@ -910,11 +915,51 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `cfg_ogden_lemma` & `cfg_pumping_lemma`: Marked-position branch-chain pumping in CNF grammars and its all-marked CFG corollary.
 - **Proof Architecture & Axioms:** `regular_pumping_lemma` uses `[propext, Quot.sound]`; `cfg_ogden_lemma` and `cfg_pumping_lemma` use `[propext, Classical.choice, Quot.sound]`.
 
+### 96. The CYK Algorithm and Parikh's Theorem
+- **Directory:** [`theorems/96-cyk-and-parikhs-theorem/`](theorems/96-cyk-and-parikhs-theorem/)
+- **Historical Context:** Cocke–Younger–Kasami (1965/1967) gave the $O(n^3 |G|)$ DP membership algorithm for CNF grammars; Rohit Parikh (1966) proved that every context-free language has a semilinear Parikh image.
+- **Formalized Statements:**
+  - `cykTable_iff_derives` & `cyk_decides`: Soundness and completeness of CNF CYK dynamic programming.
+  - `parikh_linear_pump_realizable` & `parikh_semilinear_decomp`: Core-tree / pump-cycle decomposition and semilinear Parikh image theorem.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 97. Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$
+- **Directory:** [`theorems/97-karp-3sat-3col-hamcycle/`](theorems/97-karp-3sat-3col-hamcycle/)
+- **Historical Context:** Richard Karp (1972) and Garey–Johnson–Stockmeyer (1976) established canonical $\mathbf{NP}$-completeness reductions from $\mathrm{3SAT}$ to 3-Colorability and Directed Hamiltonian Cycle.
+- **Formalized Statements:**
+  - `threeSat_iff_threeCol`: Exact bidirectional equivalence between $\mathrm{3SAT}$ and 3-colorability of the $(3 + 2n + 6m)$-vertex OR-gadget graph.
+  - `threeSat_hamCycle_tour_complete`: Completeness of the assignment-induced row-and-clause tour in $D_{\mathrm{HAM}}(\varphi)$.
+- **Proof Architecture & Axioms:** `threeSat_iff_threeCol` uses `[propext, Quot.sound]`; `threeSat_hamCycle_tour_complete` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 98. Black–White Pebbling Games and Time–Space Tradeoffs
+- **Directory:** [`theorems/98-black-white-pebbling-tradeoffs/`](theorems/98-black-white-pebbling-tradeoffs/)
+- **Historical Context:** Cook (1974), Paul–Tarjan–Celoni (1977), and Gilbert–Lengauer–Tarjan (1980) established pebbling lower bounds and time–space tradeoffs on DAGs.
+- **Formalized Statements:**
+  - `allPos_length` & `tree_black_pebble_lower_bound`: $2^{h+1} - 1$ tree size and $h + 1$ simultaneous black pebble lower bound on complete binary trees.
+  - `validBlackMove_count_le_succ` & `pebble_time_ge_space`: Single-step pebble bound and time lower bound.
+- **Proof Architecture & Axioms:** `allPos_length` and `validBlackMove_count_le_succ` use `[propext, Quot.sound]`; `tree_black_pebble_lower_bound` and `pebble_time_ge_space` use `[propext, Classical.choice, Quot.sound]`.
+
+### 99. Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification
+- **Directory:** [`theorems/99-pairwise-hitting-chebyshev/`](theorems/99-pairwise-hitting-chebyshev/)
+- **Historical Context:** Chor–Goldreich (1989) and Cohen–Wigderson (1989) showed that pairwise-independent samplers amplify $\mathbf{RP}$ error to $\le 1/k$ using $O(\log M)$ random bits via Chebyshev's inequality.
+- **Formalized Statements:**
+  - `pairwise_first_moment`, `pairwise_second_moment`, & `pairwise_chebyshev_bound`: Exact integer moments and Chebyshev variance identity.
+  - `rp_pairwise_amplification`: $\mathrm{missCount} \cdot k \le |H|$ when $|A| \ge M / 2$.
+- **Proof Architecture & Axioms:** Moments and Chebyshev variance use `[propext, Quot.sound]`; `rp_pairwise_amplification` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 100. Gödel's Speedup Theorem
+- **Directory:** [`theorems/100-godels-speedup-theorem/`](theorems/100-godels-speedup-theorem/)
+- **Historical Context:** Kurt Gödel (1936) proved that passing to a stronger formal system $T'$ yields unboundedly shorter proofs for infinitely many theorems already provable in $T$.
+- **Formalized Statements:**
+  - `provableWithin_iff_searchWithin`: Bounded proof-search decidability.
+  - `godels_speedup_theorem` & `godels_infinite_speedup`: Unbounded and infinitely-often proof-length speedup between $T'$ and $T$.
+- **Proof Architecture & Axioms:** `provableWithin_iff_searchWithin` uses `[propext, Quot.sound]`; speedup theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **95/95** roadmap theorems (Phase 1: 34/34 + Phase 2: 61/61) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **100/100** roadmap theorems (Phase 1: 34/34 + Phase 2: 66/66) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -1021,6 +1066,11 @@ All **95/95** roadmap theorems (Phase 1: 34/34 + Phase 2: 61/61) are formalized 
 - [x] Grädel's Theorem — $\mathbf{NL} = \mathbf{SO}\text{-Krom}$ (`93-gradels-theorem-nl-so-krom`)
 - [x] The First-Order 0–1 Law on Random Graphs (`94-fo-zero-one-law-random-graphs`)
 - [x] The Pumping Lemma (Regular & CFG) and Ogden's Lemma (`95-pumping-and-ogdens-lemmas`)
+- [x] The CYK Algorithm and Parikh's Theorem (`96-cyk-and-parikhs-theorem`)
+- [x] Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$ (`97-karp-3sat-3col-hamcycle`)
+- [x] Black–White Pebbling Games and Time–Space Tradeoffs (`98-black-white-pebbling-tradeoffs`)
+- [x] Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification (`99-pairwise-hitting-chebyshev`)
+- [x] Gödel's Speedup Theorem (`100-godels-speedup-theorem`)
 
 ---
 

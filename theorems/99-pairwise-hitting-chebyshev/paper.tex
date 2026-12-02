@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Pairwise-Independent Hitting Sets, Chebyshev's Inequality, and $\mathbf{RP}$ Amplification:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Chor--Goldreich / Cohen--Wigderson pairwise-independent hitting-set amplification theorem for $\mathbf{RP}$ via Chebyshev's inequality.
+\end{abstract}
+
+\section{Exact Moments and Chebyshev's Identity}
+\begin{theorem}[Exact Variance Identity]
+For any pairwise-independent family $H$ of $k$-point samplers over $[M]$ and any subset $A \subseteq [M]$, the hit count $X_A(h) = |\{i \in [k] : h(i) \in A\}|$ satisfies
+\[
+  \sum_{h \in H} \bigl(M X_A(h) - k |A|\bigr)^2 = |H| \cdot k \cdot |A| \cdot (M - |A|).
+\]
+\end{theorem}
+
+\section{$\mathbf{RP}$ Amplification}
+\begin{theorem}[Pairwise-Independent Hitting Bound]
+If $|A| \ge M / 2$ and $k \ge 1$, then at most $|H| / k$ samplers $h \in H$ miss $A$ completely ($X_A(h) = 0$).
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/99-pairwise-hitting-chebyshev/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$ Reductions:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Karp's canonical $\mathbf{NP}$-completeness reductions from $\mathrm{3SAT}$ to 3-Colorability ($\mathrm{3COL}$) and Directed Hamiltonian Cycle ($\mathrm{HAMCYCLE}$).
+\end{abstract}
+
+\section{$\mathrm{3SAT} \le_p \mathrm{3COL}$}
+\begin{theorem}[Karp / Garey--Johnson--Stockmeyer]
+Given any 3-CNF formula $\varphi$ with $n$ variables and $m$ clauses, the $(3 + 2n + 6m)$-vertex gadget graph $G_{\mathrm{3COL}}(\varphi)$ is properly 3-colorable if and only if $\varphi$ is satisfiable.
+\end{theorem}
+
+\section{$\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$}
+\begin{theorem}[Karp $\mathrm{HAMCYCLE}$ Completeness]
+Every satisfying assignment $\alpha$ of $\varphi$ induces a clause-witnessed traversal \texttt{mkRowTour} that visits all $n(3m + 2) + m$ vertices of the directed gadget graph $D_{\mathrm{HAM}}(\varphi)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/97-karp-3sat-3col-hamcycle/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

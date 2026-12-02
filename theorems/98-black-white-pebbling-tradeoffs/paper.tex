@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Black--White Pebbling Games and Time--Space Tradeoffs:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of black pebbling space lower bounds on complete binary trees and single-step time--space bounds.
+\end{abstract}
+
+\section{Binary Tree Pebbling Lower Bound}
+\begin{theorem}[Black Pebbling Space Lower Bound]
+Every valid black pebbling trace on a complete binary tree $T_h$ of height $h$ starting from an empty configuration and placing a pebble on the root must reach a configuration containing at least $h + 1$ black pebbles simultaneously.
+\end{theorem}
+
+\section{Single-Step and Time Bounds}
+\begin{theorem}[Time--Space Bound]
+Each valid black pebbling move adds at most one pebble to the graph, so any trace starting empty has at most $i$ pebbles at step $i$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/98-black-white-pebbling-tradeoffs/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

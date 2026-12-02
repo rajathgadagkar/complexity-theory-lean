@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{The CYK Algorithm and Parikh's Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Cocke--Younger--Kasami (CYK) dynamic-programming membership algorithm for Chomsky Normal Form grammars and Parikh's Theorem on the semilinearity of context-free Parikh images.
+\end{abstract}
+
+\section{CYK Dynamic Programming}
+\begin{theorem}[CYK Soundness and Completeness]
+For every Chomsky Normal Form grammar $G$ and nonempty word $w$, the DP table entry $(i, k)$ contains nonterminal $A$ if and only if $A$ derives the substring $w[i .. i+k)$. Consequently, \texttt{cyk\_decides} decides $w \in L(G)$.
+\end{theorem}
+
+\section{Parikh's Theorem}
+\begin{theorem}[Semilinear Decomposition]
+Every context-free derivation tree decomposes into a bounded-height core tree together with a finite multiset of simple pump cycles over the same nonterminal set $S$. Conversely, any nonnegative linear combination of pump cycles can be spliced into the core tree, proving that the Parikh image $\Psi(L(G))$ is a finite union of linear sets.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/96-cyk-and-parikhs-theorem/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

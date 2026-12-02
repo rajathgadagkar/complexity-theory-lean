@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{G\"odel's Speedup Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Kurt G\"odel's 1936 Proof-Length Speedup Theorem, establishing unbounded and infinitely-often proof-length compression when passing from a formal system $T$ to a stronger extension $T'$.
+\end{abstract}
+
+\section{Bounded Proof Search and Speedup}
+\begin{theorem}[G\"odel 1936]
+For any computable speedup function $g : \mathbb{N} \to \mathbb{N}$, if $T'$ extends $T$ with soundness reflection and undecidable provability relative to $g$, then there exists a sentence $\varphi$ provable in both $T$ and $T'$ such that every $T$-proof of $\varphi$ has length strictly greater than $g(k')$, where $k'$ is the $T'$-proof length of $\varphi$.
+\end{theorem}
+
+\begin{theorem}[Infinite Speedup]
+For every bound $N$ and computable speedup function $g$, there exist arbitrarily large witnesses $\varphi$ achieving the $g$-speedup between $T'$ and $T$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/100-godels-speedup-theorem/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}
