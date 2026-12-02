@@ -56,6 +56,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 48 | **Low-Degree Testing & Local Self-Correction** (Rubinfeld–Sudan 1996, Arora–Sudan 1997) | [`Theorem.lean`](theorems/48-low-degree-testing-rubinfeld-sudan/Theorem.lean) | [`proof.md`](theorems/48-low-degree-testing-rubinfeld-sudan/proof.md) | [`audit.md`](theorems/48-low-degree-testing-rubinfeld-sudan/audit.md) | [`paper.tex`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.tex) · [`paper.pdf`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.pdf) |
 | 49 | **Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation** (Valiant 1979, Ben-Dor–Halevi 1993) | [`Theorem.lean`](theorems/49-valiant-permanent-sharpp/Theorem.lean) | [`proof.md`](theorems/49-valiant-permanent-sharpp/proof.md) | [`audit.md`](theorems/49-valiant-permanent-sharpp/audit.md) | [`paper.tex`](theorems/49-valiant-permanent-sharpp/paper.tex) · [`paper.pdf`](theorems/49-valiant-permanent-sharpp/paper.pdf) |
 | 50 | **Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification** (Impagliazzo 1995, Yao 1982) | [`Theorem.lean`](theorems/50-impagliazzo-hardcore-lemma/Theorem.lean) | [`proof.md`](theorems/50-impagliazzo-hardcore-lemma/proof.md) | [`audit.md`](theorems/50-impagliazzo-hardcore-lemma/audit.md) | [`paper.tex`](theorems/50-impagliazzo-hardcore-lemma/paper.tex) · [`paper.pdf`](theorems/50-impagliazzo-hardcore-lemma/paper.pdf) |
+| 51 | **The Borodin–Trakhtenbrot Gap Theorem** (Trakhtenbrot 1964, Borodin 1972) | [`Theorem.lean`](theorems/51-borodin-trakhtenbrot-gap-theorem/Theorem.lean) | [`proof.md`](theorems/51-borodin-trakhtenbrot-gap-theorem/proof.md) | [`audit.md`](theorems/51-borodin-trakhtenbrot-gap-theorem/audit.md) | [`paper.tex`](theorems/51-borodin-trakhtenbrot-gap-theorem/paper.tex) · [`paper.pdf`](theorems/51-borodin-trakhtenbrot-gap-theorem/paper.pdf) |
+| 52 | **Blum's Speedup Theorem** (Blum 1967) | [`Theorem.lean`](theorems/52-blum-speedup-theorem/Theorem.lean) | [`proof.md`](theorems/52-blum-speedup-theorem/proof.md) | [`audit.md`](theorems/52-blum-speedup-theorem/audit.md) | [`paper.tex`](theorems/52-blum-speedup-theorem/paper.tex) · [`paper.pdf`](theorems/52-blum-speedup-theorem/paper.pdf) |
+| 53 | **The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Odd Primes)** (Razborov 1987, Smolensky 1987) | [`Theorem.lean`](theorems/53-razborov-smolensky-modq-ac0p/Theorem.lean) | [`proof.md`](theorems/53-razborov-smolensky-modq-ac0p/proof.md) | [`audit.md`](theorems/53-razborov-smolensky-modq-ac0p/audit.md) | [`paper.tex`](theorems/53-razborov-smolensky-modq-ac0p/paper.tex) · [`paper.pdf`](theorems/53-razborov-smolensky-modq-ac0p/paper.pdf) |
+| 54 | **The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Boppana–Håstad–Zachos 1987, Schöning 1988) | [`Theorem.lean`](theorems/54-boppana-hastad-zachos-gi-ph/Theorem.lean) | [`proof.md`](theorems/54-boppana-hastad-zachos-gi-ph/proof.md) | [`audit.md`](theorems/54-boppana-hastad-zachos-gi-ph/audit.md) | [`paper.tex`](theorems/54-boppana-hastad-zachos-gi-ph/paper.tex) · [`paper.pdf`](theorems/54-boppana-hastad-zachos-gi-ph/paper.pdf) |
 
 ---
 
@@ -504,11 +508,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `hardcore_miss_decay`: Exact integer $(1 - \delta)^k$ decay bound on missing $H$ across $k$ independent samples.
 - **Proof Architecture & Axioms:** `hardcore_miss_decay` uses `[propext]`; `maj_err_implies_corr_nonpos` uses `[propext, Quot.sound]`; majority/hardcore theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 51. The Borodin–Trakhtenbrot Gap Theorem
+- **Directory:** [`theorems/51-borodin-trakhtenbrot-gap-theorem/`](theorems/51-borodin-trakhtenbrot-gap-theorem/)
+- **Historical Context:** Boris A. Trakhtenbrot (1964) and Allan Borodin (1972) proved that without time-constructibility, arbitrarily huge complexity gaps exist: for any blowup $g(k) \ge k$, some bound $t(n)$ satisfies $\mathbf{DTIME}(t) = \mathbf{DTIME}(g \circ t)$.
+- **Formalized Statements:**
+  - `gapCand_disjoint`, `pigeonhole_nat`, & `exists_empty_gap_interval`: Disjoint iterated blowup intervals and Pigeonhole proof that at least one of $n + 1$ intervals misses all $n$ machines $i < n$.
+  - `borodin_trakhtenbrot_gap` & `dtime_gap_collapse`: Computable gap bound `gapTime sys g` proving $\mathbf{DTIME}(\mathrm{gapTime}(g)) = \mathbf{DTIME}(g \circ \mathrm{gapTime}(g))$.
+- **Proof Architecture & Axioms:** `gapCand_disjoint` uses `[propext, Quot.sound]`; Pigeonhole and collapse theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 52. Blum's Speedup Theorem
+- **Directory:** [`theorems/52-blum-speedup-theorem/`](theorems/52-blum-speedup-theorem/)
+- **Historical Context:** Manuel Blum (JACM 1967, 1995 Turing Award) formulated the machine-independent Blum complexity axioms and proved that for any speedup function $r$, there exists a computable function with no optimal algorithm.
+- **Formalized Statements:**
+  - `H_speedup_step` & `blum_cancel_at_most_once`: Iterative speedup tower $r(H(r, i+1, n)) < H(r, i, n)$ and unique priority cancellation.
+  - `blum_diag_lower_bound` & `blum_speedup_theorem`: Every program $i$ computing `blumDiag` exceeds $H(r, i, n)$ a.e. and is beaten by a faster program $j$ with $r(\Phi_j(n)) < \Phi_i(n)$ a.e.
+- **Proof Architecture & Axioms:** `H_speedup_step` uses `[propext, Quot.sound]`; cancellation and speedup theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 53. The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime $p$)
+- **Directory:** [`theorems/53-razborov-smolensky-modq-ac0p/`](theorems/53-razborov-smolensky-modq-ac0p/)
+- **Historical Context:** Alexander Razborov (1987) and Roman Smolensky (1987) extended the polynomial method to arbitrary prime fields $\mathbb{F}_p$, separating $\mathrm{MOD}_q$ from $\mathbf{AC}^0[p]$ for distinct primes $p \neq q$.
+- **Formalized Statements:**
+  - `or_random_subset_nonvanishing`: Over any `OddFinField F`, at least $2^{m - 1}$ random subsets $R \subseteq [m]$ give $\sum_{i \in R} x_i \neq 0$ for any nonzero $x \in \{0, 1\}^m$.
+  - `monom_eq_parity_mul_compl`, `evalMPoly_polyMul`, & `smolensky_prime_degree_reduction`: Sign-hypercube complement identity, XOR multilinear multiplication, and $\lfloor n/2 \rfloor + d$ degree collapse over every odd-characteristic field.
+- **Proof Architecture & Axioms:** `monom_eq_parity_mul_compl` uses `[propext]`; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 54. The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)
+- **Directory:** [`theorems/54-boppana-hastad-zachos-gi-ph/`](theorems/54-boppana-hastad-zachos-gi-ph/)
+- **Historical Context:** Ravi Boppana, Johan Håstad, and Stathis Zachos (1987) proved $\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$, showing via $\mathrm{GNI} \in \mathbf{AM}$ (Theorem 33) that Graph Isomorphism is not $\mathbf{NP}$-complete unless $\mathbf{PH}$ collapses (Schöning 1988).
+- **Formalized Statements:**
+  - `bhz_shared_coin_completeness`, `bhz_shared_coin_soundness`, & `bhz_pi2_to_coam`: Exact integer shared-coin union bound placing $\mathbf{\Pi_2^p} \subseteq \mathbf{coAM}$.
+  - `ph_collapse_of_pi2_subset_sigma2`, `boppana_hastad_zachos`, & `gi_not_np_complete_unless_ph_collapses`: Full $\mathbf{PH} = \mathbf{\Sigma_2^p}$ collapse and Graph Isomorphism non-completeness corollary.
+- **Proof Architecture & Axioms:** `bhz_shared_coin_soundness` uses `[propext, Quot.sound]`; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **50/50** roadmap theorems (Phase 1: 34/34 + Phase 2: 16/16) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **54/54** roadmap theorems (Phase 1: 34/34 + Phase 2: 20/20) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -570,6 +606,10 @@ All **50/50** roadmap theorems (Phase 1: 34/34 + Phase 2: 16/16) are formalized 
 - [x] Low-Degree Testing & Local Self-Correction — Rubinfeld–Sudan (`48-low-degree-testing-rubinfeld-sudan`)
 - [x] Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation (`49-valiant-permanent-sharpp`)
 - [x] Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification (`50-impagliazzo-hardcore-lemma`)
+- [x] The Borodin–Trakhtenbrot Gap Theorem (`51-borodin-trakhtenbrot-gap-theorem`)
+- [x] Blum's Speedup Theorem (`52-blum-speedup-theorem`)
+- [x] The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime $p$) (`53-razborov-smolensky-modq-ac0p`)
+- [x] The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`54-boppana-hastad-zachos-gi-ph`)
 
 ---
 

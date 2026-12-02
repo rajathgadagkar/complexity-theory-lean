@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Borodin--Trakhtenbrot Gap Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Borodin--Trakhtenbrot Gap Theorem (1964/1972). For any blowup function $g : \mathbb{N} \to \mathbb{N}$ satisfying $k \le g(k)$, we construct a computable time bound $t(n) = \mathrm{gapTime}(g, n)$ via iterated disjoint intervals and the finite Pigeonhole Principle, proving $\mathbf{DTIME}(t) = \mathbf{DTIME}(g \circ t)$.
+\end{abstract}
+
+\section{Historical Context}
+Boris A.~Trakhtenbrot (1964) and Allan Borodin (1972) proved the Gap Theorem, establishing that time-constructibility is essential in the Time Hierarchy Theorem: without it, arbitrarily large complexity gaps exist where multiplying the resource bound by any blowup function $g$ adds no new computable languages.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/51-borodin-trakhtenbrot-gap-theorem/Theorem.lean} under \texttt{ComplexityTheory.GapTheorem}.
+
+\begin{lemma}[Empty Gap Interval (\texttt{exists\_empty\_gap\_interval})]
+Define $c_0 = 1$ and $c_{r + 1} = g(c_r) + 1$. For every $n \in \mathbb{N}$, among the $n + 1$ pairwise-disjoint intervals $(c_r, g(c_r)]$ ($r \le n$), at least one contains no halting time of any machine $i < n$ on input $n$.
+\end{lemma}
+
+\begin{theorem}[Borodin--Trakhtenbrot Gap Collapse (\texttt{borodin\_trakhtenbrot\_gap}, \texttt{dtime\_gap\_collapse})]
+For every blowup function $g : \mathbb{N} \to \mathbb{N}$ with $\forall k,\; k \le g(k)$, every machine $i$ halting within $g(\mathrm{gapTime}(g, n))$ steps for $n > i$ already halts within $\mathrm{gapTime}(g, n)$ steps. Consequently, $\mathbf{DTIME}(\mathrm{gapTime}(g)) = \mathbf{DTIME}(g \circ \mathrm{gapTime}(g))$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

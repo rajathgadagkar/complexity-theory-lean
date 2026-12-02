@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Razborov--Smolensky Theorem over Arbitrary Odd-Characteristic Finite Fields}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the algebraic core of the Razborov--Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for every odd prime $p$, 1987). Over any odd-characteristic finite field \texttt{OddFinField F}, we prove the random-subset $\mathrm{OR}$-gate nonvanishing lemma ($\ge 2^{m - 1}$ nonzero sums), the sign-hypercube complement identity $y_I(x) = \mathrm{PARITY}_n(x) \cdot y_{\overline{I}}(x)$, XOR multilinear multiplication, and Smolensky's $\lfloor n/2 \rfloor + d$ degree-reduction theorem.
+\end{abstract}
+
+\section{Historical Context}
+Alexander A.~Razborov (1987) and Roman Smolensky (1987) introduced the probabilistic polynomial method over finite fields $\mathbb{F}_p$, proving exponential lower bounds for $\mathbf{AC}^0[p]$ circuits computing $\mathrm{MOD}_q$ for distinct primes $p \neq q$ (in particular $\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for every odd prime $p$).
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/53-razborov-smolensky-modq-ac0p/Theorem.lean} under \texttt{ComplexityTheory.RazborovSmolensky}.
+
+\begin{lemma}[Random-Subset $\mathrm{OR}$ Nonvanishing (\texttt{or\_random\_subset\_nonvanishing})]
+Over any \texttt{OddFinField F}, for any nonzero $x \in \{0, 1\}^m$, at least $2^{m - 1}$ subsets $R \subseteq \{0, \dots, m - 1\}$ satisfy $\sum_{i \in R} x_i \neq 0$ in $F$.
+\end{lemma}
+
+\begin{theorem}[Smolensky Degree Reduction (\texttt{monom\_eq\_parity\_mul\_compl}, \texttt{smolensky\_prime\_degree\_reduction})]
+Over any \texttt{OddFinField F}, if a degree-$\le d$ multilinear polynomial $Q$ agrees with $\mathrm{PARITY}_n$ on $S \subseteq \{0, 1\}^n$, then every multilinear polynomial $P$ is equivalent on $S$ to a polynomial $P'$ of degree at most $\lfloor n/2 \rfloor + d$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; \texttt{monom\_eq\_parity\_mul\_compl} uses only \texttt{propext}).
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of Blum's Speedup Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Manuel Blum's Speedup Theorem (JACM 1967). For any monotonic speedup function $r : \mathbb{N} \to \mathbb{N}$, we formalize the priority-cancellation diagonalization \texttt{blumDiag} over an iterative speedup tower $H(r, i, n)$, proving unique cancellation, the almost-everywhere lower bound $\Phi_i(n) > H(r, i, n)$ for every program computing \texttt{blumDiag}, and the non-existence of any optimal algorithm.
+\end{abstract}
+
+\section{Historical Context}
+In 1967, Manuel Blum formulated the machine-independent Blum complexity axioms and proved the Speedup Theorem: for any arbitrarily fast-growing speedup function $r$, there exists a computable $\{0, 1\}$-valued function $f$ such that every program computing $f$ can be sped up by factor $r$ almost everywhere by another program computing $f$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/52-blum-speedup-theorem/Theorem.lean} under \texttt{ComplexityTheory.BlumSpeedup}.
+
+\begin{lemma}[Speedup Tower and Unique Cancellation (\texttt{H\_speedup\_step}, \texttt{blum\_cancel\_at\_most\_once})]
+For $H(r, i, n) = \mathrm{speedupTower}(r, n - i)$, every $i < n$ satisfies $r(H(r, i + 1, n)) < H(r, i, n)$. In the priority-cancellation construction \texttt{blumDiag}, every machine is canceled at most once, and no machine computing \texttt{blumDiag} is ever canceled.
+\end{lemma}
+
+\begin{theorem}[Blum's Speedup Theorem (\texttt{blum\_diag\_lower\_bound}, \texttt{blum\_speedup\_theorem})]
+Every machine $i$ computing \texttt{blumDiag} satisfies $\Phi_i(n) > H(r, i, n)$ for all sufficiently large $n$. Paired with prefix-hardcoded diagonalizers \texttt{prog k} running in cost $\le H(r, k + 1, n)$ a.e., every program $i$ computing \texttt{blumDiag} is beaten by $j = \mathrm{prog}(i)$ with $r(\Phi_j(n)) < \Phi_i(n)$ almost everywhere.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}
