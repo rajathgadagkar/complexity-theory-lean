@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Weak Karp--Lipton Theorem and Lexicographic Self-Reduction for SAT:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a constructive, zero-dependency Lean 4 formalization of the Weak Karp--Lipton Theorem (1980): given any decision oracle $C_n$ for propositional satisfiability on $n$-variable formulas, an explicit $n$-query greedy self-reduction $D_n$ outputs a satisfying assignment for every satisfiable formula---and in fact always produces the lexicographically smallest satisfying assignment.
+\end{abstract}
+
+\section{Historical Background}
+Karp and Lipton (1980) showed that if $\mathbf{NP} \subseteq \mathbf{P/poly}$, then the Polynomial Hierarchy collapses to $\mathbf{\Sigma_2^p}$. The key first step is turning a non-uniform decision circuit family $\{C_n\}$ for $\mathrm{SAT}$ into a polynomial-size search circuit family $\{D_n\}$ via downward self-reducibility, using $n$ adaptive copies of $C_n$.
+
+\section{Main Results}
+\begin{theorem}[Weak Karp--Lipton Correctness]
+Let $\mathrm{decideSAT} : \mathrm{Formula}\,n \to \mathrm{Bool}$ satisfy $\mathrm{decideSAT}(\psi) = \mathrm{true} \iff \mathrm{Satisfiable}(\psi)$. Then for every satisfiable formula $\varphi$, the $n$-query self-reduction $\mathrm{findAssignment}(\mathrm{decideSAT}, \varphi)$ satisfies $\varphi$.
+\end{theorem}
+
+\begin{theorem}[Lexicographic Minimality]
+Under the same hypotheses, $\mathrm{findAssignment}(\mathrm{decideSAT}, \varphi)$ is the lexicographically smallest satisfying assignment of $\varphi$: on the first coordinate $j$ where any satisfying assignment $\gamma$ disagrees with it, $\mathrm{findAssignment}$ outputs $\mathrm{false}$ and $\gamma$ outputs $\mathrm{true}$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, zero \texttt{sorry}, and only the axioms \texttt{propext} and \texttt{Quot.sound}.
+
+\end{document}

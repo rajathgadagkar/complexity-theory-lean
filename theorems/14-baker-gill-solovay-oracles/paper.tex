@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Baker--Gill--Solovay Theorem: Relativizations of $\mathbf{P}$ versus $\mathbf{NP}$ in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize both halves of the Baker--Gill--Solovay Theorem (1975) in pure Lean 4: (i) relative to any $\mathbf{PSPACE}$-complete oracle $A$, $\mathbf{P}^A = \mathbf{NP}^A$; and (ii) via an explicit stage-by-stage diagonalization oracle $B$, the unary witness language $L_B = \{1^n : \exists w \in \{0,1\}^n,\; B(w) = 1\}$ lies in $\mathbf{NP}^B \setminus \mathbf{P}^B$, yielding $\mathbf{P}^B \neq \mathbf{NP}^B$.
+\end{abstract}
+
+\section{Historical Background}
+In 1975, Theodore Baker, John Gill, and Robert Solovay proved that the $\mathbf{P}$ vs.\ $\mathbf{NP}$ question resolves differently relative to different oracles, establishing the relativization barrier: no black-box diagonalization technique that relativizes can settle $\mathbf{P} \stackrel{?}{=} \mathbf{NP}$.
+
+\section{Main Theorems}
+\begin{theorem}[Collapsing Oracle]
+If $A$ is a $\mathbf{PSPACE}$-complete oracle, then $\mathbf{P}^A = \mathbf{NP}^A = \mathbf{PSPACE}$.
+\end{theorem}
+
+\begin{theorem}[Separating Oracle]
+For any enumeration $\{M_i\}_{i \in \mathbb{N}}$ of deterministic polynomial-time oracle machines, there exists an oracle $B : \{0, 1\}^* \to \{0, 1\}$ such that no $M_i^B$ decides $L_B = \{1^n : \exists w \in \{0, 1\}^n,\; B(w) = 1\}$. Since $L_B \in \mathbf{NP}^B$, this yields $\mathbf{P}^B \neq \mathbf{NP}^B$.
+\end{theorem}
+\begin{proof}
+Construct $B$ in stages: at stage $i$, pick $n_i$ exceeding all previously frozen lengths with $n_i^{\deg(M_i)} + \deg(M_i) < 2^{n_i}$, simulate $M_i$ on $1^{n_i}$ using the current partial oracle, freeze all queried lengths, and insert an unqueried string $w^* \in \{0, 1\}^{n_i}$ iff $M_i$ rejects. Because later stages never alter frozen prefixes, oracle locality guarantees $M_i^B(1^{n_i}) \neq L_B(1^{n_i})$ for every $i$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

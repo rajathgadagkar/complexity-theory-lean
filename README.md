@@ -16,6 +16,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 08 | **Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$** (Stearns–Hartmanis–Lewis 1965) | [`Theorem.lean`](theorems/08-space-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/08-space-hierarchy-theorem/proof.md) | [`audit.md`](theorems/08-space-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/08-space-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/08-space-hierarchy-theorem/paper.pdf) |
 | 09 | **Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)** (Ladner 1975) | [`Theorem.lean`](theorems/09-ladners-theorem/Theorem.lean) | [`proof.md`](theorems/09-ladners-theorem/proof.md) | [`audit.md`](theorems/09-ladners-theorem/audit.md) | [`paper.tex`](theorems/09-ladners-theorem/paper.tex) · [`paper.pdf`](theorems/09-ladners-theorem/paper.pdf) |
 | 10 | **Immerman–Szelepcsényi Theorem (Inductive Counting & $\mathbf{NL} = \mathbf{coNL}$)** (Immerman 1988, Szelepcsényi 1988) | [`Theorem.lean`](theorems/10-immerman-szelepcsenyi-nl-conl/Theorem.lean) | [`proof.md`](theorems/10-immerman-szelepcsenyi-nl-conl/proof.md) | [`audit.md`](theorems/10-immerman-szelepcsenyi-nl-conl/audit.md) | [`paper.tex`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.tex) · [`paper.pdf`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.pdf) |
+| 11 | **Shannon's Counting Lower Bound & Circuit Prefix Embedding** (Shannon 1949) | [`Theorem.lean`](theorems/11-shannon-counting-circuit-hierarchy/Theorem.lean) | [`proof.md`](theorems/11-shannon-counting-circuit-hierarchy/proof.md) | [`audit.md`](theorems/11-shannon-counting-circuit-hierarchy/audit.md) | [`paper.tex`](theorems/11-shannon-counting-circuit-hierarchy/paper.tex) · [`paper.pdf`](theorems/11-shannon-counting-circuit-hierarchy/paper.pdf) |
+| 12 | **Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for $\mathrm{SAT}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/12-weak-karp-lipton/Theorem.lean) | [`proof.md`](theorems/12-weak-karp-lipton/proof.md) | [`audit.md`](theorems/12-weak-karp-lipton/audit.md) | [`paper.tex`](theorems/12-weak-karp-lipton/paper.tex) · [`paper.pdf`](theorems/12-weak-karp-lipton/paper.pdf) |
+| 13 | **Karchmer–Wigderson Games (Formula Depth = Communication)** (Karchmer–Wigderson 1988) | [`Theorem.lean`](theorems/13-karchmer-wigderson-games/Theorem.lean) | [`proof.md`](theorems/13-karchmer-wigderson-games/proof.md) | [`audit.md`](theorems/13-karchmer-wigderson-games/audit.md) | [`paper.tex`](theorems/13-karchmer-wigderson-games/paper.tex) · [`paper.pdf`](theorems/13-karchmer-wigderson-games/paper.pdf) |
+| 14 | **Baker–Gill–Solovay Theorem (Relativization of $\mathbf{P}$ vs. $\mathbf{NP}$)** (Baker–Gill–Solovay 1975) | [`Theorem.lean`](theorems/14-baker-gill-solovay-oracles/Theorem.lean) | [`proof.md`](theorems/14-baker-gill-solovay-oracles/proof.md) | [`audit.md`](theorems/14-baker-gill-solovay-oracles/audit.md) | [`paper.tex`](theorems/14-baker-gill-solovay-oracles/paper.tex) · [`paper.pdf`](theorems/14-baker-gill-solovay-oracles/paper.pdf) |
 
 ---
 
@@ -118,6 +122,41 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `not_reachable_iff_cert` & `nl_eq_conl`: Exact non-reachability certification for $\overline{\mathrm{STCON}}$ and the resulting closure $\mathbf{NL} = \mathbf{coNL}$.
 - **Proof Architecture & Axioms:** Proves the exhaustive-witness pigeonhole lemma and both directions of the inductive counting certificates directly on finite digraphs over `Fin n`, then deduces $\mathbf{NL} = \mathbf{coNL}$ from $\mathbf{NL}$-completeness of $\mathrm{STCON}$. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
+### 11. Shannon's Counting Lower Bound & Circuit Prefix Embedding
+- **Directory:** [`theorems/11-shannon-counting-circuit-hierarchy/`](theorems/11-shannon-counting-circuit-hierarchy/)
+- **Historical Context:** In 1949, Claude Shannon proved the first exponential circuit lower bound: almost every Boolean function on $n$ variables requires circuit size $\Omega(2^n / n)$, establishing the stark contrast between counting-based existence proofs and explicit $\mathbf{NP}$ lower bounds.
+- **Formalized Statements:**
+  - `prefix_circuit_size_iff`: For $k \le n$, $g(x_1,\dots,x_n) = f(x_1,\dots,x_k)$ has a fan-in-2 Boolean circuit of size $\le s$ iff $f$ has a circuit of size $\le s$.
+  - `shannon_arithmetic` & `shannon_counting`: For every $n \ge 4$, the total number of fan-in-2 Boolean circuits of size $\le \lfloor 2^n / (8n) \rfloor$ is strictly less than $2^{2^n}$, so some Boolean function $f : (\mathrm{Fin}\,n \to \mathrm{Bool}) \to \mathrm{Bool}$ has no circuit of size $\le \lfloor 2^n / (8n) \rfloor$.
+- **Proof Architecture & Axioms:** Formalizes acyclic fan-in-2 circuit DAGs (`Circuit n s`), lifting/restriction maps, complete enumerations of circuits (`allCircuits`) and truth tables (`allBoolLists`), and pure integer-power counting bounds. Axioms: `[propext, Classical.choice, Quot.sound]` (`prefix_circuit_size_iff` uses only `[propext, Quot.sound]`).
+
+### 12. Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for $\mathrm{SAT}$)
+- **Directory:** [`theorems/12-weak-karp-lipton/`](theorems/12-weak-karp-lipton/)
+- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that $\mathbf{NP} \subseteq \mathbf{P/poly}$ collapses $\mathbf{PH}$ to $\mathbf{\Sigma_2^p}$. The crucial first step is turning a non-uniform decision circuit family $\{C_n\}$ for $\mathrm{SAT}$ into a polynomial-size search circuit family $\{D_n\}$ via downward self-reducibility.
+- **Formalized Statements:**
+  - `Formula.eval_subst`: $(\varphi[x_i := b])(\alpha) = \varphi(\mathrm{update}\,\alpha\,i\,b)$.
+  - `weak_karp_lipton_correct`: Given any sound and complete decision oracle `decideSAT`, the $n$-query greedy self-reduction `findAssignment decideSAT φ` outputs a satisfying assignment for every satisfiable formula $\varphi$.
+  - `weak_karp_lipton_lex_min`: `findAssignment decideSAT φ` outputs the **lexicographically smallest** satisfying assignment of $\varphi$.
+- **Proof Architecture & Axioms:** Proves the loop invariant (`selfReduceAux_inv`) across stages $k = 0, \dots, n$ constructively. Entirely free of `Classical.choice`: depends only on `[propext, Quot.sound]`.
+
+### 13. Karchmer–Wigderson Games (Formula Depth Equals Communication Complexity)
+- **Directory:** [`theorems/13-karchmer-wigderson-games/`](theorems/13-karchmer-wigderson-games/)
+- **Historical Context:** In 1988, Mauricio Karchmer and Avi Wigderson proved that the minimum depth of a fan-in-2 De Morgan formula computing any non-constant Boolean function $f$ is *identically equal* to the deterministic communication complexity of the search relation $\mathrm{KW}_f$ (given $x \in f^{-1}(1)$ and $y \in f^{-1}(0)$, find $i$ with $x_i \neq y_i$).
+- **Formalized Statements:**
+  - `formula_to_kwProtocol`: Every De Morgan formula $F$ computing $f$ yields a KW protocol $P$ solving $\mathrm{KW}_f$ with $P.\mathrm{depth} \le F.\mathrm{depth}$.
+  - `kwProtocol_to_formula`: Every KW protocol $P$ solving $\mathrm{KW}_f$ yields a De Morgan formula $F$ computing $f$ with $F.\mathrm{depth} \le P.\mathrm{depth}$.
+  - `karchmer_wigderson_theorem`: Exact bidirectional depth equivalence for all $d \in \mathbb{N}$.
+- **Proof Architecture & Axioms:** Direct structural induction on `DMFormula n` and `KWProtocol n` (with empty-branch bypass preserving exact depth). Axioms: `[propext, Classical.choice, Quot.sound]` (`formula_to_kwProtocol` uses only `[propext]`).
+
+### 14. The Baker–Gill–Solovay Theorem (Relativization of $\mathbf{P}$ vs. $\mathbf{NP}$)
+- **Directory:** [`theorems/14-baker-gill-solovay-oracles/`](theorems/14-baker-gill-solovay-oracles/)
+- **Historical Context:** In 1975, Theodore Baker, John Gill, and Robert Solovay established the *relativization barrier*: there exist oracles $A$ with $\mathbf{P}^A = \mathbf{NP}^A$ and oracles $B$ with $\mathbf{P}^B \neq \mathbf{NP}^B$, proving that no purely black-box diagonalization technique can settle $\mathbf{P}$ vs. $\mathbf{NP}$.
+- **Formalized Statements:**
+  - `exists_oracle_P_eq_NP`: Relative to any $\mathbf{PSPACE}$-complete oracle $A$, $\mathbf{P}^A = \mathbf{NP}^A = \mathbf{PSPACE}$.
+  - `exists_unqueried_string` & `exists_len_exceeding_poly`: Any query list of size $< 2^n$ misses some $w \in \{0, 1\}^n$, and $n^d + d < 2^n$ for arbitrarily large $n$.
+  - `exists_oracle_P_ne_NP`: For any enumeration of deterministic polynomial-time oracle machines, the stage-diagonalized oracle $B := \mathrm{bgsOracle}(\mathrm{enum})$ defeats every machine on $L_B = \{1^n : \exists w \in \{0, 1\}^n,\; B(w) = \mathrm{true}\} \in \mathbf{NP}^B$.
+- **Proof Architecture & Axioms:** Explicit stage-by-stage oracle construction (`bgsStage`) with frozen-prefix stability and limit oracle `bgsOracle`. `exists_oracle_P_eq_NP` uses **zero axioms**; `exists_oracle_P_ne_NP` uses `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
@@ -135,13 +174,14 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting) (`10-immerman-szelepcsenyi-nl-conl`)
 - [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
 - [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
-- [ ] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles)
+- [x] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles) (`14-baker-gill-solovay-oracles`)
 - [ ] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$)
 - [ ] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets
 
 ### Circuit Complexity & Non-Uniformity
-- [ ] Shannon Counting Lower Bound & Circuit Size Hierarchy ($\mathbf{SIZE}(n^c) \subsetneq \mathbf{SIZE}(n^{c+1})$)
-- [ ] Weak & Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) and $\mathbf{PSPACE} \subseteq \mathbf{P/poly} \implies \mathbf{PSPACE} = \mathbf{\Sigma_2^p}$
+- [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
+- [x] Weak Karp–Lipton Theorem ($\mathrm{SAT} \in \mathbf{P/poly}$ decision-to-search & lexicographic minimality) (`12-weak-karp-lipton`)
+- [ ] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) and $\mathbf{PSPACE} \subseteq \mathbf{P/poly} \implies \mathbf{PSPACE} = \mathbf{\Sigma_2^p}$
 - [ ] Kannan's Theorem & Meyer's Theorem
 - [ ] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$
 - [ ] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound
@@ -162,7 +202,7 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
 - [ ] Deterministic Communication Complexity: Log-Rank Lower Bound
 - [ ] Randomized Communication Complexity: Equality (Public vs. Private Coins) & Newman's Theorem
-- [ ] Karchmer–Wigderson Games (Circuit Depth Equals Communication)
+- [x] Karchmer–Wigderson Games (Circuit Depth Equals Communication) (`13-karchmer-wigderson-games`)
 - [ ] Average-Case Basics: Levin's Definition of Average Polynomial Time
 - [ ] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination
 

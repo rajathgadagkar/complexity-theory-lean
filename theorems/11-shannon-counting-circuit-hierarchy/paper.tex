@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Shannon's Counting Lower Bound and Circuit Prefix Embedding:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of Claude Shannon's 1949 counting lower bound for Boolean circuits together with the prefix-embedding lemma underlying the Circuit Size Hierarchy Theorem. Using an explicitly acyclic fan-in-2 circuit model, complete finite enumerations of circuits and truth tables, and elementary integer power bounds, we prove that for every $n \ge 4$ there exists a Boolean function on $n$ variables with no circuit of size at most $\lfloor 2^n / (8n) \rfloor$.
+\end{abstract}
+
+\section{Historical Background}
+In 1949, Claude Shannon showed via a counting argument that almost every Boolean function on $n$ variables requires circuit size $\Omega(2^n / n)$. This non-constructive lower bound stands in sharp contrast to the open challenge of proving super-polynomial circuit lower bounds for explicit functions in $\mathbf{NP}$, and also powers the counting-based Circuit Size Hierarchy Theorem $\mathbf{SIZE}(n^c) \subsetneq \mathbf{SIZE}(n^{c+1})$.
+
+\section{Main Results}
+\begin{lemma}[Prefix Embedding]
+Let $k \le n$, $f : \{0, 1\}^k \to \{0, 1\}$, and $g(x_1, \dots, x_n) = f(x_1, \dots, x_k)$. Then $g$ has a fan-in-2 Boolean circuit of size at most $s$ if and only if $f$ has a fan-in-2 Boolean circuit of size at most $s$.
+\end{lemma}
+
+\begin{theorem}[Shannon, 1949]
+For every $n \ge 4$, there exists a Boolean function $f : \{0, 1\}^n \to \{0, 1\}$ that is not computed by any fan-in-2 Boolean circuit of size at most $\lfloor 2^n / (8n) \rfloor$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

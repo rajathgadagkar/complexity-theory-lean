@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Karchmer--Wigderson Games: Formula Depth Equals Communication Complexity in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Karchmer--Wigderson Theorem (1988) in pure Lean 4: for every non-constant Boolean function $f : \{0, 1\}^n \to \{0, 1\}$, the minimum depth of a De Morgan Boolean formula computing $f$ is identically equal to the deterministic two-party communication complexity of the Karchmer--Wigderson search relation $\mathrm{KW}_f$.
+\end{abstract}
+
+\section{Historical Background}
+Introduced by Mauricio Karchmer and Avi Wigderson (1988), the $\mathrm{KW}_f$ communication game establishes an exact bijection between circuit depth and two-party communication protocols. In $\mathrm{KW}_f$, Alice holds $x \in f^{-1}(1)$, Bob holds $y \in f^{-1}(0)$, and they must find a coordinate $i$ with $x_i \neq y_i$.
+
+\section{Main Theorem}
+\begin{theorem}[Karchmer--Wigderson, 1988]
+Let $f : (\mathrm{Fin}\,n \to \mathrm{Bool}) \to \mathrm{Bool}$ be non-constant, and let $d \in \mathbb{N}$. Then there exists a De Morgan formula $F$ computing $f$ of depth at most $d$ if and only if there exists a deterministic communication protocol $P$ solving $\mathrm{KW}_f$ of depth at most $d$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Walking down $F$, Alice chooses a true child at each $\lor$-gate and Bob chooses a false child at each $\land$-gate, reaching a literal leaf $x_i$ or $\neg x_i$ where $x_i \neq y_i$ in at most $\mathrm{depth}(F)$ bits.
+
+($\Leftarrow$) By structural induction on $P$ over nonempty sets $A, B$, a leaf outputting $i$ separates $A$ from $B$ by `pos i` or `neg i`; an Alice step forms the disjunction $F_0 \lor F_1$; and a Bob step forms the conjunction $F_0 \land F_1$, preserving depth $\le \mathrm{depth}(P)$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}
