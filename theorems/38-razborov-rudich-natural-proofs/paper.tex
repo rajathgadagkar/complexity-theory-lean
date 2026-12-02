@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{The Razborov--Rudich Natural Proofs Barrier in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency, 100\% constructive Lean 4 formalization of the Razborov--Rudich (1997) Natural Proofs Barrier. We formalize large and useful combinatorial properties of Boolean truth tables, prove that any such property distinguishes any pseudorandom function family computable in the target circuit class from uniform random functions, establish the exact hybrid-walk triangle inequality and averaging bound, and derive the resulting PRG-breaking distinguisher.
+\end{abstract}
+
+\section{Historical Background}
+Razborov and Rudich (1997, 2007 G\"odel Prize) formalized a unifying framework---natural proofs---capturing virtually all known Boolean circuit lower-bound arguments via constructivity, largeness, and usefulness. Using the Goldreich--Goldwasser--Micali (1986) pseudorandom function tree, they proved that any natural proof separating $\mathbf{NP}$ from $\mathbf{P/poly}$ would break cryptographic pseudorandom generators, establishing one of the defining barriers of modern complexity theory.
+
+\section{Main Results Formalized}
+
+\begin{theorem}[Natural Properties Break PRFs, \texttt{natural\_property\_breaks\_prf}]
+If $P$ is a $(\mathrm{largeNum}/\mathrm{largeDen})$-large combinatorial property useful against a circuit class $\mathcal{C}$ containing a PRF family $\{\mathrm{prf}(s) : s \in \mathrm{seeds}\}$, then $P$ accepts $0$ PRF truth tables and distinguishes $\mathrm{prf}$ from uniform random $N$-bit truth tables with advantage at least $\mathrm{largeNum}/\mathrm{largeDen}$.
+\end{theorem}
+
+\begin{lemma}[Hybrid-Walk Averaging, \texttt{hybrid\_triangle\_inequality}, \texttt{exists\_hybrid\_gap}]
+For any sequence of $m + 1$ hybrid acceptance counts $\mathrm{acc}(0), \dots, \mathrm{acc}(m)$ ($m \ge 1$), there exists $i < m$ such that $|\mathrm{acc}(0) - \mathrm{acc}(m)| \le m \cdot |\mathrm{acc}(i) - \mathrm{acc}(i + 1)|$.
+\end{lemma}
+
+\begin{theorem}[Razborov--Rudich Barrier, \texttt{razborov\_rudich\_barrier}]
+Under the hypotheses of Theorem~1, for any $m$-step hybrid interpolation between uniform random truth tables and the PRF family, some adjacent hybrid step $i < m$ is distinguished by $P$ with advantage at least $\mathrm{largeNum}/(m \cdot \mathrm{largeDen})$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified constructively in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (\texttt{propext} and \texttt{Quot.sound} only).
+
+\end{document}

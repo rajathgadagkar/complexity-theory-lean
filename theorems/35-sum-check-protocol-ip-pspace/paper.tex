@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{The Sum-Check Protocol and Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$) in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the Lund--Fortnow--Karloff--Nisan (1990) Sum-Check Protocol and Shamir's (1992) degree-1 linearization operator, the algebraic core of $\mathbf{PSPACE} \subseteq \mathbf{IP}$. Over any finite field $F$, we prove the univariate root bound via constructive Ruffini division, exact completeness of the $n$-round Sum-Check Protocol, the sharp $nd/|F|$ soundness bound against arbitrary cheating provers, and Shamir's linearization identity.
+\end{abstract}
+
+\section{Historical Background}
+Arithmetization transformed interactive proofs from a cryptographic curiosity into a central pillar of complexity theory. Lund, Fortnow, Karloff, and Nisan (1990/1992) introduced the Sum-Check Protocol to place $\sharp\mathrm{SAT}$ and the Polynomial Hierarchy inside $\mathbf{IP}$, bypassing the Baker--Gill--Solovay relativization barrier. Shamir (1992) introduced a degree-1 linearization operator to tame intermediate degrees in $\mathrm{TQBF}$ arithmetization, completing the landmark equality $\mathbf{IP} = \mathbf{PSPACE}$.
+
+\section{Main Results Formalized}
+
+\begin{lemma}[Univariate Root Bound, \texttt{upoly\_root\_bound}]
+Over any finite field $F$, a nonzero univariate polynomial of degree at most $d$ has at most $d$ roots in any duplicate-free list $S \subseteq F$.
+\end{lemma}
+
+\begin{theorem}[Sum-Check Completeness and Soundness, \texttt{sumcheck\_completeness}, \texttt{sumcheck\_soundness}]
+Let $P \in F[X_1, \dots, X_n]$ have individual degree at most $d$ in every variable.
+\begin{enumerate}
+  \item When the claimed sum equals $H = \sum_{b \in \{0,1\}^n} P(b)$, the honest prover is accepted on all $|F|^n$ challenge tuples.
+  \item When $H \neq \sum_{b \in \{0,1\}^n} P(b)$, every prover sending degree-$\le d$ polynomials satisfies
+  \[
+    |F| \cdot \mathrm{acceptCount}(P, H, \mathrm{pr}) \le n \cdot d \cdot |F|^n,
+  \]
+  i.e., acceptance probability at most $nd/|F|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Shamir's Linearization Operator, \texttt{shamir\_linearization}]
+For any $f(0), f(1) \in F$, the degree-$\le 1$ polynomial $L(f)(X) = f(0) + (f(1) - f(0))X$ agrees with $f$ on $\{0, 1\}$.
+\end{lemma}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

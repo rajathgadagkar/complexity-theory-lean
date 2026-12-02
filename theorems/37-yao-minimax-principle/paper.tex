@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Yao's Minimax Principle and Randomized Query Complexity in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of Yao's Minimax Principle (1977), saddle-point minimax equilibrium for finite zero-sum games (von Neumann, 1928), and a complete application proving that every zero-error randomized decision tree computing $\mathrm{OR}_n$ incurs worst-case expected query complexity at least $(n + 1)/2$.
+\end{abstract}
+
+\section{Historical Background}
+John von Neumann's (1928) Minimax Theorem showed that every finite two-player zero-sum game has a well-defined equilibrium value. Andrew Yao (1977) applied minimax duality to computational complexity by viewing a randomized algorithm as a mixed strategy over deterministic algorithms and an adversary as choosing a hard input distribution, giving a universal lower-bound method for randomized computation.
+
+\section{Main Results Formalized}
+
+\begin{theorem}[Yao's Minimax Principle, \texttt{yao\_minimax\_easy}]
+For any finite algorithm set $\mathcal{A}$, input set $\mathcal{X}$, cost matrix $C : \mathcal{A} \times \mathcal{X} \to \mathbb{N}$, input distribution $\mu$, and threshold $B = \mathrm{num}/\mathrm{den}$: if $\mathbb{E}_{x \sim \mu}[C(a, x)] \ge B$ for every deterministic $a \in \mathcal{A}$, then for every randomized algorithm $\rho$ over $\mathcal{A}$ there exists $x^* \in \mathcal{X}$ with $\mathbb{E}_{a \sim \rho}[C(a, x^*)] \ge B$.
+\end{theorem}
+
+\begin{theorem}[Saddle-Point Equilibrium, \texttt{saddle\_point\_minimax}]
+If $(\rho^*, \mu^*)$ satisfies $\mathbb{E}_{\mu^*}[C(a, \cdot)] \ge V/D$ for all $a \in \mathcal{A}$ and $\mathbb{E}_{\rho^*}[C(\cdot, x)] \le V/D$ for all $x \in \mathcal{X}$, then $\mathbb{E}_{\rho^*, \mu^*}[C] = V/D$.
+\end{theorem}
+
+\begin{corollary}[Randomized Query Lower Bound for $\mathrm{OR}_n$, \texttt{or\_rand\_query\_lower\_bound}]
+Every zero-error randomized decision tree computing $\mathrm{OR}_n$ ($n \ge 1$) has worst-case expected query complexity at least $(n + 1)/2$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

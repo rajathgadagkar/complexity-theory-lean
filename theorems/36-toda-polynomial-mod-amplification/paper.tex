@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Toda's Theorem in Lean 4: Nonnegative Modulus-Amplifying Polynomials and $\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the algebraic core of Seinosuke Toda's (1991) theorem $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$. Using Toda's nonnegative modulus-amplifying polynomial $T(x) = 3x^4 + 4x^3$ over $\mathbb{N}$, we prove quadratic modulus squaring, exponential parity amplification to $M = 2^{2^r}$, exact recovery of the number of odd-parity random branches from a single $\sharp\mathbf{P}$ sum modulo $M$, and the resulting inclusion $\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$.
+\end{abstract}
+
+\section{Historical Background}
+Seinosuke Toda (1991, 1998 G\"odel Prize) shocked complexity theory by showing that counting is at least as powerful as the entire Polynomial Hierarchy: $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$. Combining Valiant--Vazirani isolation ($\mathbf{PH} \subseteq \mathbf{BP}\cdot\oplus\mathbf{P}$) with a nonnegative polynomial that squares congruences modulo $m$, Toda showed how to collapse a randomized parity computation into a single $\sharp\mathbf{P}$ query.
+
+\section{Main Results Formalized}
+Let $T(x) = 3x^4 + 4x^3$ and let $T^{(r)}$ denote its $r$-fold iterate.
+
+\begin{lemma}[Quadratic Modulus Amplification, \texttt{todaPoly\_mod\_zero}, \texttt{todaPoly\_mod\_neg\_one}]
+For all $x, m \in \mathbb{N}$:
+\begin{enumerate}
+  \item If $m \mid x$, then $m^2 \mid T(x)$.
+  \item If $m \mid (x + 1)$, then $m^2 \mid (T(x) + 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Exact Odd-Count Recovery, \texttt{toda\_exact\_odd\_count\_recovery}]
+For any finite list of random branches $\mathrm{rs}$, witness counts $c : \alpha \to \mathbb{N}$, and $M = 2^{2^r} > |\mathrm{rs}|$, the single $\sharp\mathbf{P}$ sum $S = \sum_{a \in \mathrm{rs}} T^{(r)}(c(a))$ satisfies
+\[
+  \mathrm{oddCount}(\mathrm{rs}, c) = (M - (S \bmod M)) \bmod M.
+\]
+\end{theorem}
+
+\begin{theorem}[$\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$, \texttt{bp\_oplus\_in\_p\_sharpp}]
+Whenever $|\mathrm{rs}| \ge 1$ and $M = 2^{2^r} > |\mathrm{rs}|$, the deterministic threshold test $2 \cdot ((M - (S \bmod M)) \bmod M) \ge |\mathrm{rs}|$ separates $4\,\mathrm{oddCount} \ge 3|\mathrm{rs}|$ from $4\,\mathrm{oddCount} \le |\mathrm{rs}|$ using a single $\sharp\mathbf{P}$ query.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

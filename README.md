@@ -40,6 +40,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 32 | **Interactive Proofs: $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$ & $\mathbf{MIP} \subseteq \mathbf{NEXP}$** (GMR 1985, GMW 1986, BGKW 1988) | [`Theorem.lean`](theorems/32-ip-gni-pspace-mip/Theorem.lean) | [`proof.md`](theorems/32-ip-gni-pspace-mip/proof.md) | [`audit.md`](theorems/32-ip-gni-pspace-mip/audit.md) | [`paper.tex`](theorems/32-ip-gni-pspace-mip/paper.tex) · [`paper.pdf`](theorems/32-ip-gni-pspace-mip/paper.pdf) |
 | 33 | **Public Coins: Goldwasser–Sipser Set Lower-Bound Protocol & $\mathrm{GNI} \in \mathbf{AM}$** (Babai 1985, Goldwasser–Sipser 1986) | [`Theorem.lean`](theorems/33-goldwasser-sipser-gni-am/Theorem.lean) | [`proof.md`](theorems/33-goldwasser-sipser-gni-am/proof.md) | [`audit.md`](theorems/33-goldwasser-sipser-gni-am/audit.md) | [`paper.tex`](theorems/33-goldwasser-sipser-gni-am/paper.tex) · [`paper.pdf`](theorems/33-goldwasser-sipser-gni-am/paper.pdf) |
 | 34 | **Zero-Knowledge Proofs for Graph Isomorphism ($\mathbf{PZK}$) & 3-Colouring ($\mathbf{CZK}$)** (GMR 1985, GMW 1986/1991) | [`Theorem.lean`](theorems/34-zero-knowledge-gi-3col/Theorem.lean) | [`proof.md`](theorems/34-zero-knowledge-gi-3col/proof.md) | [`audit.md`](theorems/34-zero-knowledge-gi-3col/audit.md) | [`paper.tex`](theorems/34-zero-knowledge-gi-3col/paper.tex) · [`paper.pdf`](theorems/34-zero-knowledge-gi-3col/paper.pdf) |
+| 35 | **The Sum-Check Protocol & Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$)** (LFKN 1990, Shamir 1992) | [`Theorem.lean`](theorems/35-sum-check-protocol-ip-pspace/Theorem.lean) | [`proof.md`](theorems/35-sum-check-protocol-ip-pspace/proof.md) | [`audit.md`](theorems/35-sum-check-protocol-ip-pspace/audit.md) | [`paper.tex`](theorems/35-sum-check-protocol-ip-pspace/paper.tex) · [`paper.pdf`](theorems/35-sum-check-protocol-ip-pspace/paper.pdf) |
+| 36 | **Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$** (Toda 1991) | [`Theorem.lean`](theorems/36-toda-polynomial-mod-amplification/Theorem.lean) | [`proof.md`](theorems/36-toda-polynomial-mod-amplification/proof.md) | [`audit.md`](theorems/36-toda-polynomial-mod-amplification/audit.md) | [`paper.tex`](theorems/36-toda-polynomial-mod-amplification/paper.tex) · [`paper.pdf`](theorems/36-toda-polynomial-mod-amplification/paper.pdf) |
+| 37 | **Yao's Minimax Principle & Distributional Query Complexity** (von Neumann 1928, Yao 1977) | [`Theorem.lean`](theorems/37-yao-minimax-principle/Theorem.lean) | [`proof.md`](theorems/37-yao-minimax-principle/proof.md) | [`audit.md`](theorems/37-yao-minimax-principle/audit.md) | [`paper.tex`](theorems/37-yao-minimax-principle/paper.tex) · [`paper.pdf`](theorems/37-yao-minimax-principle/paper.pdf) |
+| 38 | **The Razborov–Rudich Natural Proofs Barrier** (GGM 1986, Razborov–Rudich 1997) | [`Theorem.lean`](theorems/38-razborov-rudich-natural-proofs/Theorem.lean) | [`proof.md`](theorems/38-razborov-rudich-natural-proofs/proof.md) | [`audit.md`](theorems/38-razborov-rudich-natural-proofs/audit.md) | [`paper.tex`](theorems/38-razborov-rudich-natural-proofs/paper.tex) · [`paper.pdf`](theorems/38-razborov-rudich-natural-proofs/paper.pdf) |
 
 ---
 
@@ -350,11 +354,44 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `col3_zk_completeness`, `col3_zk_soundness`, & `col3_edge_view_uniform`: Completeness $1$, per-round rejection probability $\ge 1/|E|$ on non-3-colourable graphs, and exact $1$-out-of-$6$ $S_3$ uniformity of revealed edge colour pairs for $\mathrm{3COL} \in \mathbf{CZK}$.
 - **Proof Architecture & Axioms:** Explicit `Fin n` permutation group bijection for GI simulation and concrete 6-element $S_3$ enumeration for 3-colouring. `col3_zk_completeness` uses only `[propext]`; `gi_zk_completeness` and `gi_zk_soundness` use `[propext, Quot.sound]`; simulator and soundness theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 35. The Sum-Check Protocol & Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$)
+- **Directory:** [`theorems/35-sum-check-protocol-ip-pspace/`](theorems/35-sum-check-protocol-ip-pspace/)
+- **Historical Context:** Lund, Fortnow, Karloff, and Nisan (1990) introduced the algebraic Sum-Check Protocol to prove $\mathbf{PH} \subseteq \mathbf{IP}$; Adi Shamir (1992) added a degree-1 linearization operator to prevent degree blowup in $\mathrm{TQBF}$ arithmetization, proving $\mathbf{IP} = \mathbf{PSPACE}$.
+- **Formalized Statements:**
+  - `upoly_root_bound`: Constructive Ruffini-division proof that any nonzero degree-$\le d$ univariate polynomial over any `FinField F` has at most $d$ roots.
+  - `sumcheck_completeness` & `sumcheck_soundness`: The $n$-round Sum-Check Protocol accepts the honest prover on all $|F|^n$ challenges and rejects any false claim with probability $\ge 1 - nd/|F|$ against arbitrary degree-$\le d$ provers.
+  - `shamir_linearization`: Degree-1 linearization $L(f)(X) = f(0) + (f(1) - f(0))X$ preserves Boolean evaluations while resetting individual degree to $\le 1$.
+- **Proof Architecture & Axioms:** Recursive multivariate polynomials `MPoly F n` over `FinField F`. `shamir_linearization` uses only `[propext]`; `sumcheck_completeness` uses `[propext, Quot.sound]`; `upoly_root_bound` and `sumcheck_soundness` use `[propext, Classical.choice, Quot.sound]`.
+
+### 36. Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$
+- **Directory:** [`theorems/36-toda-polynomial-mod-amplification/`](theorems/36-toda-polynomial-mod-amplification/)
+- **Historical Context:** Seinosuke Toda (1991, 1998 Gödel Prize) proved that a single counting query captures the entire Polynomial Hierarchy ($\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$), combining Valiant–Vazirani isolation ($\mathbf{PH} \subseteq \mathbf{BP}\cdot\oplus\mathbf{P}$) with a nonnegative modulus-amplifying polynomial.
+- **Formalized Statements:**
+  - `todaPoly_mod_zero`, `todaPoly_mod_neg_one`, `todaIter_even`, & `todaIter_odd`: Exact quadratic modulus squaring of $T(x) = 3x^4 + 4x^3$ over `Nat`, amplifying parity mod $2$ to exact congruences modulo $2^{2^r}$.
+  - `toda_exact_odd_count_recovery`, `bp_oplus_in_p_sharpp`, & `toda_theorem`: Exact recovery of the odd-parity branch count $(M - S \bmod M) \bmod M$ from a single $\sharp\mathbf{P}$ sum $S$, yielding $\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ and $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$.
+- **Proof Architecture & Axioms:** Pure `Nat` polynomial factorization preserving $\sharp\mathbf{P}$ nonnegativity. `toda_theorem` uses **zero axioms**; `todaPoly_mod_zero` and `todaIter_even` use `[propext]`; `todaPoly_mod_neg_one` and `todaIter_odd` use `[propext, Quot.sound]`; recovery/decision use `[propext, Classical.choice, Quot.sound]`.
+
+### 37. Yao's Minimax Principle & Distributional Query Complexity
+- **Directory:** [`theorems/37-yao-minimax-principle/`](theorems/37-yao-minimax-principle/)
+- **Historical Context:** Building on John von Neumann's (1928) Minimax Theorem, Andrew Yao (1977) established the minimax principle linking randomized worst-case complexity to deterministic distributional complexity, powering randomized lower bounds across query, communication, and streaming models.
+- **Formalized Statements:**
+  - `yao_minimax_easy` & `saddle_point_minimax`: Cleared-denominator Yao's Minimax Principle over finite weighted distributions (`Dist`) and exact saddle-point equilibrium value equality.
+  - `or_det_onehot_sum_ge` & `or_rand_query_lower_bound`: Every deterministic decision tree computing $\mathrm{OR}_n$ makes $\ge n(n+1)/2$ total queries on the $n$ one-hot inputs, so every zero-error randomized algorithm makes $\ge (n+1)/2$ expected queries.
+- **Proof Architecture & Axioms:** Exact integer-weighted distributions and structural induction on `DTree n`. `saddle_point_minimax` uses only `[propext, Quot.sound]`; `yao_minimax_easy`, `or_det_onehot_sum_ge`, and `or_rand_query_lower_bound` use `[propext, Classical.choice, Quot.sound]`.
+
+### 38. The Razborov–Rudich Natural Proofs Barrier
+- **Directory:** [`theorems/38-razborov-rudich-natural-proofs/`](theorems/38-razborov-rudich-natural-proofs/)
+- **Historical Context:** Alexander Razborov and Steven Rudich (1997, 2007 Gödel Prize) proved that no natural combinatorial proof (constructive, large, and useful) can prove super-polynomial circuit lower bounds against $\mathbf{P/poly}$ if strong pseudorandom generators—and hence Goldreich–Goldwasser–Micali (1986) PRFs—exist.
+- **Formalized Statements:**
+  - `natural_property_breaks_prf`: Any $\delta$-large natural property useful against a circuit class containing a PRF family distinguishes it from uniform random truth tables with advantage $\ge \delta$.
+  - `hybrid_triangle_inequality`, `exists_hybrid_gap`, & `razborov_rudich_barrier`: Exact hybrid-walk triangle inequality and averaging extracting an adjacent hybrid step $i < m$ with distinguishing advantage $\ge \delta / m$.
+- **Proof Architecture & Axioms:** Pure `Nat` counting over `allBits N` and GGM tree `ggmEval`. **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
 
-All **34/34** roadmap theorems are formalized as self-contained, zero-dependency Lean 4 modules:
+All **38/38** roadmap theorems (Phase 1: 34/34 + Phase 2 Wave 1: 4/4) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -398,6 +435,12 @@ All **34/34** roadmap theorems are formalized as self-contained, zero-dependency
 - [x] Karchmer–Wigderson Games (Circuit Depth Equals Communication) (`13-karchmer-wigderson-games`)
 - [x] Average-Case Basics: Levin's Definition of Average Polynomial Time (`30-average-case-levin-distnp`)
 - [x] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination (`30-average-case-levin-distnp`)
+
+### Phase 2: Advanced Algebraic, Game-Theoretic & Barrier Frontiers
+- [x] The Sum-Check Protocol & Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$) (`35-sum-check-protocol-ip-pspace`)
+- [x] Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ (`36-toda-polynomial-mod-amplification`)
+- [x] Yao's Minimax Principle & Distributional Query Complexity (`37-yao-minimax-principle`)
+- [x] The Razborov–Rudich Natural Proofs Barrier (`38-razborov-rudich-natural-proofs`)
 
 ---
 
