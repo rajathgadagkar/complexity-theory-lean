@@ -44,6 +44,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 36 | **Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$** (Toda 1991) | [`Theorem.lean`](theorems/36-toda-polynomial-mod-amplification/Theorem.lean) | [`proof.md`](theorems/36-toda-polynomial-mod-amplification/proof.md) | [`audit.md`](theorems/36-toda-polynomial-mod-amplification/audit.md) | [`paper.tex`](theorems/36-toda-polynomial-mod-amplification/paper.tex) · [`paper.pdf`](theorems/36-toda-polynomial-mod-amplification/paper.pdf) |
 | 37 | **Yao's Minimax Principle & Distributional Query Complexity** (von Neumann 1928, Yao 1977) | [`Theorem.lean`](theorems/37-yao-minimax-principle/Theorem.lean) | [`proof.md`](theorems/37-yao-minimax-principle/proof.md) | [`audit.md`](theorems/37-yao-minimax-principle/audit.md) | [`paper.tex`](theorems/37-yao-minimax-principle/paper.tex) · [`paper.pdf`](theorems/37-yao-minimax-principle/paper.pdf) |
 | 38 | **The Razborov–Rudich Natural Proofs Barrier** (GGM 1986, Razborov–Rudich 1997) | [`Theorem.lean`](theorems/38-razborov-rudich-natural-proofs/Theorem.lean) | [`proof.md`](theorems/38-razborov-rudich-natural-proofs/proof.md) | [`audit.md`](theorems/38-razborov-rudich-natural-proofs/audit.md) | [`paper.tex`](theorems/38-razborov-rudich-natural-proofs/paper.tex) · [`paper.pdf`](theorems/38-razborov-rudich-natural-proofs/paper.pdf) |
+| 39 | **The Exponential-Length Hadamard PCP ($\mathbf{NP} \subseteq \mathbf{PCP}(\mathrm{poly}(n), O(1))$)** (ALMSS 1992) | [`Theorem.lean`](theorems/39-hadamard-pcp/Theorem.lean) | [`proof.md`](theorems/39-hadamard-pcp/proof.md) | [`audit.md`](theorems/39-hadamard-pcp/audit.md) | [`paper.tex`](theorems/39-hadamard-pcp/paper.tex) · [`paper.pdf`](theorems/39-hadamard-pcp/paper.pdf) |
+| 40 | **The Nisan–Wigderson PRG & Hardness vs. Randomness** (Yao 1982, Nisan–Wigderson 1994) | [`Theorem.lean`](theorems/40-nisan-wigderson-prg/Theorem.lean) | [`proof.md`](theorems/40-nisan-wigderson-prg/proof.md) | [`audit.md`](theorems/40-nisan-wigderson-prg/audit.md) | [`paper.tex`](theorems/40-nisan-wigderson-prg/paper.tex) · [`paper.pdf`](theorems/40-nisan-wigderson-prg/paper.pdf) |
+| 41 | **Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$)** (Gotsman–Linial 1992, Huang 2019) | [`Theorem.lean`](theorems/41-huangs-sensitivity-theorem/Theorem.lean) | [`proof.md`](theorems/41-huangs-sensitivity-theorem/proof.md) | [`audit.md`](theorems/41-huangs-sensitivity-theorem/audit.md) | [`paper.tex`](theorems/41-huangs-sensitivity-theorem/paper.tex) · [`paper.pdf`](theorems/41-huangs-sensitivity-theorem/paper.pdf) |
+| 42 | **The Polynomial Method in Query Complexity** (Nisan–Szegedy 1994, BBCMW 1998) | [`Theorem.lean`](theorems/42-polynomial-method-query-complexity/Theorem.lean) | [`proof.md`](theorems/42-polynomial-method-query-complexity/proof.md) | [`audit.md`](theorems/42-polynomial-method-query-complexity/audit.md) | [`paper.tex`](theorems/42-polynomial-method-query-complexity/paper.tex) · [`paper.pdf`](theorems/42-polynomial-method-query-complexity/paper.pdf) |
 
 ---
 
@@ -387,11 +391,46 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `hybrid_triangle_inequality`, `exists_hybrid_gap`, & `razborov_rudich_barrier`: Exact hybrid-walk triangle inequality and averaging extracting an adjacent hybrid step $i < m$ with distinguishing advantage $\ge \delta / m$.
 - **Proof Architecture & Axioms:** Pure `Nat` counting over `allBits N` and GGM tree `ggmEval`. **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
 
+### 39. The Exponential-Length Hadamard PCP ($\mathbf{NP} \subseteq \mathbf{PCP}(\mathrm{poly}(n), O(1))$)
+- **Directory:** [`theorems/39-hadamard-pcp/`](theorems/39-hadamard-pcp/)
+- **Historical Context:** Arora, Lund, Motwani, Sudan, and Szegedy (1992/1998, 2001 Gödel Prize) built the PCP Theorem atop the constant-query Walsh–Hadamard PCP, combining BLR linearity testing (Theorem 19) with local self-correction, Freivalds outer-product consistency, and random linear combinations of quadratic constraints.
+- **Formalized Statements:**
+  - `self_correct_soundness`: The 2-query self-corrector $f(r) \oplus f(x \oplus r)$ fails to recover $\langle u, x \rangle$ on at most $2 \cdot \mathrm{linearDist}(f, u)$ choices of $r \in \mathbb{F}_2^n$.
+  - `outer_product_completeness` & `outer_product_soundness`: Checking $\langle r, W s \rangle = \langle r, u \rangle \land \langle s, u \rangle$ accepts with probability $1$ when $W = u \otimes u$ and rejects on at least $4^n/4$ pairs $(r, s)$ whenever $W \neq u \otimes u$.
+  - `quad_system_completeness` & `quad_system_soundness`: Random linear combinations accept valid quadratic systems with probability $1$ and reject invalid ones with exact probability $1/2$.
+- **Proof Architecture & Axioms:** Exact $\mathbb{F}_2$ hypercube counting and XOR-translation invariance. `outer_product_completeness` uses `[propext]`; `quad_system_completeness` uses `[propext, Quot.sound]`; soundness theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 40. The Nisan–Wigderson PRG & Hardness vs. Randomness
+- **Directory:** [`theorems/40-nisan-wigderson-prg/`](theorems/40-nisan-wigderson-prg/)
+- **Historical Context:** Yao (1982) established the distinguisher-to-next-bit-predictor equivalence, and Nisan and Wigderson (1994) combined it with combinatorial designs of small pairwise overlap to construct pseudorandom generators from hard Boolean functions, launching modern derandomization.
+- **Formalized Statements:**
+  - `yaoPred_pointwise` & `yao_distinguisher_to_predictor`: Exact pointwise next-bit predictor bias identity and $m$-step hybrid reduction extracting a coordinate $i < m$ with gap $\ge \varepsilon / m$.
+  - `nw_overlap_dependence` & `nw_averaging_hard_function`: Fixing all $d - \ell$ seed bits outside $S_i$ leaves every other NW output bit $j \neq i$ depending on at most $a$ bits of the active input $x$, and averaging yields a fixed outside assignment approximating $f(x)$.
+- **Proof Architecture & Axioms:** `yaoPred_pointwise` and `yao_distinguisher_to_predictor` are constructive (`[propext, Quot.sound]`); NW design projection and averaging use `[propext, Classical.choice, Quot.sound]`.
+
+### 41. Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$)
+- **Directory:** [`theorems/41-huangs-sensitivity-theorem/`](theorems/41-huangs-sensitivity-theorem/)
+- **Historical Context:** Resolving the 30-year Sensitivity Conjecture (Nisan–Szegedy 1994) via the Gotsman–Linial (1992) hypercube reduction, Hao Huang (2019) proved $\Delta(G[H]) \ge \sqrt{n}$ for every induced subgraph of $Q_n$ on $> 2^{n-1}$ vertices using a recursively signed adjacency matrix $A_n$ with $A_n^2 = n I_{2^n}$.
+- **Formalized Statements:**
+  - `huangMat_symm` & `huangMat_sq`: Huang's signed $n$-cube adjacency matrix $A_n$ is symmetric, supported on Hamming-1 edges with entries in $\{-1, 0, 1\}$, and satisfies $A_n^2 = n \cdot I_{2^n}$ over $\mathbb{Z}$.
+  - `huang_induced_max_degree_sq`: Any nonzero vector $v$ supported on $H$ with $n \cdot v(x)^2 \le ((A_n|_H v)(x))^2$ forces a vertex $x^* \in H$ with $\deg_{G[H]}(x^*)^2 \ge n$.
+  - `gotsman_linial_reduction`: Nonzero top Fourier coefficient implies $|H_+| > 2^{n-1} \lor |H_-| > 2^{n-1}$, and $\deg_{G[H_\pm]}(x) \le s(f, x)$ for every $x \in H_\pm$.
+- **Proof Architecture & Axioms:** Pure `Int` matrix algebra and hypercube induction. `huangMat_symm` uses `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 42. The Polynomial Method in Query Complexity
+- **Directory:** [`theorems/42-polynomial-method-query-complexity/`](theorems/42-polynomial-method-query-complexity/)
+- **Historical Context:** Nisan and Szegedy (1994) proved $\deg(f) \le D(f)$ for deterministic decision trees, and Beals, Buhrman, Cleve, Mosca, and de Wolf (1998/2001) proved that the acceptance probability of any $T$-query quantum algorithm has multilinear degree at most $2T$.
+- **Formalized Statements:**
+  - `polyMul_deg_le` & `dtree_to_poly_deg_le`: Multilinear product degree subadditivity (via $x_i^2 = x_i$) and exact representation of every depth-$d$ deterministic decision tree by a degree-$\le d$ integer multilinear polynomial.
+  - `or_deg_eq_n` & `or_det_query_ge_n`: Alternating hypercube sum proves $\deg(\mathrm{OR}_n) = n$ and hence $D(\mathrm{OR}_n) \ge n$ for all $n \ge 1$.
+  - `quantum_query_deg_le_2T`: Any sum of squares of degree-$\le T$ basis-state amplitude polynomials is represented identically on $\{0, 1\}^n$ by a multilinear polynomial of degree $\le 2T$.
+- **Proof Architecture & Axioms:** Exact `Int` multilinear algebra with bitwise-OR exponent reduction. `polyMul_deg_le` uses `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **38/38** roadmap theorems (Phase 1: 34/34 + Phase 2 Wave 1: 4/4) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **42/42** roadmap theorems (Phase 1: 34/34 + Phase 2: 8/8) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -441,6 +480,10 @@ All **38/38** roadmap theorems (Phase 1: 34/34 + Phase 2 Wave 1: 4/4) are formal
 - [x] Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ (`36-toda-polynomial-mod-amplification`)
 - [x] Yao's Minimax Principle & Distributional Query Complexity (`37-yao-minimax-principle`)
 - [x] The Razborov–Rudich Natural Proofs Barrier (`38-razborov-rudich-natural-proofs`)
+- [x] The Exponential-Length Hadamard PCP ($\mathbf{NP} \subseteq \mathbf{PCP}(\mathrm{poly}(n), O(1))$) (`39-hadamard-pcp`)
+- [x] The Nisan–Wigderson PRG & Hardness vs. Randomness (`40-nisan-wigderson-prg`)
+- [x] Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$) (`41-huangs-sensitivity-theorem`)
+- [x] The Polynomial Method in Query Complexity (`42-polynomial-method-query-complexity`)
 
 ---
 

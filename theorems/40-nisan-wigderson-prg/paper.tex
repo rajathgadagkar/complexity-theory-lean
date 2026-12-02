@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Hardness vs.\ Randomness in Lean 4: Yao's Next-Bit Predictor and the Nisan--Wigderson PRG}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the two core theorems of Hardness vs.\ Randomness: Yao's (1982) distinguisher-to-next-bit-predictor reduction and the Nisan--Wigderson (1994) combinatorial-design overlap projection and seed-fixing averaging lemma.
+\end{abstract}
+
+\section{Historical Background}
+Yao (1982) showed that fooling all small distinguishers is equivalent to resisting all next-bit predictors. Nisan and Wigderson (1994) combined Yao's equivalence with combinatorial designs of small pairwise overlap to construct pseudorandom generators from hard Boolean functions, establishing the modern Hardness-vs.-Randomness paradigm for derandomizing $\mathbf{BPP}$.
+
+\section{Main Results Formalized}
+
+\begin{theorem}[Yao's Predictor Reduction, \texttt{yaoPred\_pointwise}, \texttt{yao\_distinguisher\_to\_predictor}]
+For any distinguisher $D$ and any $m$-step hybrid sequence $H(0), \dots, H(m)$ ($m \ge 1$), there exists $i < m$ with $|H(0) - H(m)| \le m \cdot |H(i) - H(i+1)|$, and the randomized predictor $\mathrm{yaoPred}(D, \mathrm{flip}, r)$ translates distinguishing bias directly into next-bit prediction bias.
+\end{theorem}
+
+\begin{lemma}[NW Overlap Projection, \texttt{nw\_overlap\_dependence}]
+For any $(d, \ell, a)$-combinatorial design $D$ and any $i \neq j$, fixing all $d - \ell$ seed bits outside $S_i$ leaves the $j$-th output bit of $\mathrm{nwPRG}(f, D)$ depending on at most $a$ bits of the active input $x$ on $S_i$.
+\end{lemma}
+
+\begin{theorem}[NW Seed-Fixing Averaging, \texttt{nw\_averaging\_hard\_function}]
+If a predictor succeeds on at least $B$ pairs $(z, x) \in Z_s \times X_s$ ($Z_s \neq \emptyset$), then some fixed outside-$S_i$ assignment $z^* \in Z_s$ achieves $B \le |Z_s| \cdot \mathrm{hits}(z^*)$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

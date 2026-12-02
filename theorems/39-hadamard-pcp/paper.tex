@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{The Exponential-Length Hadamard PCP in Lean 4: Local Self-Correction, Outer-Product Consistency, and Quadratic Constraint Verification}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the constant-query verification primitives of the ALMSS (1992) Exponential-Length Hadamard PCP ($\mathbf{NP} \subseteq \mathbf{PCP}(\mathrm{poly}(n), O(1))$): local self-correction of Walsh--Hadamard tables, completeness and $1/4$-soundness of the Freivalds outer-product consistency test over $\mathbb{F}_2$, and exact $1/2$-soundness of random linear combinations of quadratic constraints.
+\end{abstract}
+
+\section{Historical Background}
+Arora, Lund, Motwani, Sudan, and Szegedy (1992/1998) proved the PCP Theorem by composing an exponential-length constant-query PCP based on Walsh--Hadamard encodings with low-degree testing. Alongside BLR linearity testing (Theorem~19), the verifier relies on three constant-query primitives formalized here.
+
+\section{Main Results Formalized}
+
+\begin{theorem}[Local Self-Correction, \texttt{self\_correct\_soundness}]
+For any $f : \mathbb{F}_2^n \to \mathbb{F}_2$ and any $u, x \in \mathbb{F}_2^n$, the 2-query self-corrector $f(r) \oplus f(x \oplus r)$ disagrees with $\langle u, x \rangle$ on at most $2 \cdot \mathrm{linearDist}(f, u)$ choices of $r \in \mathbb{F}_2^n$.
+\end{theorem}
+
+\begin{theorem}[Outer-Product Consistency Test, \texttt{outer\_product\_completeness}, \texttt{outer\_product\_soundness}]
+For any $u \in \mathbb{F}_2^n$ and $n \times n$ Boolean matrix $W$:
+\begin{enumerate}
+  \item If $W = u \otimes u$, then $\langle r, W s \rangle = \langle r, u \rangle \land \langle s, u \rangle$ for all $r, s \in \mathbb{F}_2^n$.
+  \item If $W \neq u \otimes u$, then $\langle r, W s \rangle \neq \langle r, u \rangle \land \langle s, u \rangle$ for at least $4^n/4$ pairs $(r, s) \in \mathbb{F}_2^n \times \mathbb{F}_2^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Random Linear Combination Check, \texttt{quad\_system\_completeness}, \texttt{quad\_system\_soundness}]
+For any two $m$-bit constraint vectors $\mathrm{lhs}, \mathrm{rhs} \in \mathbb{F}_2^m$, if $\mathrm{lhs} = \mathrm{rhs}$ then $\langle c, \mathrm{lhs} \rangle = \langle c, \mathrm{rhs} \rangle$ for all $c \in \mathbb{F}_2^m$; if $\mathrm{lhs} \neq \mathrm{rhs}$ then $\langle c, \mathrm{lhs} \rangle \neq \langle c, \mathrm{rhs} \rangle$ for exactly $2^{m-1}$ choices of $c \in \mathbb{F}_2^m$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}
