@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{The First-Order 0--1 Law on Random Graphs:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Glebskii--Kogan--Liogon'kii--Talanov (1969) and Fagin (1976) First-Order 0--1 Law on random graphs via Ehrenfeucht--Fra\"iss\'e games, extension axioms, and exact failure counting.
+\end{abstract}
+
+\section{Ehrenfeucht--Fra\"iss\'e Games and Extension Axioms}
+\begin{lemma}[EF Soundness]
+If $G_1$ and $G_2$ are $r$-round Ehrenfeucht--Fra\"iss\'e equivalent, then they agree on every first-order graph formula of quantifier rank at most $r$.
+\end{lemma}
+
+\begin{theorem}[Extension Axioms Imply EF Equivalence]
+Any two finite graphs satisfying all $k$-extension axioms for $k < K$ are $K$-round Ehrenfeucht--Fra\"iss\'e equivalent.
+\end{theorem}
+
+\section{Counting and the 0--1 Law}
+\begin{lemma}[Exact Failure Count]
+Among all $A^m$ sequences of $m$ adjacency patterns over $A = 2^k$ patterns, exactly $(A - 1)^m$ avoid a fixed target pattern.
+\end{lemma}
+
+\begin{theorem}[First-Order 0--1 Law]
+For every first-order graph sentence $\varphi$ of quantifier rank $K$, either every graph satisfying the $K$-extension axioms satisfies $\varphi$, or every such graph falsifies $\varphi$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/94-fo-zero-one-law-random-graphs/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

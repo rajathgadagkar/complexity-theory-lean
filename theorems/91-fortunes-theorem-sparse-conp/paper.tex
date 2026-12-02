@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Fortune's Theorem (Sparse $\mathbf{coNP}$-Hard Sets):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Fortune's Theorem (1979): if a sparse set is $\mathbf{coNP}$-hard under polynomial-time many-one reductions, then $\mathbf{P} = \mathbf{NP}$.
+\end{abstract}
+
+\section{Tree Pruning and Sparse Collisions}
+\begin{lemma}[Substitution Soundness]
+Evaluating a substituted propositional formula under $\alpha$ equals evaluating the original formula under the induced assignment.
+\end{lemma}
+
+\begin{theorem}[Fortune's Theorem]
+If a many-one reduction from $\mathrm{UNSAT}$ maps into a sparse set of size at most $B$, then pruning the SAT self-reducibility tree at each level to at most $B$ representatives preserves satisfiability and decides $\mathrm{SAT}$ in polynomial time.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/91-fortunes-theorem-sparse-conp/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

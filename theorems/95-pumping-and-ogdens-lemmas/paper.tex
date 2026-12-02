@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{The Pumping Lemma (Regular \& Context-Free) and Ogden's Lemma:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Regular Pumping Lemma (Rabin--Scott 1959), Ogden's Lemma (Ogden 1968), and the Context-Free Pumping Lemma (Bar-Hillel--Perles--Shamir 1961).
+\end{abstract}
+
+\section{Regular Pumping Lemma}
+\begin{theorem}[Rabin--Scott]
+For any $n$-state DFA $M$ accepting a word $w$ with $|w| \ge n$, $w = xyz$ with $|y| \ge 1$, $|xy| \le n$, and $xy^kz \in L(M)$ for all $k \ge 0$.
+\end{theorem}
+
+\section{Ogden's Lemma and CFG Pumping}
+\begin{theorem}[Ogden's Lemma]
+For any Chomsky Normal Form grammar $G$ with $N$ nonterminals and any marked parse tree $t$ with at least $2^{N+1}$ marked positions, $t.\mathrm{yield} = uvw'xy$ such that $vx$ and $w'$ each contain at least one marked position, $vw'x$ contains fewer than $2^{N+2}$ marked positions, and $uv^kw'x^ky \in L(G)$ for all $k \ge 0$.
+\end{theorem}
+
+\begin{corollary}[Bar-Hillel--Perles--Shamir]
+Marking all positions in Ogden's Lemma yields the Context-Free Pumping Lemma with pumping length $2^{N+1}$ and $|vw'x| < 2^{N+2}$.
+\end{corollary}
+
+\section{Verification}
+Checked with \texttt{lean theorems/95-pumping-and-ogdens-lemmas/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

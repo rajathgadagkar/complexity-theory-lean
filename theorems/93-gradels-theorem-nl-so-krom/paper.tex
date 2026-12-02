@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Gr\"adel's Theorem ($\mathbf{NL} = \mathbf{SO}\text{-Krom}$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Gr\"adel's Theorem (1991/1992), establishing both directions of the descriptive complexity characterization $\mathbf{NL} = \mathbf{SO}\exists\text{-Krom}$ via 2-SAT implication graphs and directed graph non-reachability.
+\end{abstract}
+
+\section{$\mathbf{SO}\exists\text{-Krom} \subseteq \mathbf{NL}$ via 2-SAT}
+\begin{theorem}[Implication Cycle Unsatisfiability]
+Every grounded $\mathbf{SO}\exists$-Krom formula reduces to a 2-SAT instance, and any contradictory implication cycle $x_i \leadsto \neg x_i \leadsto x_i$ certifies unsatisfiability.
+\end{theorem}
+
+\section{$\mathbf{NL} \subseteq \mathbf{SO}\exists\text{-Krom}$ via Non-Reachability}
+\begin{theorem}[Non-Reachability in $\mathbf{SO}\exists$-Krom]
+For every finite digraph $E$ and vertices $s, t$, $\neg\mathrm{Reach}_E(s, t)$ holds if and only if there exists $R$ satisfying $R(s)$, $\forall u, v\,(E(u, v) \to (R(u) \to R(v)))$, and $\neg R(t)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/93-gradels-theorem-nl-so-krom/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

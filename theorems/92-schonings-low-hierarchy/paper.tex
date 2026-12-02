@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Sch\"oning's Low Hierarchy Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Uwe Sch\"oning's Low Hierarchy Theorem (1983), proving $\mathbf{NP} \cap \mathbf{coNP} \subseteq \mathrm{Low}_1$, monotonicity $\mathrm{Low}_k \subseteq \mathrm{Low}_{k+1}$, $\mathbf{PH}$ collapse from $\mathbf{NP}$-complete members of $\mathrm{Low}_k$, and $\mathbf{NP} \cap \mathbf{P}/\mathrm{poly} \subseteq \mathrm{Low}_3$.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[$\mathrm{Low}_1$ Characterization]
+Every language in $\mathbf{NP} \cap \mathbf{coNP}$ belongs to $\mathrm{Low}_1$, i.e., $\mathbf{NP}(A) = \mathbf{NP}$.
+\end{theorem}
+
+\begin{theorem}[Monotonicity and $\mathbf{PH}$ Collapse]
+For all $k$, $\mathrm{Low}_k \subseteq \mathrm{Low}_{k+1}$, and if an $\mathbf{NP}$-complete language lies in $\mathrm{Low}_k$, then $\Sigma_{k+1}^{\mathbf{P}} = \Sigma_k^{\mathbf{P}}$.
+\end{theorem}
+
+\begin{theorem}[Circuit Advice in $\mathrm{Low}_3$]
+Every language in $\mathbf{NP} \cap \mathbf{P}/\mathrm{poly}$ belongs to $\mathrm{Low}_3$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/92-schonings-low-hierarchy/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} and zero axioms for \texttt{np\_ppoly\_in\_low3}).
+
+\end{document}

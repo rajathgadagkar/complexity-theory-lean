@@ -96,6 +96,11 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 88 | **Nayak's Quantum Random Access Code Lower Bound** (Nayak 1999) | [`Theorem.lean`](theorems/88-nayak-quantum-rac-bound/Theorem.lean) | [`proof.md`](theorems/88-nayak-quantum-rac-bound/proof.md) | [`audit.md`](theorems/88-nayak-quantum-rac-bound/audit.md) | [`paper.tex`](theorems/88-nayak-quantum-rac-bound/paper.tex) · [`paper.pdf`](theorems/88-nayak-quantum-rac-bound/paper.pdf) |
 | 89 | **Deutsch–Jozsa & Simon's Quantum Query Separations** (Deutsch–Jozsa 1992, Simon 1994) | [`Theorem.lean`](theorems/89-simon-deutsch-jozsa-separations/Theorem.lean) | [`proof.md`](theorems/89-simon-deutsch-jozsa-separations/proof.md) | [`audit.md`](theorems/89-simon-deutsch-jozsa-separations/audit.md) | [`paper.tex`](theorems/89-simon-deutsch-jozsa-separations/paper.tex) · [`paper.pdf`](theorems/89-simon-deutsch-jozsa-separations/paper.pdf) |
 | 90 | **Tseitin Resolution Width Lower Bound** (Tseitin 1968, Urquhart 1987, BSW 2001) | [`Theorem.lean`](theorems/90-tseitin-resolution-width/Theorem.lean) | [`proof.md`](theorems/90-tseitin-resolution-width/proof.md) | [`audit.md`](theorems/90-tseitin-resolution-width/audit.md) | [`paper.tex`](theorems/90-tseitin-resolution-width/paper.tex) · [`paper.pdf`](theorems/90-tseitin-resolution-width/paper.pdf) |
+| 91 | **Fortune's Theorem (Sparse $\mathbf{coNP}$-Hard Sets)** (Fortune 1979) | [`Theorem.lean`](theorems/91-fortunes-theorem-sparse-conp/Theorem.lean) | [`proof.md`](theorems/91-fortunes-theorem-sparse-conp/proof.md) | [`audit.md`](theorems/91-fortunes-theorem-sparse-conp/audit.md) | [`paper.tex`](theorems/91-fortunes-theorem-sparse-conp/paper.tex) · [`paper.pdf`](theorems/91-fortunes-theorem-sparse-conp/paper.pdf) |
+| 92 | **Schöning's Low Hierarchy Theorem** (Schöning 1983) | [`Theorem.lean`](theorems/92-schonings-low-hierarchy/Theorem.lean) | [`proof.md`](theorems/92-schonings-low-hierarchy/proof.md) | [`audit.md`](theorems/92-schonings-low-hierarchy/audit.md) | [`paper.tex`](theorems/92-schonings-low-hierarchy/paper.tex) · [`paper.pdf`](theorems/92-schonings-low-hierarchy/paper.pdf) |
+| 93 | **Grädel's Theorem ($\mathbf{NL} = \mathbf{SO}\text{-Krom}$)** (Grädel 1991/1992) | [`Theorem.lean`](theorems/93-gradels-theorem-nl-so-krom/Theorem.lean) | [`proof.md`](theorems/93-gradels-theorem-nl-so-krom/proof.md) | [`audit.md`](theorems/93-gradels-theorem-nl-so-krom/audit.md) | [`paper.tex`](theorems/93-gradels-theorem-nl-so-krom/paper.tex) · [`paper.pdf`](theorems/93-gradels-theorem-nl-so-krom/paper.pdf) |
+| 94 | **The First-Order 0–1 Law on Random Graphs** (Glebskii et al. 1969, Fagin 1976) | [`Theorem.lean`](theorems/94-fo-zero-one-law-random-graphs/Theorem.lean) | [`proof.md`](theorems/94-fo-zero-one-law-random-graphs/proof.md) | [`audit.md`](theorems/94-fo-zero-one-law-random-graphs/audit.md) | [`paper.tex`](theorems/94-fo-zero-one-law-random-graphs/paper.tex) · [`paper.pdf`](theorems/94-fo-zero-one-law-random-graphs/paper.pdf) |
+| 95 | **The Pumping Lemma (Regular & CFG) and Ogden's Lemma** (Rabin–Scott 1959, BPS 1961, Ogden 1968) | [`Theorem.lean`](theorems/95-pumping-and-ogdens-lemmas/Theorem.lean) | [`proof.md`](theorems/95-pumping-and-ogdens-lemmas/proof.md) | [`audit.md`](theorems/95-pumping-and-ogdens-lemmas/audit.md) | [`paper.tex`](theorems/95-pumping-and-ogdens-lemmas/paper.tex) · [`paper.pdf`](theorems/95-pumping-and-ogdens-lemmas/paper.pdf) |
 
 ---
 
@@ -866,11 +871,50 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `tseitin_proper_subset_sat` & `tseitin_width_lower_bound`: Path-flipping proper-subset satisfiability and BSW medium-measure clause extraction.
 - **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
 
+### 91. Fortune's Theorem (Sparse $\mathbf{coNP}$-Hard Sets)
+- **Directory:** [`theorems/91-fortunes-theorem-sparse-conp/`](theorems/91-fortunes-theorem-sparse-conp/)
+- **Historical Context:** Steven Fortune (1979) proved that if a sparse set is $\mathbf{coNP}$-hard under polynomial-time many-one reductions, then $\mathbf{P} = \mathbf{NP}$.
+- **Formalized Statements:**
+  - `Formula.eval_subst` & `many_distinct_images_implies_sat`: Substitution soundness and sparse-set collision extraction.
+  - `fortuneStep_sound` & `fortunes_theorem`: Soundness of self-reducibility tree pruning and polynomial-time SAT decision.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 92. Schöning's Low Hierarchy Theorem
+- **Directory:** [`theorems/92-schonings-low-hierarchy/`](theorems/92-schonings-low-hierarchy/)
+- **Historical Context:** Uwe Schöning (1983) defined the Low Hierarchy $\mathrm{Low}_k$ inside $\mathbf{NP}$, proving $\mathbf{NP} \cap \mathbf{coNP} \subseteq \mathrm{Low}_1$, monotonicity, $\mathbf{PH}$ collapse from $\mathbf{NP}$-complete members, and $\mathbf{NP} \cap \mathbf{P/poly} \subseteq \mathrm{Low}_3$.
+- **Formalized Statements:**
+  - `np_inter_conp_in_low1`, `low_hierarchy_monotone`, `low_npc_collapses_ph`, & `np_ppoly_in_low3`.
+- **Proof Architecture & Axioms:** `np_ppoly_in_low3` uses **zero axioms**; monotonicity/collapse use `[propext]`; `np_inter_conp_in_low1` uses `[propext, Quot.sound]`.
+
+### 93. Grädel's Theorem ($\mathbf{NL} = \mathbf{SO}\text{-Krom}$)
+- **Directory:** [`theorems/93-gradels-theorem-nl-so-krom/`](theorems/93-gradels-theorem-nl-so-krom/)
+- **Historical Context:** Erich Grädel (1991/1992) proved $\mathbf{NL} = \mathbf{SO}\exists\text{-Krom}$ over finite ordered structures.
+- **Formalized Statements:**
+  - `so_krom_cycle_implies_unsat` & `so_krom_reduces_to_2sat`: 2-SAT implication-graph reduction ($\mathbf{SO}\exists\text{-Krom} \subseteq \mathbf{NL}$).
+  - `nl_nonreach_iff_so_krom`: Exact equivalence between digraph non-reachability and $\mathbf{SO}\exists$-Krom ($\mathbf{NL} \subseteq \mathbf{SO}\exists\text{-Krom}$).
+- **Proof Architecture & Axioms:** `so_krom_reduces_to_2sat` uses **zero axioms**; `so_krom_cycle_implies_unsat` uses `[propext]`; `nl_nonreach_iff_so_krom` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 94. The First-Order 0–1 Law on Random Graphs
+- **Directory:** [`theorems/94-fo-zero-one-law-random-graphs/`](theorems/94-fo-zero-one-law-random-graphs/)
+- **Historical Context:** Glebskii–Kogan–Liogon'kii–Talanov (1969) and Ronald Fagin (1976) proved that every first-order graph sentence holds with asymptotic probability $0$ or $1$ in $G(n, 1/2)$.
+- **Formalized Statements:**
+  - `ef_implies_fo_equiv` & `extension_implies_ef_equiv`: EF soundness and extension-axiom winning strategy.
+  - `extension_failure_count` & `fo_zero_one_law`: Exact $(2^k - 1)^{n-k}$ failure counting and 0–1 dichotomy.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 95. The Pumping Lemma (Regular & Context-Free) and Ogden's Lemma
+- **Directory:** [`theorems/95-pumping-and-ogdens-lemmas/`](theorems/95-pumping-and-ogdens-lemmas/)
+- **Historical Context:** Rabin–Scott (1959), Bar-Hillel–Perles–Shamir (1961), and William F. Ogden (1968) established the canonical pumping lemmas for regular and context-free languages.
+- **Formalized Statements:**
+  - `regular_pumping_lemma`: DFA prefix-state pigeonhole pumping.
+  - `cfg_ogden_lemma` & `cfg_pumping_lemma`: Marked-position branch-chain pumping in CNF grammars and its all-marked CFG corollary.
+- **Proof Architecture & Axioms:** `regular_pumping_lemma` uses `[propext, Quot.sound]`; `cfg_ogden_lemma` and `cfg_pumping_lemma` use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **90/90** roadmap theorems (Phase 1: 34/34 + Phase 2: 56/56) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **95/95** roadmap theorems (Phase 1: 34/34 + Phase 2: 61/61) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -972,6 +1016,11 @@ All **90/90** roadmap theorems (Phase 1: 34/34 + Phase 2: 56/56) are formalized 
 - [x] Nayak's Quantum Random Access Code Lower Bound (`88-nayak-quantum-rac-bound`)
 - [x] Deutsch–Jozsa & Simon's Quantum Query Separations (`89-simon-deutsch-jozsa-separations`)
 - [x] Tseitin Resolution Width Lower Bound (`90-tseitin-resolution-width`)
+- [x] Fortune's Theorem — Sparse $\mathbf{coNP}$-Hard Sets (`91-fortunes-theorem-sparse-conp`)
+- [x] Schöning's Low Hierarchy Theorem (`92-schonings-low-hierarchy`)
+- [x] Grädel's Theorem — $\mathbf{NL} = \mathbf{SO}\text{-Krom}$ (`93-gradels-theorem-nl-so-krom`)
+- [x] The First-Order 0–1 Law on Random Graphs (`94-fo-zero-one-law-random-graphs`)
+- [x] The Pumping Lemma (Regular & CFG) and Ogden's Lemma (`95-pumping-and-ogdens-lemmas`)
 
 ---
 
