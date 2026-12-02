@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Valiant--Vazirani Isolation Lemma in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Valiant--Vazirani Isolation Lemma (1986) in pure Lean 4 using exact integer counting over $\mathbb{F}_2^n$: for every nonempty subset $S \subseteq \mathbb{F}_2^n$, there exists $k \le n + 1$ such that at least $1/8$ of all affine hash functions $H_{A, b}(x) = A x \oplus b : \mathbb{F}_2^n \to \mathbb{F}_2^k$ isolate $S$ to a unique element $|S \cap H_{A, b}^{-1}(0^k)| = 1$.
+\end{abstract}
+
+\section{Historical Background}
+In 1986, Leslie Valiant and Vijay Vazirani proved that $\mathbf{NP}$ reduces via randomized polynomial-time reductions to $\mathrm{USAT}$ (Unique Satisfiability): adding $k$ random linear parity constraints over $\mathbb{F}_2$ isolates an arbitrary nonempty solution set to a single solution with constant probability when $k \approx \log_2 |S| + 2$. This isolation lemma also serves as the probabilistic foundation of Toda's Theorem ($\mathbf{PH} \subseteq \mathbf{P}^{\mathbf{\#P}}$).
+
+\section{Main Theorem}
+\begin{theorem}[Valiant--Vazirani, 1986]
+Let $S \subseteq \mathbb{F}_2^n$ be nonempty. There exists $k \in \{0, \dots, n + 1\}$ such that for a uniformly random affine map $H : \mathbb{F}_2^n \to \mathbb{F}_2^k$,
+\[
+  \Pr_H\bigl[|S \cap H^{-1}(0^k)| = 1\bigr] \;\ge\; \frac{1}{8}.
+\]
+\end{theorem}
+\begin{proof}
+Each affine row $(a, b) \in \mathbb{F}_2^n \times \mathbb{F}_2$ satisfies $\Pr[\langle a, x \rangle = b] = 1/2$ and, for $x \neq y$, $\Pr[\langle a, x \rangle = b = \langle a, y \rangle] = 1/4$ (since $\langle a, x \oplus y \rangle = 0$ holds for exactly $2^{n-1}$ vectors $a$). Over $k$ independent rows, the single-hit count is $(2^n)^k$ and the pairwise collision count is $(2^{n-1})^k$. By the Bonferroni lower bound over disjoint unique-hit events,
+\[
+  |\{H : |S \cap H^{-1}(0^k)| = 1\}| \;\ge\; |S|(2^n)^k - |S|(|S| - 1)(2^{n-1})^k.
+\]
+For $|S| = 1$, $k = 0$ isolates with probability $1$. For $2 \le |S| \le 2^n$, choosing $k \in [2, n + 1]$ with $2^{k-2} \le |S| \le 2^{k-1}$ yields $8 \cdot |\{H : |S \cap H^{-1}(0^k)| = 1\}| \ge 4^k (2^{n-1})^k = (2^{n+1})^k$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

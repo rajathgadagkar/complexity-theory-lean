@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Sipser--G\'acs--Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$) in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Sipser--G\'acs--Lautemann Theorem (1983) in pure Lean 4: every language in $\mathbf{BPP}$ lies in $\mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$. Our formalization proves Lautemann's XOR-shift covering lemma completely from first principles using exact integer counting over $\{0, 1\}^m$.
+\end{abstract}
+
+\section{Historical Background}
+Following Sipser's 1983 hashing proof of $\mathbf{BPP} \subseteq \mathbf{\Sigma_4^p}$ and G\'acs's refinement to $\mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$, Clemens Lautemann (1983) gave an elementary probabilistic proof showing that a dense subset $A \subseteq \{0, 1\}^m$ can be shifted by $m$ XOR translates to cover the entire hypercube, whereas a sparse subset cannot.
+
+\section{Main Theorems}
+\begin{lemma}[Lautemann's Covering Lemma, 1983]
+Let $A \subseteq \{0, 1\}^m$ and $k \in \mathbb{N}$.
+\begin{enumerate}
+  \item If $k \cdot |A| < 2^m$, then for all $s_1, \dots, s_k \in \{0, 1\}^m$, $\bigcup_{j=1}^k (A \oplus s_j) \neq \{0, 1\}^m$.
+  \item If $2^m \cdot |A^c|^k < (2^m)^k$, then there exist $s_1, \dots, s_k \in \{0, 1\}^m$ such that $\bigcup_{j=1}^k (A \oplus s_j) = \{0, 1\}^m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Each translate $A \oplus s_j$ has size $|A|$ since $r \mapsto r \oplus s_j$ is an involution; by the union bound, $|\bigcup_{j=1}^k (A \oplus s_j)| \le k \cdot |A| < 2^m$.
+
+(2) For each fixed $r \in \{0, 1\}^m$, the number of $k$-tuples $(s_1, \dots, s_k) \in (\{0, 1\}^m)^k$ with $r \oplus s_j \notin A$ for all $j$ is $|A^c|^k$. Summing over all $2^m$ values of $r$, fewer than $(2^m)^k$ tuples fail to cover some $r$; hence a covering tuple exists.
+\end{proof}
+
+\begin{theorem}[Sipser--G\'acs--Lautemann, 1983]
+$\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$.
+\end{theorem}
+\begin{proof}
+For $m \ge 2$ and error probability $\le 1 / (2m)$, Lautemann's Lemma with $k = m$ gives $x \in L \iff \exists (s_1, \dots, s_m)\, \forall r\, \exists j,\, V(x, r \oplus s_j) = 1$, placing $L \in \mathbf{\Sigma_2^p}$. Since $\mathbf{BPP}$ is closed under complement, $L \in \mathbf{\Pi_2^p}$ as well.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

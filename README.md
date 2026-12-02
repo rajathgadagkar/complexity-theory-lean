@@ -20,6 +20,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 12 | **Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for $\mathrm{SAT}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/12-weak-karp-lipton/Theorem.lean) | [`proof.md`](theorems/12-weak-karp-lipton/proof.md) | [`audit.md`](theorems/12-weak-karp-lipton/audit.md) | [`paper.tex`](theorems/12-weak-karp-lipton/paper.tex) · [`paper.pdf`](theorems/12-weak-karp-lipton/paper.pdf) |
 | 13 | **Karchmer–Wigderson Games (Formula Depth = Communication)** (Karchmer–Wigderson 1988) | [`Theorem.lean`](theorems/13-karchmer-wigderson-games/Theorem.lean) | [`proof.md`](theorems/13-karchmer-wigderson-games/proof.md) | [`audit.md`](theorems/13-karchmer-wigderson-games/audit.md) | [`paper.tex`](theorems/13-karchmer-wigderson-games/paper.tex) · [`paper.pdf`](theorems/13-karchmer-wigderson-games/paper.pdf) |
 | 14 | **Baker–Gill–Solovay Theorem (Relativization of $\mathbf{P}$ vs. $\mathbf{NP}$)** (Baker–Gill–Solovay 1975) | [`Theorem.lean`](theorems/14-baker-gill-solovay-oracles/Theorem.lean) | [`proof.md`](theorems/14-baker-gill-solovay-oracles/proof.md) | [`audit.md`](theorems/14-baker-gill-solovay-oracles/audit.md) | [`paper.tex`](theorems/14-baker-gill-solovay-oracles/paper.tex) · [`paper.pdf`](theorems/14-baker-gill-solovay-oracles/paper.pdf) |
+| 15 | **Lower Bounds for Parity: Depth-2 Circuits & Khrapchenko's Formula Bound** (Khrapchenko 1971) | [`Theorem.lean`](theorems/15-parity-depth2-khrapchenko/Theorem.lean) | [`proof.md`](theorems/15-parity-depth2-khrapchenko/proof.md) | [`audit.md`](theorems/15-parity-depth2-khrapchenko/audit.md) | [`paper.tex`](theorems/15-parity-depth2-khrapchenko/paper.tex) · [`paper.pdf`](theorems/15-parity-depth2-khrapchenko/paper.pdf) |
+| 16 | **$\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$** (Meyer / Berman–Hartmanis 1977) | [`Theorem.lean`](theorems/16-p-poly-eq-p-sparse/Theorem.lean) | [`proof.md`](theorems/16-p-poly-eq-p-sparse/proof.md) | [`audit.md`](theorems/16-p-poly-eq-p-sparse/audit.md) | [`paper.tex`](theorems/16-p-poly-eq-p-sparse/paper.tex) · [`paper.pdf`](theorems/16-p-poly-eq-p-sparse/paper.pdf) |
+| 17 | **Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)** (Sipser–Gács–Lautemann 1983) | [`Theorem.lean`](theorems/17-sipser-gacs-lautemann/Theorem.lean) | [`proof.md`](theorems/17-sipser-gacs-lautemann/proof.md) | [`audit.md`](theorems/17-sipser-gacs-lautemann/audit.md) | [`paper.tex`](theorems/17-sipser-gacs-lautemann/paper.tex) · [`paper.pdf`](theorems/17-sipser-gacs-lautemann/paper.pdf) |
+| 18 | **Valiant–Vazirani Isolation Lemma** (Valiant–Vazirani 1986) | [`Theorem.lean`](theorems/18-valiant-vazirani-isolation/Theorem.lean) | [`proof.md`](theorems/18-valiant-vazirani-isolation/proof.md) | [`audit.md`](theorems/18-valiant-vazirani-isolation/audit.md) | [`paper.tex`](theorems/18-valiant-vazirani-isolation/paper.tex) · [`paper.pdf`](theorems/18-valiant-vazirani-isolation/paper.pdf) |
 
 ---
 
@@ -157,6 +161,42 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `exists_oracle_P_ne_NP`: For any enumeration of deterministic polynomial-time oracle machines, the stage-diagonalized oracle $B := \mathrm{bgsOracle}(\mathrm{enum})$ defeats every machine on $L_B = \{1^n : \exists w \in \{0, 1\}^n,\; B(w) = \mathrm{true}\} \in \mathbf{NP}^B$.
 - **Proof Architecture & Axioms:** Explicit stage-by-stage oracle construction (`bgsStage`) with frozen-prefix stability and limit oracle `bgsOracle`. `exists_oracle_P_eq_NP` uses **zero axioms**; `exists_oracle_P_ne_NP` uses `[propext, Classical.choice, Quot.sound]`.
 
+### 15. Lower Bounds for Parity: Depth-2 Circuits & Khrapchenko's Formula Bound
+- **Directory:** [`theorems/15-parity-depth2-khrapchenko/`](theorems/15-parity-depth2-khrapchenko/)
+- **Historical Context:** Because $\mathrm{PARITY}_n$ is maximally sensitive (flipping any input bit flips the output), it serves as the canonical benchmark for restricted circuit classes. Its $2^{n-1}$ depth-2 (DNF/CNF) lower bound forms the base case of the bounded-depth hierarchy, while Valery Khrapchenko (1971) established the tight quadratic lower bound $L(F) \ge n^2$ for fan-in-2 De Morgan formulas.
+- **Formalized Statements:**
+  - `parity_dnf_size_lower_bound` & `parity_cnf_size_lower_bound`: For every $n \ge 1$, every DNF (resp. CNF) computing $\mathrm{PARITY}_n$ has at least $2^{n-1}$ terms (resp. clauses).
+  - `khrapchenko_bound`: For every De Morgan formula $F$ and duplicate-free $A \subseteq F^{-1}(1)$, $B \subseteq F^{-1}(0)$, $|E(A, B)|^2 \le L(F) \cdot |A| \cdot |B|$.
+  - `parity_formula_size_lower_bound`: Every De Morgan formula computing $\mathrm{PARITY}_n$ ($n \ge 1$) has at least $n^2$ leaves.
+- **Proof Architecture & Axioms:** Proves single-bit sensitivity (`parity_flip`), full-variable coverage of satisfiable DNF terms, De Morgan CNF-to-DNF duality, and Khrapchenko's structural induction using a purely integer AM-GM / Cauchy–Schwarz step (`khrapchenko_step`) over `Nat`. Axioms: `[propext, Classical.choice, Quot.sound]` (`parity_flip` uses only `[propext, Quot.sound]`).
+
+### 16. $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$ (Meyer / Berman–Hartmanis Equivalence)
+- **Directory:** [`theorems/16-p-poly-eq-p-sparse/`](theorems/16-p-poly-eq-p-sparse/)
+- **Historical Context:** Attributed to Albert Meyer (and recorded by Berman and Hartmanis, 1977), the equality $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$ bridges non-uniform circuit complexity and uniform oracle computation: polynomial-size advice is equivalent to polynomial-time Turing reducibility to a sparse oracle ($|S \cap \{0, 1\}^n| \le n^c + c$).
+- **Formalized Statements:**
+  - `adviceOracle_isSparse` & `reconstructAdvice_eq`: Every advice sequence encodes into a linearly sparse oracle ($\le 2m$ strings of length $m$) from which $a_n$ is reconstructed bit-for-bit.
+  - `mem_sparseTable_iff`, `sparseTable_length_le`, `decodeTable_encodeTable`, & `encodeTable_sparseTable_poly_bound`: Compressing $S^{\le n^d + d}$ via a prefix-free binary code yields a decodable advice bitstring of polynomial length $\le n^e + e$.
+  - `eval_eq_eval_sparseTable` & `p_poly_iff_p_sparse`: Exact oracle-tree simulation and full class equivalence $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$.
+- **Proof Architecture & Axioms:** Concrete `List Bool` encodings (`encodePair`/`decodePair`, `encodeEntry`/`decodeTable`), explicit slice-cardinality sparsity bounds, and first-principles polynomial closure over `Nat`. Axioms: `[propext, Classical.choice, Quot.sound]` (`reconstructAdvice_eq` and `sparseTable_length_le` use only `[propext, Quot.sound]`).
+
+### 17. The Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)
+- **Directory:** [`theorems/17-sipser-gacs-lautemann/`](theorems/17-sipser-gacs-lautemann/)
+- **Historical Context:** Following Sipser (1983) and Gács (1983), Clemens Lautemann (1983) gave an elementary probabilistic covering proof placing $\mathbf{BPP}$ inside the second level of the polynomial hierarchy: a dense acceptance set $A \subseteq \{0, 1\}^m$ admits $m$ XOR-translates covering the hypercube, whereas a sparse set admits none.
+- **Formalized Statements:**
+  - `count_vxor_eq` & `count_allTuples_pred`: Exact XOR-translation cardinality invariance and product counting over shift $k$-tuples.
+  - `small_set_no_cover` & `large_set_exists_cover`: Lautemann's Covering Lemma ($k \cdot |A| < 2^m \implies$ no $k$-cover; $2^m \cdot |A^c|^k < (2^m)^k \implies$ a $k$-cover exists).
+  - `lautemann_bpp_characterization` & `bpp_subset_sigma2_inter_pi2`: Concrete $m \ge 2$ parameter instantiation and $\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$.
+- **Proof Architecture & Axioms:** Pure `Nat` counting over `allVecs m` and `allTuples m k` using XOR involutions and finite union bounds. Axioms: `[propext, Classical.choice, Quot.sound]` (`count_vxor_eq` uses only `[propext, Quot.sound]`).
+
+### 18. The Valiant–Vazirani Isolation Lemma
+- **Directory:** [`theorems/18-valiant-vazirani-isolation/`](theorems/18-valiant-vazirani-isolation/)
+- **Historical Context:** In 1986, Leslie Valiant and Vijay Vazirani proved that $\mathbf{NP}$ reduces via randomized polynomial-time reductions to Unique-SAT ($\mathrm{USAT}$): intersecting any nonempty solution set $S \subseteq \mathbb{F}_2^n$ with the kernel of a random affine map $H_{A, b}(x) = A x \oplus b : \mathbb{F}_2^n \to \mathbb{F}_2^k$ isolates a unique survivor with probability at least $1/8$ when $k \approx \log_2 |S| + 2$.
+- **Formalized Statements:**
+  - `dot_zero_count`: For every nonzero $v \in \mathbb{F}_2^n$, exactly $2^{n-1}$ vectors satisfy $\langle a, v \rangle = 0$.
+  - `hash_zero_count` & `hash_pair_zero_count`: Exact uniformity ($(2^n)^k$) and pairwise independence ($(2^{n-1})^k$) of $k$-row affine hashing.
+  - `isolates_count_lower_bound` & `valiant_vazirani_isolation`: Bonferroni lower bound and exact integer isolation bound: for every nonempty $S \subseteq \mathbb{F}_2^n$, $\exists k \le n + 1$ with $|\mathrm{AllHashes}| \le 8 \cdot |\{H : |S \cap H^{-1}(0^k)| = 1\}|$.
+- **Proof Architecture & Axioms:** Exact integer counting over $\mathbb{F}_2$ inner products, single- and multi-row hash families, and disjoint unique-hit events. Axioms: `[propext, Classical.choice, Quot.sound]` (`dot_xor_right` uses `[propext]`; `dot_zero_count` and `row_zero_count` use `[propext, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
@@ -176,7 +216,7 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
 - [x] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles) (`14-baker-gill-solovay-oracles`)
 - [ ] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$)
-- [ ] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets
+- [x] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets (`16-p-poly-eq-p-sparse`)
 
 ### Circuit Complexity & Non-Uniformity
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
@@ -184,14 +224,14 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [ ] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) and $\mathbf{PSPACE} \subseteq \mathbf{P/poly} \implies \mathbf{PSPACE} = \mathbf{\Sigma_2^p}$
 - [ ] Kannan's Theorem & Meyer's Theorem
 - [ ] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$
-- [ ] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound
+- [x] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound (`15-parity-depth2-khrapchenko`)
 - [ ] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$)
 - [ ] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Håstad's Switching Lemma / Razborov–Smolensky)
 
 ### Randomness, Algebraic Methods, Interactive Proofs & PCPs
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
-- [ ] Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)
-- [ ] Valiant–Vazirani Isolation Lemma
+- [x] Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$) (`17-sipser-gacs-lautemann`)
+- [x] Valiant–Vazirani Isolation Lemma (`18-valiant-vazirani-isolation`)
 - [ ] Random Self-Reducibility of the Permanent (Lipton 1991)
 - [ ] Graph Non-Isomorphism ($\mathrm{GNI} \in \mathbf{IP}$), $\mathbf{IP} \subseteq \mathbf{PSPACE}$, and Two-Prover $\mathbf{MIP} \subseteq \mathbf{NEXP}$
 - [ ] Public Coins: Goldwasser–Sipser Protocol & $\mathrm{GNI} \in \mathbf{AM}$

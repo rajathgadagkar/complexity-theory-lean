@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Lower Bounds for Parity in Restricted Models: Depth-2 Circuits and Khrapchenko's Formula Bound in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize two foundational circuit lower bounds for the Boolean parity function $\mathrm{PARITY}_n$ in pure Lean 4: (1) every DNF or CNF formula computing $\mathrm{PARITY}_n$ ($n \ge 1$) requires at least $2^{n-1}$ terms or clauses, and (2) Khrapchenko's Theorem (1971), $|E(A, B)|^2 \le L(F) \cdot |A| \cdot |B|$, yielding the tight quadratic De Morgan formula size lower bound $L(F) \ge n^2$ for $\mathrm{PARITY}_n$.
+\end{abstract}
+
+\section{Historical Background}
+Because $\mathrm{PARITY}_n(x_1, \dots, x_n) = x_1 \oplus \dots \oplus x_n$ flips value whenever any single input bit is flipped, it serves as the canonical hard function for restricted circuit classes. Its $2^{n-1}$ depth-2 lower bound motivates the bounded-depth circuit hierarchy ($\mathrm{PARITY} \notin \mathbf{AC}^0$), while Valery Khrapchenko's 1971 boundary-edge inequality established the optimal $n^2$ lower bound for fan-in-2 De Morgan formulas.
+
+\section{Main Theorems}
+\begin{theorem}[Depth-2 Exponential Lower Bound]
+For every $n \ge 1$, every DNF formula $d$ computing $\mathrm{PARITY}_n$ has at least $2^{n-1}$ terms, and every CNF formula $\varphi$ computing $\mathrm{PARITY}_n$ has at least $2^{n-1}$ clauses.
+\end{theorem}
+
+\begin{theorem}[Khrapchenko, 1971]
+For every De Morgan formula $F$ over $n$ variables and all finite subsets $A \subseteq F^{-1}(1)$ and $B \subseteq F^{-1}(0)$,
+\[
+  |E(A, B)|^2 \;\le\; L(F) \cdot |A| \cdot |B|,
+\]
+where $L(F)$ is the number of leaves in $F$ and $E(A, B) = \{(x, y) \in A \times B : d_H(x, y) = 1\}$. In particular, every De Morgan formula computing $\mathrm{PARITY}_n$ ($n \ge 1$) satisfies $L(F) \ge n^2$.
+\end{theorem}
+\begin{proof}
+By structural induction on $F$. At a literal leaf, each $x \in A$ has at most one neighbor in $B$ (obtained by flipping the leaf's variable), and symmetrically each $y \in B$ has at most one neighbor in $A$, so $|E(A, B)|^2 \le |A| \cdot |B|$. At an $\lor$-gate $F_1 \lor F_2$, partition $A = A_1 \sqcup A_2$ according to $F_1(x)$ and apply the integer AM-GM / Cauchy--Schwarz step
+\[
+  e_1^2 \le L_1 a_1 b \;\land\; e_2^2 \le L_2 a_2 b \implies (e_1 + e_2)^2 \le (L_1 + L_2)(a_1 + a_2)b.
+\]
+The $\land$-gate case is dual by partitioning $B$. For $\mathrm{PARITY}_n$, $|A| = |B| = 2^{n-1}$ and $|E(A, B)| \ge n \cdot 2^{n-1}$, so cancelling $(2^{n-1})^2 > 0$ yields $L(F) \ge n^2$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

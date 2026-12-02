@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Polynomial-Size Advice Equals Polynomial-Time Turing Reducibility to Sparse Sets in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Meyer / Berman--Hartmanis characterization $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$ in pure Lean 4 over concrete binary strings $\{0, 1\}^*$, including linear sparsity of advice encoding, exact polynomial-query advice reconstruction, prefix-free sparse-table serialization with polynomial bit-length bounds, and exact oracle-tree simulation.
+\end{abstract}
+
+\section{Historical Background}
+A language $S \subseteq \{0, 1\}^*$ is \emph{sparse} if $|S \cap \{0, 1\}^n| \le n^c + c$ for some constant $c$. Attributed to Albert Meyer (and recorded by Berman and Hartmanis, 1977), the equality $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$ reveals that non-uniform polynomial-length advice is computationally equivalent to uniform polynomial-time access to a low-density oracle.
+
+\section{Main Theorem}
+\begin{theorem}[$\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$]
+A language $L \subseteq \{0, 1\}^*$ belongs to $\mathbf{P/poly}$ if and only if $L \in \mathbf{P}^S$ for some sparse language $S$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Given an advice sequence $\{a_n\}$ with $|a_n| \le n^c + c$, encode $(n, k)$ uniquely as $0^n 1 0^k$ and define the oracle $S$ containing $0 \cdot 0^n 1 0^i$ iff $(a_n)_i = 1$ and $1 \cdot 0^n 1 0^{|a_n|}$. For every length $m$, each string in $S \cap \{0, 1\}^m$ is uniquely determined by its leading tag bit and $n < m$, so $|S \cap \{0, 1\}^m| \le 2m \le m^2 + 2$. A polynomial-time oracle machine recovers $|a_n|$ and all bits of $a_n$ with polynomial-length queries and runs the advice verifier.
+
+($\Leftarrow$) Given a $c$-sparse oracle $S$ and a polynomial-time oracle machine making queries of length $\le B(n) = n^d + d$, the finite table $T_n = S^{\le B(n)}$ has at most $(B(n)+1)(B(n)^c + c)$ strings, each of length $\le B(n)$. Serializing $T_n$ via a prefix-free binary code ($0 \mapsto 00$, $1 \mapsto 01$, delimiter $\mapsto 11$) produces a single advice string of polynomial length $\le n^e + e$ from which every query of length $\le B(n)$ is answered identically to $S$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}
