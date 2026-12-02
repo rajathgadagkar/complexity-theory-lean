@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Dinur's PCP Gap Amplification Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, 100\% constructive, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib, zero \texttt{Classical.choice}) formalization of the combinatorial gap-amplification and polynomial-size recurrence core of Irit Dinur's proof of the PCP Theorem (STOC 2006 / JACM 2007, 2019 G\"odel Prize).
+\end{abstract}
+
+\section{Historical Context}
+Irit Dinur (2006/2007) gave a purely combinatorial proof of the PCP Theorem ($\mathbf{NP} = \mathbf{PCP}(O(\log n), O(1))$) by iterating a linear-size gap-amplification step (preprocessing, expander graph powering, and alphabet reduction) $O(\log m)$ times to amplify $\mathrm{UNSAT}$ from $1/m$ to a fixed constant $\gamma > 0$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/58-dinur-pcp-gap-amplification/Theorem.lean} under \texttt{ComplexityTheory.DinurPCP}.
+
+\begin{theorem}[Logarithmic Gap Amplification (\texttt{dinur\_round\_invariant}, \texttt{dinur\_log\_rounds\_constant\_gap})]
+For any \texttt{DinurSequence p q} starting from an unsatisfiable 2-CSP ($1 \le \mathrm{unsat}(0)$ on $m = \mathrm{edges}(0)$ constraints), after $k = \lfloor \log_2 m \rfloor + 1$ rounds the unsatisfiability fraction is guaranteed to reach the constant cap: $p \cdot \mathrm{edges}(k) \le q \cdot \mathrm{unsat}(k)$.
+\end{theorem}
+
+\begin{theorem}[Polynomial Size Bound (\texttt{dinur\_poly\_size\_bound})]
+If each Dinur round grows the constraint count by at most factor $2^c$, then after $\lfloor \log_2 m \rfloor + 1$ rounds $\mathrm{edges}(\lfloor \log_2 m \rfloor + 1) \le 2^c \cdot m^{c + 1}$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice} across all five theorems.
+
+\end{document}

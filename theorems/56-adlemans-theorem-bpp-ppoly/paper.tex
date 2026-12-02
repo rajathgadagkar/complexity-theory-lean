@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$)}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Leonard M.~Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$, FOCS 1978) completely in exact natural-number arithmetic. We prove an exact integer moment-generating identity, a pure-\texttt{Nat} Chernoff majority bound ($32^k$ vs.\ $25^k$), and the existence of a single universal zero-error advice tuple $r^* \in R^{6n + 2}$ deciding $L$ on all $2^n$ inputs.
+\end{abstract}
+
+\section{Historical Context}
+Leonard M.~Adleman (FOCS 1978, 2002 Turing Award) proved that every $\mathbf{BPP}$ language admits polynomial-size deterministic circuits (non-uniform advice), amplifying error probability below $2^{-n}$ so that a union bound yields a single coin sequence valid for every $n$-bit input.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/56-adlemans-theorem-bpp-ppoly/Theorem.lean} under \texttt{ComplexityTheory.AdlemanBPP}.
+
+\begin{lemma}[Pure-\texttt{Nat} Chernoff Majority Bound (\texttt{sum\_weight\_allTuples}, \texttt{adleman\_chernoff\_bound})]
+If $4 \cdot \mathrm{errCount}(x) \le m$, then over $2k$ independent trials $\mathrm{badTuples}(x) \cdot 32^k \le 25^k \cdot m^{2k}$.
+\end{lemma}
+
+\begin{theorem}[Adleman's Theorem (\texttt{adlemans\_theorem})]
+For any input list of size $\le 2^n$, nonempty coin space $R$, and $\mathbf{BPP}$ decider $M$ with error $\le 1/4$ on every input, there exists a single fixed advice tuple $r^* \in R^{6n + 2}$ such that $\mathrm{majVote}\,M\,x\,r^* = L(x)$ for every $x$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

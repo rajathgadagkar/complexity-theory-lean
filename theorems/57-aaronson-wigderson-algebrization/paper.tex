@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Aaronson--Wigderson Algebrization Barrier}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the multilinear extension and structural core of the Aaronson--Wigderson Algebrization Barrier (STOC 2008 / ACM TOCT 2009). We construct the exact Lagrange multilinear low-degree extension $\widetilde{A}$ of any Boolean oracle $A$, prove hypercube agreement and point-oracle coordinate vanishing, and show with zero axioms that $\mathbf{P} \neq \mathbf{NP}$ does not algebrize.
+\end{abstract}
+
+\section{Historical Context}
+Scott Aaronson and Avi Wigderson (2008/2009) defined algebrization by granting oracle machines access to a low-degree polynomial extension $\widetilde{A}$ of an oracle $A$, proving that arithmetization techniques (such as $\mathbf{IP} = \mathbf{PSPACE}$) still cannot separate $\mathbf{P}$ from $\mathbf{NP}$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/57-aaronson-wigderson-algebrization/Theorem.lean} under \texttt{ComplexityTheory.Algebrization}.
+
+\begin{theorem}[Multilinear Low-Degree Extension (\texttt{mle\_agrees\_on\_hypercube}, \texttt{mle\_point\_eval})]
+For any Boolean oracle $A : \{0, 1\}^n \to \{0, 1\}$, $\mathrm{mle}(n, A, z) = A(z)$ for every $z \in \{0, 1\}^n$, and for a point oracle $A_w$, $\mathrm{mle}(n, A_w, z) = \mathrm{eqPoly}(w, z)$ vanishes on every mismatched Boolean coordinate.
+\end{theorem}
+
+\begin{theorem}[Algebrization Barrier (\texttt{algebrizing\_collapse\_pspace}, \texttt{p\_ne\_np\_does\_not\_algebrize})]
+Relative to a $\mathbf{PSPACE}$-complete oracle $A_0$ whose extension $\widetilde{A_0}$ is computable in $\mathbf{PSPACE}$, $\mathbf{P}^{\widetilde{A_0}} = \mathbf{NP}^{\widetilde{A_0}} = \mathbf{PSPACE}$. Hence no algebrizing separation of $\mathbf{P}$ and $\mathbf{NP}$ exists (proved with zero axioms).
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; barrier theorems use zero axioms).
+
+\end{document}

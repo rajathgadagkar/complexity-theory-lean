@@ -60,6 +60,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 52 | **Blum's Speedup Theorem** (Blum 1967) | [`Theorem.lean`](theorems/52-blum-speedup-theorem/Theorem.lean) | [`proof.md`](theorems/52-blum-speedup-theorem/proof.md) | [`audit.md`](theorems/52-blum-speedup-theorem/audit.md) | [`paper.tex`](theorems/52-blum-speedup-theorem/paper.tex) · [`paper.pdf`](theorems/52-blum-speedup-theorem/paper.pdf) |
 | 53 | **The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Odd Primes)** (Razborov 1987, Smolensky 1987) | [`Theorem.lean`](theorems/53-razborov-smolensky-modq-ac0p/Theorem.lean) | [`proof.md`](theorems/53-razborov-smolensky-modq-ac0p/proof.md) | [`audit.md`](theorems/53-razborov-smolensky-modq-ac0p/audit.md) | [`paper.tex`](theorems/53-razborov-smolensky-modq-ac0p/paper.tex) · [`paper.pdf`](theorems/53-razborov-smolensky-modq-ac0p/paper.pdf) |
 | 54 | **The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Boppana–Håstad–Zachos 1987, Schöning 1988) | [`Theorem.lean`](theorems/54-boppana-hastad-zachos-gi-ph/Theorem.lean) | [`proof.md`](theorems/54-boppana-hastad-zachos-gi-ph/proof.md) | [`audit.md`](theorems/54-boppana-hastad-zachos-gi-ph/audit.md) | [`paper.tex`](theorems/54-boppana-hastad-zachos-gi-ph/paper.tex) · [`paper.pdf`](theorems/54-boppana-hastad-zachos-gi-ph/paper.pdf) |
+| 55 | **Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$** (Fortnow 1997/2000, Williams 2006) | [`Theorem.lean`](theorems/55-fortnow-time-space-sat/Theorem.lean) | [`proof.md`](theorems/55-fortnow-time-space-sat/proof.md) | [`audit.md`](theorems/55-fortnow-time-space-sat/audit.md) | [`paper.tex`](theorems/55-fortnow-time-space-sat/paper.tex) · [`paper.pdf`](theorems/55-fortnow-time-space-sat/paper.pdf) |
+| 56 | **Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$)** (Adleman 1978) | [`Theorem.lean`](theorems/56-adlemans-theorem-bpp-ppoly/Theorem.lean) | [`proof.md`](theorems/56-adlemans-theorem-bpp-ppoly/proof.md) | [`audit.md`](theorems/56-adlemans-theorem-bpp-ppoly/audit.md) | [`paper.tex`](theorems/56-adlemans-theorem-bpp-ppoly/paper.tex) · [`paper.pdf`](theorems/56-adlemans-theorem-bpp-ppoly/paper.pdf) |
+| 57 | **The Aaronson–Wigderson Algebrization Barrier** (Aaronson–Wigderson 2008/2009) | [`Theorem.lean`](theorems/57-aaronson-wigderson-algebrization/Theorem.lean) | [`proof.md`](theorems/57-aaronson-wigderson-algebrization/proof.md) | [`audit.md`](theorems/57-aaronson-wigderson-algebrization/audit.md) | [`paper.tex`](theorems/57-aaronson-wigderson-algebrization/paper.tex) · [`paper.pdf`](theorems/57-aaronson-wigderson-algebrization/paper.pdf) |
+| 58 | **Dinur's PCP Gap Amplification Theorem** (Dinur 2006/2007) | [`Theorem.lean`](theorems/58-dinur-pcp-gap-amplification/Theorem.lean) | [`proof.md`](theorems/58-dinur-pcp-gap-amplification/proof.md) | [`audit.md`](theorems/58-dinur-pcp-gap-amplification/audit.md) | [`paper.tex`](theorems/58-dinur-pcp-gap-amplification/paper.tex) · [`paper.pdf`](theorems/58-dinur-pcp-gap-amplification/paper.pdf) |
 
 ---
 
@@ -540,11 +544,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `ph_collapse_of_pi2_subset_sigma2`, `boppana_hastad_zachos`, & `gi_not_np_complete_unless_ph_collapses`: Full $\mathbf{PH} = \mathbf{\Sigma_2^p}$ collapse and Graph Isomorphism non-completeness corollary.
 - **Proof Architecture & Axioms:** `bhz_shared_coin_soundness` uses `[propext, Quot.sound]`; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 55. Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$ (Indirect Diagonalization)
+- **Directory:** [`theorems/55-fortnow-time-space-sat/`](theorems/55-fortnow-time-space-sat/)
+- **Historical Context:** Lance Fortnow (1997/2000) introduced indirect diagonalization to prove $\mathrm{SAT} \notin \mathbf{DTISP}(n^c, n^d)$ whenever $c(c + d) < 2$, launching time-space lower bounds later sharpened by Ryan Williams (2006/2008).
+- **Formalized Statements:**
+  - `snapshot_simulation_iff`: Exact $\mathbf{\Sigma_2}$ snapshot alternation trading placing $\mathbf{DTISP}(T, S) \subseteq \mathbf{\Sigma_2 TIME}(b S + T / b)$.
+  - `fortnow_exponent_drop`, `fortnow_polylog_space_witness`, `fortnow_sublinear_space_witness`, & `fortnow_time_space_lower_bound`: Exact rational exponent collapse contradicting the Nondeterministic Time Hierarchy whenever $c(c + d) < 2$.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 5 theorems (3 exponent theorems use **zero axioms**; simulation and indirect diagonalization use `[propext, Quot.sound]`).
+
+### 56. Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$)
+- **Directory:** [`theorems/56-adlemans-theorem-bpp-ppoly/`](theorems/56-adlemans-theorem-bpp-ppoly/)
+- **Historical Context:** Leonard M. Adleman (FOCS 1978, 2002 Turing Award) proved $\mathbf{BPP} \subseteq \mathbf{P/poly}$ by amplifying error below $2^{-n}$ and applying a union bound over all $2^n$ inputs to extract a single universal advice string.
+- **Formalized Statements:**
+  - `sum_weight_allTuples`, `adleman_chernoff_bound`, & `adleman_arith`: Exact integer MGF identity, pure-`Nat` Chernoff bound ($\mathrm{badTuples}(x) \cdot 32^k \le 25^k \cdot m^{2k}$), and $2^n \cdot 25^{3n + 1} < 32^{3n + 1}$.
+  - `adlemans_theorem`: Existence of a single fixed advice tuple $r^* \in R^{6n + 2}$ deciding $L(x)$ with zero error on every $x$ in a domain of size $\le 2^n$.
+- **Proof Architecture & Axioms:** MGF, Chernoff, and arithmetic bounds use `[propext, Quot.sound]`; `adlemans_theorem` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 57. The Aaronson–Wigderson Algebrization Barrier
+- **Directory:** [`theorems/57-aaronson-wigderson-algebrization/`](theorems/57-aaronson-wigderson-algebrization/)
+- **Historical Context:** Scott Aaronson and Avi Wigderson (STOC 2008 / ACM TOCT 2009) introduced algebrization via multilinear low-degree oracle extensions $\widetilde{A}$, showing that arithmetization techniques still cannot separate $\mathbf{P}$ from $\mathbf{NP}$.
+- **Formalized Statements:**
+  - `mle_agrees_on_hypercube`, `mle_point_eval`, & `eqPoly_zero_of_mismatch`: Exact Lagrange multilinear low-degree extension over $\mathbb{Z}$, hypercube agreement, and point-oracle Boolean-coordinate vanishing.
+  - `algebrizing_collapse_pspace` & `p_ne_np_does_not_algebrize`: Relative to $\widetilde{\mathrm{TQBF}}$, $\mathbf{P}^{\widetilde{A_0}} = \mathbf{NP}^{\widetilde{A_0}} = \mathbf{PSPACE}$, refuting any algebrizing $\mathbf{P} \neq \mathbf{NP}$ separation.
+- **Proof Architecture & Axioms:** `algebrizing_collapse_pspace` and `p_ne_np_does_not_algebrize` use **zero axioms**; `eqPoly_zero_of_mismatch` uses `[propext, Quot.sound]`; MLE theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 58. Dinur's PCP Gap Amplification Theorem
+- **Directory:** [`theorems/58-dinur-pcp-gap-amplification/`](theorems/58-dinur-pcp-gap-amplification/)
+- **Historical Context:** Irit Dinur (STOC 2006 / JACM 2007, 2019 Gödel Prize) gave a purely combinatorial proof of the PCP Theorem by iterating linear-size gap amplification $O(\log m)$ times to boost $\mathrm{UNSAT}$ from $1/m$ to a fixed constant.
+- **Formalized Statements:**
+  - `unsat_implies_pos_unsatCount` & `dinur_completeness_preserved`: Exact 2-CSP unsatisfiability lower bound ($\ge 1$) and perfect completeness preservation across all rounds.
+  - `dinur_round_invariant`, `dinur_log_rounds_constant_gap`, & `dinur_poly_size_bound`: Exact $2^k$ amplification invariant proving $\lfloor \log_2 m \rfloor + 1$ rounds reach constant gap $p / q$ with exact polynomial size $\le 2^c \cdot m^{c + 1}$.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 5 theorems (`dinur_completeness_preserved` uses **zero axioms**; remaining 4 use `[propext, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
 
-All **54/54** roadmap theorems (Phase 1: 34/34 + Phase 2: 20/20) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **58/58** roadmap theorems (Phase 1: 34/34 + Phase 2: 24/24) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -610,6 +646,10 @@ All **54/54** roadmap theorems (Phase 1: 34/34 + Phase 2: 20/20) are formalized 
 - [x] Blum's Speedup Theorem (`52-blum-speedup-theorem`)
 - [x] The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime $p$) (`53-razborov-smolensky-modq-ac0p`)
 - [x] The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`54-boppana-hastad-zachos-gi-ph`)
+- [x] Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$ (`55-fortnow-time-space-sat`)
+- [x] Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$) (`56-adlemans-theorem-bpp-ppoly`)
+- [x] The Aaronson–Wigderson Algebrization Barrier (`57-aaronson-wigderson-algebrization`)
+- [x] Dinur's PCP Gap Amplification Theorem (`58-dinur-pcp-gap-amplification`)
 
 ---
 

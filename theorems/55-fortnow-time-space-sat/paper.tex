@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, 100\% constructive, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib, zero \texttt{Classical.choice}) formalization of Lance Fortnow's (1997/2000) indirect diagonalization proof of time-space tradeoffs for $\mathrm{SAT}$ ($\mathrm{SAT} \notin \mathbf{DTISP}(n^c, n^d)$ whenever $c(c + d) < 2$). We formalize snapshot alternation trading ($\mathbf{DTISP}(T, S) \subseteq \mathbf{\Sigma_2 TIME}(b S + T / b)$), the rational exponent drop, and the contradiction with the Nondeterministic Time Hierarchy.
+\end{abstract}
+
+\section{Historical Context}
+Lance Fortnow (1997/2000) introduced indirect diagonalization to prove that $\mathrm{SAT}$ cannot simultaneously be solved in near-linear time and subpolynomial space, launching a line of time-space lower bounds later sharpened by Ryan Williams (2006/2008).
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/55-fortnow-time-space-sat/Theorem.lean} under \texttt{ComplexityTheory.FortnowTimeSpace}.
+
+\begin{lemma}[Snapshot Alternation Trading (\texttt{snapshot\_simulation\_iff})]
+For any deterministic step function $\mathrm{step} : C \to C$, $\mathrm{iterStep}(\mathrm{step}, b \cdot m, c_0) = c_{\mathrm{final}}$ iff there exist snapshots $\mathrm{snap}(0) = c_0, \dots, \mathrm{snap}(b) = c_{\mathrm{final}}$ with $\mathrm{iterStep}(\mathrm{step}, m, \mathrm{snap}(i)) = \mathrm{snap}(i + 1)$ for all $i < b$.
+\end{lemma}
+
+\begin{theorem}[Fortnow's Indirect Diagonalization (\texttt{fortnow\_time\_space\_lower\_bound})]
+Whenever $c_N(c_N + d_N) < 2 D^2$, assuming $\mathrm{SAT} \in \mathbf{DTISP}(n^{c_N/D}, n^{d_N/D})$ collapses $\mathbf{NTIME}(n^{2 D^2}) \subseteq \mathbf{NTIME}(n^{c_N(c_N + d_N)})$, contradicting the Nondeterministic Time Hierarchy.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice} across all five theorems.
+
+\end{document}
