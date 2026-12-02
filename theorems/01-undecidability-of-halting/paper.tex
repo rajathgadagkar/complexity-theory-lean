@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{Undecidability of the Halting Problem and Post's Theorem:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization of Cantor's abstract diagonal theorem, Alan Turing's 1936 proof of the undecidability of the Halting Problem ($\mathrm{HALT}$), and Emil Post's 1944 characterization of decidable languages via Turing-recognizability. Notably, our formalization of Turing's diagonalization proof (`halting_undecidable`) is entirely constructive and depends on zero axioms in Lean 4's kernel.
+\end{abstract}
+
+\section{Historical Background}
+In 1928, David Hilbert and Wilhelm Ackermann formulated the \emph{Entscheidungsproblem}, asking whether an effective procedure exists to decide validity in first-order logic. In 1936, Alan Turing resolved the question negatively by introducing Turing machines, encoding machines as strings, constructing a universal simulator, and applying Georg Cantor's (1891) diagonal argument to show that no machine can decide whether an arbitrary machine halts on a given input. In 1944, Emil Post formalized the relationship between recursive (decidable) and recursively enumerable (Turing-recognizable) sets, showing that decidability is equivalent to simultaneous recognizability of a language and its complement.
+
+\section{Formal Model}
+\begin{definition}[Abstract Computability Model]
+A computability model consists of a type $\mathrm{Code}$ of encoded machines/strings, a universal evaluator $\mathrm{eval} : \mathrm{Code} \times \mathrm{Code} \to \mathrm{Option}\,\mathrm{Bool}$ (where $\mathrm{none}$ denotes divergence), an injective pairing function $\lfloor \cdot, \cdot \rfloor : \mathrm{Code} \times \mathrm{Code} \to \mathrm{Code}$, and effective combinators for diagonalization, output negation, and parallel dovetailing.
+\end{definition}
+
+\begin{definition}[Halting Language]
+$\mathrm{HALT} = \{ z \in \mathrm{Code} : \exists \alpha, x,\; z = \lfloor \alpha, x \rfloor \land \mathrm{eval}(\alpha, x) \neq \mathrm{none} \}$.
+\end{definition}
+
+\section{Main Results}
+\begin{theorem}[Turing, 1936]
+$\mathrm{HALT}$ is not decidable.
+\end{theorem}
+\begin{proof}
+Suppose a machine $H$ decides $\mathrm{HALT}$. Let $\beta = \mathrm{diagonalize}(H)$ be the code of the machine that on input $\alpha$ evaluates $H(\lfloor \alpha, \alpha \rfloor)$, diverges if the result is $\mathrm{true}$, and halts with $\mathrm{true}$ if the result is $\mathrm{false}$.
+\begin{itemize}
+  \item If $M_\beta(\beta)$ halts, then $\lfloor \beta, \beta \rfloor \in \mathrm{HALT}$, so $H(\lfloor \beta, \beta \rfloor) = \mathrm{some}\,\mathrm{true}$, forcing $M_\beta(\beta)$ to diverge, a contradiction.
+  \item If $M_\beta(\beta)$ diverges, then by injectivity of pairing $\lfloor \beta, \beta \rfloor \notin \mathrm{HALT}$, so $H(\lfloor \beta, \beta \rfloor) = \mathrm{some}\,\mathrm{false}$, forcing $M_\beta(\beta)$ to halt, a contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Post, 1944]
+A language $L$ is decidable if and only if both $L$ and $\overline{L}$ are Turing-recognizable.
+\end{theorem}
+
+\begin{corollary}
+If $\mathrm{HALT}$ is Turing-recognizable, then $\overline{\mathrm{HALT}}$ is not Turing-recognizable.
+\end{corollary}
+
+\section{Lean 4 Verification}
+All results are formalized in \texttt{Theorem.lean} using Lean 4 (\texttt{v4.36.0}) with zero external libraries and zero \texttt{sorry}. Axiom auditing confirms \texttt{halting\_undecidable} uses no axioms, and Post's theorem uses only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\end{document}

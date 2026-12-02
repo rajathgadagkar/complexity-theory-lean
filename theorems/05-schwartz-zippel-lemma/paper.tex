@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Schwartz--Zippel Lemma over the Integers:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization of the Schwartz--Zippel Lemma (DeMillo--Lipton 1978, Zippel 1979, Schwartz 1980) over $\mathbb{Z}$. Using constructive Ruffini synthetic division for the univariate root bound and recursive multivariate polynomial representations, we prove that any nonzero $n$-variable integer polynomial of total degree at most $d$ vanishes on at most $d \cdot |S|^{n-1}$ points of any finite grid $S^n \subseteq \mathbb{Z}^n$.
+\end{abstract}
+
+\section{Historical Background}
+The Schwartz--Zippel Lemma is the foundational tool behind randomized Polynomial Identity Testing ($\mathrm{PIT} \in \mathbf{coRP}$), interactive proof systems ($\mathbf{IP} = \mathbf{PSPACE}$), and algebraic coding theory. Independently proved by DeMillo and Lipton (1978), Zippel (1979), and Schwartz (1980), it generalizes the classical univariate root bound to multivariate polynomials over any integral domain.
+
+\section{Main Theorems}
+\begin{lemma}[Univariate Root Bound via Ruffini Division]
+Let $P \in \mathbb{Z}[x]$ be a nonzero polynomial of degree at most $d$, and let $S \subseteq \mathbb{Z}$ be a finite duplicate-free list. Then $P$ has at most $d$ roots in $S$.
+\end{lemma}
+
+\begin{theorem}[Schwartz--Zippel Lemma]
+Let $n \ge 1$, let $P \in \mathbb{Z}[x_1, \dots, x_n]$ be a nonzero polynomial of total degree at most $d$, and let $S \subseteq \mathbb{Z}$ be a finite duplicate-free list. Then
+\[
+  \bigl|\{ r \in S^n : P(r) = 0 \}\bigr| \;\le\; d \cdot |S|^{n-1}.
+\]
+\end{theorem}
+\begin{proof}
+We proceed by induction on $n$. The base case $n = 1$ is the univariate root bound proved via Ruffini division $P(x) = (x - r)Q(x) + P(r)$. For $n + 1$ variables, write $P(x_0, \mathbf{x}) = \sum_{j=0}^t x_0^j P_j(\mathbf{x})$ with $P_t \not\equiv 0$, $t \le d$, and $\deg(P_t) \le d - t$. For each $\mathbf{r} \in S^n$: if $P_t(\mathbf{r}) = 0$ (at most $(d - t)|S|^{n-1}$ choices by the induction hypothesis), at most $|S|$ values of $r_0 \in S$ give a root; if $P_t(\mathbf{r}) \neq 0$, the univariate root bound allows at most $t$ values of $r_0 \in S$. The total number of roots in $S^{n+1}$ is therefore at most $(d - t)|S|^n + t|S|^n = d|S|^n$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

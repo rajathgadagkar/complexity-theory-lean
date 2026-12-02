@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\title{Vertex Cover--Independent Set Duality and Karp's Reductions from SAT:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of Vertex Cover--Independent Set duality and Richard Karp's 1972 reductions from propositional satisfiability ($\mathrm{SAT}$) to Independent Set ($\mathrm{INDSET}$) and Vertex Cover ($\mathrm{VERTEXCOVER}$). All finite set cardinalities, fiber double-counting, and pigeonhole steps are proved from first principles in Lean 4's core kernel.
+\end{abstract}
+
+\section{Historical Background}
+Following Cook's (1971) and Levin's (1973) proofs of the $\mathbf{NP}$-completeness of satisfiability, Richard Karp (1972) demonstrated that 21 foundational combinatorial problems are $\mathbf{NP}$-complete via polynomial-time many-one reductions. Among the most influential of these are the conflict-graph reduction from $\mathrm{SAT}$ to $\mathrm{INDSET}$ and its immediate dual reduction to $\mathrm{VERTEXCOVER}$.
+
+\section{Graph Duality}
+\begin{lemma}[Vertex Cover--Independent Set Duality]
+Let $G = (V, E)$ be an undirected simple graph on $N$ vertices. A subset $S \subseteq V$ is a vertex cover if and only if $V \setminus S$ is an independent set. Consequently, for $k \le N$, $G$ has a vertex cover of size at most $k$ if and only if $G$ has an independent set of size at least $N - k$.
+\end{lemma}
+
+\section{Karp's Conflict-Graph Reductions}
+\begin{definition}[Conflict Graph $G_\varphi$]
+For a CNF formula $\varphi$ with $m$ clauses and $N$ total literal occurrences, define $G_\varphi$ on vertex set $\mathrm{Fin}\,N$ by joining distinct vertices $u \neq v$ whenever they belong to the same clause (clause cliques) or carry complementary literals.
+\end{definition}
+
+\begin{theorem}[$\mathrm{SAT} \le_p \mathrm{INDSET}$]
+A CNF formula $\varphi$ with $m$ clauses is satisfiable if and only if $G_\varphi$ has an independent set of size at least $m$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Given a satisfying assignment $\alpha$, select one true literal occurrence per clause. No two selected vertices lie in the same clause or carry complementary literals, yielding an independent set of size $m$.
+
+($\Leftarrow$) Any independent set $I$ contains at most one vertex from each clause clique. By double-counting $|I| = \sum_{j=1}^m |I \cap C_j| \ge m$, every clause contributes exactly one vertex to $I$. Setting $\alpha(x) = \mathrm{true}$ iff $x$ occurs positively in $I$ yields a consistent assignment satisfying every clause.
+\end{proof}
+
+\begin{theorem}[$\mathrm{SAT} \le_p \mathrm{VERTEXCOVER}$]
+If $m \le N$, then $\varphi$ is satisfiable if and only if $G_\varphi$ has a vertex cover of size at most $N - m$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

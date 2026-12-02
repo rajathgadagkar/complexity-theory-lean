@@ -1,0 +1,63 @@
+name: Verify Lean 4 Complexity Theory Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lean-verification:
+    name: Lean 4 Typecheck & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          TOOLCHAIN=$(cat lean-toolchain | tr -d '[:space:]')
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile all Lean 4 theorem files and audit axioms
+        run: |
+          lean --version
+          count=0
+          for f in theorems/*/Theorem.lean; do
+            count=$((count + 1))
+            echo "=== Verifying $f ==="
+            set +e
+            out=$(lean "$f" 2>&1)
+            rc=$?
+            set -e
+            echo "$out"
+            if [ $rc -ne 0 ]; then
+              echo "ERROR: Lean compilation failed for $f (exit $rc)"
+              exit $rc
+            fi
+            if echo "$out" | grep -Eq "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
+              echo "ERROR: Non-standard axiom or sorry detected in $f"
+              exit 1
+            fi
+          done
+          echo "Successfully verified $count Lean 4 theorem modules."
+
+  documentation-audit:
+    name: Verify Documentation & Paper Completeness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files in each theorem directory
+        run: |
+          for d in theorems/*/; do
+            echo "=== Auditing $d ==="
+            for req in Theorem.lean proof.md audit.md paper.tex paper.pdf; do
+              if [ ! -f "${d}${req}" ]; then
+                echo "ERROR: Missing ${d}${req}"
+                exit 1
+              fi
+            done
+          done
+          echo "All theorem directories contain Theorem.lean, proof.md, audit.md, paper.tex, and paper.pdf."

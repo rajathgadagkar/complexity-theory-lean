@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Savitch's Midpoint Reachability Recursion and $\mathbf{PSPACE} = \mathbf{NPSPACE}$:\\A Machine-Checked Formalization in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the combinatorial and algorithmic core of Walter Savitch's 1970 theorem in pure Lean 4: the midpoint reachability recursion, finite pigeonhole simple-path shortening, correctness of the executable recursive reachability procedure $R(u, v, i)$, and the complexity-class collapse $\mathbf{PSPACE} = \mathbf{NPSPACE}$.
+\end{abstract}
+
+\section{Historical Background}
+In 1970, Walter J. Savitch proved that nondeterministic space $s(n) \ge \log n$ can be simulated deterministically in space $O(s(n)^2)$, yielding $\mathbf{PSPACE} = \mathbf{NPSPACE}$. Because work-tape memory can be erased and reused across sequential recursive calls, halving the path length at every recursion level reduces the recursion depth to $\lceil \log_2 n \rceil$ at the expense of superpolynomial time.
+
+\section{Midpoint Recursion and Simple Paths}
+Let $G = (\mathrm{Fin}\,n, E)$ be a directed graph, and let $\mathrm{Reach}(u, v, i)$ assert the existence of a directed walk from $u$ to $v$ of length at most $2^i$.
+
+\begin{lemma}[Midpoint Recursion]
+For all $u, v \in \mathrm{Fin}\,n$:
+\begin{enumerate}
+  \item $\mathrm{Reach}(u, v, 0) \iff u = v \lor (u, v) \in E$.
+  \item For all $i \ge 0$, $\mathrm{Reach}(u, v, i+1) \iff \exists w \in \mathrm{Fin}\,n,\; \mathrm{Reach}(u, w, i) \land \mathrm{Reach}(w, v, i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Pigeonhole Shortening]
+In any $n$-vertex directed graph, $t$ is reachable from $s$ if and only if $t$ is reachable from $s$ in at most $n - 1$ steps. Consequently, whenever $n \le 2^i$, $\mathrm{Reachable}(s, t) \iff \mathrm{Reach}(s, t, i)$.
+\end{lemma}
+
+\begin{theorem}[Correctness of Savitch's Procedure]
+The recursive Boolean procedure $R(u, v, i)$ (which checks $u = v \lor A_{uv}$ at $i = 0$ and tests $\exists w,\; R(u, w, i-1) \land R(w, v, i-1)$ at $i > 0$) returns $\mathrm{true}$ if and only if $\mathrm{Reach}(u, v, i)$ holds.
+\end{theorem}
+
+\begin{corollary}[$\mathbf{PSPACE} = \mathbf{NPSPACE}$]
+Since $\log_2 n \le n^c$ for every $c \ge 1$ and $(n^c)^2 = n^{2c}$, Savitch's inclusion $\mathbf{NSPACE}(s) \subseteq \mathbf{DSPACE}(s^2)$ implies $\mathbf{PSPACE} = \mathbf{NPSPACE}$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

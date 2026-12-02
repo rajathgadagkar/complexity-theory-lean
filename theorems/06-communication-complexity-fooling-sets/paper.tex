@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{Deterministic Communication Complexity: Monochromatic Rectangles, Fooling Sets, and $D(\mathrm{EQ}_n) \ge n$ in Lean 4}
+\author{Rajath Gadagkar\\\texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize Yao's (1979) deterministic two-party communication complexity model in pure Lean 4, proving that protocol leaves partition the input space into monochromatic combinatorial rectangles, establishing the Fooling Set Lower Bound $|S| \le \mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$, and deducing the tight lower bound $D(\mathrm{EQ}_n) \ge n$ for the Equality function on $n$-bit strings.
+\end{abstract}
+
+\section{Historical Background}
+Introduced by Andrew Yao in 1979, two-party communication complexity measures the minimum number of bits Alice (holding $x \in X$) and Bob (holding $y \in Y$) must exchange to evaluate $f(x, y)$. Its combinatorial rectangle structure underpins lower bounds across circuit depth (Karchmer--Wigderson games), streaming, data structures, and Turing machine tape complexity.
+
+\section{Protocol Trees and Combinatorial Rectangles}
+\begin{definition}[Deterministic Protocol]
+A deterministic protocol $P$ over $X \times Y$ is a binary tree whose leaves are labeled by $\mathrm{Bool}$ and whose internal nodes specify either an Alice bit $X \to \mathrm{Bool}$ or a Bob bit $Y \to \mathrm{Bool}$. The worst-case communication cost is $\mathrm{depth}(P)$, and $\mathrm{transcript}_P(x, y) \in \{0, 1\}^*$ is the root-to-leaf path taken on $(x, y)$.
+\end{definition}
+
+\begin{lemma}[Rectangle Property]
+For any protocol $P$, if $\mathrm{transcript}_P(x_1, y_1) = \mathrm{transcript}_P(x_2, y_2)$, then $\mathrm{transcript}_P(x_1, y_2) = \mathrm{transcript}_P(x_2, y_1) = \mathrm{transcript}_P(x_1, y_1)$, and all four pairs yield the same output.
+\end{lemma}
+
+\section{Fooling Sets and Equality}
+\begin{theorem}[Fooling Set Lower Bound]
+If $S \subseteq X \times Y$ is a $b$-fooling set for $f : X \times Y \to \mathrm{Bool}$ and $P$ computes $f$, then
+\[
+  |S| \;\le\; \mathrm{leaves}(P) \;\le\; 2^{\mathrm{depth}(P)}.
+\]
+\end{theorem}
+
+\begin{corollary}[Equality Lower Bound]
+Every deterministic protocol computing $\mathrm{EQ}_n$ on $n$-bit strings has depth at least $n$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}
