@@ -1,12 +1,12 @@
 # Formalized Complexity Theory in Lean 4
 
-A modular, zero-dependency **Lean 4** library of machine-checked proofs in **computational complexity theory** and **computability theory**. Every theorem is formalized from first principles in pure Lean 4 (`leanprover/lean4:v4.36.0`) with **zero `sorry`**, **zero `native_decide`**, and **zero custom axioms**, accompanied by historical context, a human-readable proof walkthrough, a kernel axiom audit, and a typeset LaTeX paper (`paper.tex` / `paper.pdf`).
+A modular, zero-dependency **Lean 4** library of machine-checked proofs in **computational complexity theory** and **computability theory**. Every theorem is formalized from first principles in pure Lean 4 (`leanprover/lean4:v4.36.0`) with **zero `sorry`**, **zero `native_decide`**, and **zero custom axioms**, accompanied by historical context, a human-readable proof walkthrough (`proof.md`), a kernel axiom audit (`audit.md`), and a typeset LaTeX paper (`paper.tex` / `paper.pdf`).
 
-## Verified Theorems
+## Verified Theorems Index
 
 | # | Theorem | Lean 4 Proof | Walkthrough & History | Audit | Paper |
 |---|---|---|---|---|---|
-| 01 | **Undecidability of the Halting Problem** (Turing 1936, Cantor 1891, Post 1944) | [`Theorem.lean`](theorems/01-undecidability-of-halting/Theorem.lean) | [`proof.md`](theorems/01-undecidability-of-halting/proof.md) | [`audit.md`](theorems/01-undecidability-of-halting/audit.md) | [`paper.tex`](theorems/01-undecidability-of-halting/paper.tex) · [`paper.pdf`](theorems/01-undecidability-of-halting/paper.pdf) |
+| 01 | **Undecidability of the Halting Problem & Post's Theorem** (Turing 1936, Cantor 1891, Post 1944) | [`Theorem.lean`](theorems/01-undecidability-of-halting/Theorem.lean) | [`proof.md`](theorems/01-undecidability-of-halting/proof.md) | [`audit.md`](theorems/01-undecidability-of-halting/audit.md) | [`paper.tex`](theorems/01-undecidability-of-halting/paper.tex) · [`paper.pdf`](theorems/01-undecidability-of-halting/paper.pdf) |
 | 02 | **Implication Graph Characterization of 2-SAT** (Aspvall–Plass–Tarjan 1979) | [`Theorem.lean`](theorems/02-2sat-implication-graph/Theorem.lean) | [`proof.md`](theorems/02-2sat-implication-graph/proof.md) | [`audit.md`](theorems/02-2sat-implication-graph/audit.md) | [`paper.tex`](theorems/02-2sat-implication-graph/paper.tex) · [`paper.pdf`](theorems/02-2sat-implication-graph/paper.pdf) |
 | 03 | **Vertex Cover–Independent Set Duality & $\mathrm{SAT} \le_p \mathrm{INDSET} / \mathrm{VERTEXCOVER}$** (Karp 1972) | [`Theorem.lean`](theorems/03-sat-indset-vertexcover-reductions/Theorem.lean) | [`proof.md`](theorems/03-sat-indset-vertexcover-reductions/proof.md) | [`audit.md`](theorems/03-sat-indset-vertexcover-reductions/audit.md) | [`paper.tex`](theorems/03-sat-indset-vertexcover-reductions/paper.tex) · [`paper.pdf`](theorems/03-sat-indset-vertexcover-reductions/paper.pdf) |
 | 04 | **Savitch's Midpoint Reachability Recursion & $\mathbf{PSPACE} = \mathbf{NPSPACE}$** (Savitch 1970) | [`Theorem.lean`](theorems/04-savitch-midpoint-reachability/Theorem.lean) | [`proof.md`](theorems/04-savitch-midpoint-reachability/proof.md) | [`audit.md`](theorems/04-savitch-midpoint-reachability/audit.md) | [`paper.tex`](theorems/04-savitch-midpoint-reachability/paper.tex) · [`paper.pdf`](theorems/04-savitch-midpoint-reachability/paper.pdf) |
@@ -16,6 +16,109 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 08 | **Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$** (Stearns–Hartmanis–Lewis 1965) | [`Theorem.lean`](theorems/08-space-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/08-space-hierarchy-theorem/proof.md) | [`audit.md`](theorems/08-space-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/08-space-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/08-space-hierarchy-theorem/paper.pdf) |
 | 09 | **Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)** (Ladner 1975) | [`Theorem.lean`](theorems/09-ladners-theorem/Theorem.lean) | [`proof.md`](theorems/09-ladners-theorem/proof.md) | [`audit.md`](theorems/09-ladners-theorem/audit.md) | [`paper.tex`](theorems/09-ladners-theorem/paper.tex) · [`paper.pdf`](theorems/09-ladners-theorem/paper.pdf) |
 | 10 | **Immerman–Szelepcsényi Theorem (Inductive Counting & $\mathbf{NL} = \mathbf{coNL}$)** (Immerman 1988, Szelepcsényi 1988) | [`Theorem.lean`](theorems/10-immerman-szelepcsenyi-nl-conl/Theorem.lean) | [`proof.md`](theorems/10-immerman-szelepcsenyi-nl-conl/proof.md) | [`audit.md`](theorems/10-immerman-szelepcsenyi-nl-conl/audit.md) | [`paper.tex`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.tex) · [`paper.pdf`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.pdf) |
+
+---
+
+## Comprehensive Theorem Summaries
+
+### 01. Undecidability of the Halting Problem & Post's Theorem
+- **Directory:** [`theorems/01-undecidability-of-halting/`](theorems/01-undecidability-of-halting/)
+- **Historical Context:** In 1936, Alan Turing resolved Hilbert and Ackermann's *Entscheidungsproblem* negatively by introducing the Turing machine, encoding programs as strings, and transplanting Georg Cantor's (1891) diagonal argument into computation. In 1944, Emil Post characterized decidable (recursive) sets as those that are simultaneously Turing-recognizable and co-Turing-recognizable, establishing $\overline{\mathrm{HALT}}$ as the canonical non-recognizable language.
+- **Formalized Statements:**
+  - `cantor_no_surjection`: No function $f : \alpha \to (\alpha \to \mathrm{Bool})$ is surjective.
+  - `halting_undecidable`: In any computability model with injective pairing $\lfloor \alpha, x \rfloor$, universal evaluation, and an effective diagonalizer, $\mathrm{HALT} = \{\lfloor \alpha, x \rfloor : M_\alpha(x) \text{ halts}\}$ is undecidable.
+  - `decidable_iff_recognizable_and_co_recognizable`: $L$ is decidable if and only if both $L$ and $\overline{L}$ are Turing-recognizable.
+  - `halt_compl_not_recognizable`: Assuming $\mathrm{HALT}$ is Turing-recognizable, $\overline{\mathrm{HALT}}$ is not Turing-recognizable.
+- **Proof Architecture & Axioms:** Constructs the anti-diagonal machine $D = M_\beta$ that runs a hypothetical decider $H$ on $\lfloor \alpha, \alpha \rfloor$ and flips its halting behavior; evaluating $M_\beta(\beta)$ yields an immediate contradiction. Notably, `halting_undecidable` is completely constructive and depends on **zero Lean axioms**; Post's theorem uses only `[propext, Classical.choice, Quot.sound]`.
+
+### 02. Implication Graph Characterization of 2-SAT
+- **Directory:** [`theorems/02-2sat-implication-graph/`](theorems/02-2sat-implication-graph/)
+- **Historical Context:** Whereas 3-SAT is $\mathbf{NP}$-complete (Cook 1971, Levin 1973), 2-SAT is solvable in linear time and is $\mathbf{NL}$-complete. Following Krom (1967) and Even–Itai–Shamir (1976), Aspvall, Plass, and Tarjan (1979) gave the canonical implication-graph characterization: a 2-CNF formula $\varphi$ is satisfiable iff no variable $x_i$ and its negation $\neg x_i$ are mutually reachable in $G_\varphi$.
+- **Formalized Statements:**
+  - `reach_contrapositive`: $u \leadsto v \implies \neg v \leadsto \neg u$ in $G_\varphi$.
+  - `cycle_implies_unsat`: If $\exists i,\; x_i \leadsto \neg x_i \land \neg x_i \leadsto x_i$, then $\varphi$ is unsatisfiable.
+  - `no_cycle_implies_sat`: If no variable lies in a contradictory cycle, then $\varphi$ is satisfiable.
+  - `two_sat_iff_no_contradictory_cycle`: Full bidirectional equivalence over `Fin n`.
+- **Proof Architecture & Axioms:** For the converse, formalizes the iterative greedy partial-assignment closure (`extendPartial`), proving that picking an unassigned variable $x$ and a literal $\ell \in \{x, \neg x\}$ with $\neg(\ell \leadsto \neg \ell)$ and closing under reachability preserves consistency (`Closed φ P`) via two applications of contrapositive symmetry, terminating by strong induction on the unassigned variable count `countNone P`. Axioms: `[propext, Classical.choice, Quot.sound]` (`reach_contrapositive` uses zero axioms).
+
+### 03. Vertex Cover–Independent Set Duality & Karp's Reductions from $\mathrm{SAT}$
+- **Directory:** [`theorems/03-sat-indset-vertexcover-reductions/`](theorems/03-sat-indset-vertexcover-reductions/)
+- **Historical Context:** One year after Cook's 1971 theorem, Richard Karp (1972) showed that 21 foundational combinatorial problems are $\mathbf{NP}$-complete via polynomial-time many-one reductions, establishing gadget-based reductions from $\mathrm{SAT}$ to Independent Set ($\mathrm{INDSET}$) and Vertex Cover ($\mathrm{VERTEXCOVER}$).
+- **Formalized Statements:**
+  - `isVertexCover_iff_compl_isIndependentSet`: $S \subseteq V$ is a vertex cover of $G$ iff $V \setminus S$ is an independent set.
+  - `vertexCover_le_iff_independentSet_ge`: For $k \le N$, $G$ has a vertex cover of size $\le k$ iff $G$ has an independent set of size $\ge N - k$.
+  - `sat_iff_indset`: A CNF formula $\varphi$ with $m$ clauses is satisfiable iff its conflict graph $G_\varphi$ (clause cliques + complementary-literal conflict edges) has an independent set of size $\ge m$.
+  - `sat_iff_vertexCover`: For $m \le N$, $\varphi$ is satisfiable iff $G_\varphi$ has a vertex cover of size $\le N - m$.
+- **Proof Architecture & Axioms:** Builds finite subset cardinality (`card`), complement summation (`card S + card (compl S) = N`), and fiber double-counting (`card_eq_sum_fibers`) from first principles to prove that any independent set of size $\ge m$ picks exactly one literal occurrence per clause, inducing a consistent satisfying assignment. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 04. Savitch's Midpoint Reachability Recursion & $\mathbf{PSPACE} = \mathbf{NPSPACE}$
+- **Directory:** [`theorems/04-savitch-midpoint-reachability/`](theorems/04-savitch-midpoint-reachability/)
+- **Historical Context:** In 1970, Walter J. Savitch proved $\mathbf{NSPACE}(s(n)) \subseteq \mathbf{DSPACE}(s(n)^2)$ for all $s(n) \ge \log n$, yielding the landmark collapse $\mathbf{PSPACE} = \mathbf{NPSPACE}$. Because memory can be erased and reused across recursive calls (unlike time), divide-and-conquer midpoint reachability reduces stack depth to $\lceil \log_2 n \rceil$ at the cost of superpolynomial time.
+- **Formalized Statements:**
+  - `reachPow_zero_iff`: $\mathrm{Reach}(u, v, 0) \iff u = v \lor (u, v) \in E$.
+  - `reachPow_succ_iff`: $\mathrm{Reach}(u, v, i + 1) \iff \exists w,\; \mathrm{Reach}(u, w, i) \land \mathrm{Reach}(w, v, i)$.
+  - `reachable_iff_reachWithin_pred` & `reachable_iff_reachPow`: In any $n$-vertex digraph, reachability is equivalent to reachability within $n - 1$ steps, and hence to $\mathrm{Reach}(s, t, i)$ whenever $n \le 2^i$.
+  - `savitchRec_iff_reachPow`: Full correctness of the executable recursive Boolean procedure `savitchRec adj u v i`.
+  - `pspace_eq_npspace`: $\mathbf{PSPACE} = \mathbf{NPSPACE}$ derived from Savitch's inclusion and $\log_2 n \le n^c$.
+- **Proof Architecture & Axioms:** Proves the finite pigeonhole principle (`pigeonhole`) and explicit loop-excision walk shortening (`shorten_walk`) from scratch over `Fin n`. Axioms: `[propext, Classical.choice, Quot.sound]` (`pspace_eq_npspace` uses only `[propext, Quot.sound]`).
+
+### 05. The Schwartz–Zippel Lemma
+- **Directory:** [`theorems/05-schwartz-zippel-lemma/`](theorems/05-schwartz-zippel-lemma/)
+- **Historical Context:** Independently discovered by DeMillo and Lipton (1978), Zippel (1979), and Schwartz (1980), the Schwartz–Zippel Lemma is the foundation of randomized Polynomial Identity Testing ($\mathrm{PIT} \in \mathbf{coRP}$), algebraic interactive proofs ($\mathbf{IP} = \mathbf{PSPACE}$), and derandomization-to-lower-bound connections (Kabanets–Impagliazzo 2004).
+- **Formalized Statements:**
+  - `univariate_root_bound`: Any nonzero univariate integer polynomial of degree $\le d$ has at most $d$ roots in any duplicate-free finite list $S \subseteq \mathbb{Z}$.
+  - `schwartz_zippel`: For $n \ge 1$, any nonzero $n$-variable integer polynomial $P$ of total degree $\le d$ vanishes on at most $d \cdot |S|^{n - 1}$ points of the grid $S^n$ (equivalently $\Pr_{r \sim S^n}[P(r) = 0] \le d / |S|$).
+- **Proof Architecture & Axioms:** Implements constructive Ruffini synthetic division (`ruffini`) over `Int` to factor $(x - r)$ out of univariate polynomials and prove the base case via the integral domain property `Int.mul_eq_zero`. Models $n$-variable polynomials recursively (`MPoly 0 = Int`, `MPoly (n + 1) = List (MPoly n)`), extracts the highest nonzero $x_0$-coefficient $P_t$ (`leading_term`), and splits the grid sum over $P_t(r') = 0$ vs. $P_t(r') \neq 0$ by induction on $n$. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 06. Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$
+- **Directory:** [`theorems/06-communication-complexity-fooling-sets/`](theorems/06-communication-complexity-fooling-sets/)
+- **Historical Context:** Founded by Andrew Yao (1979), two-party communication complexity isolates the information-transfer bottleneck between Alice (holding $x$) and Bob (holding $y$), powering lower bounds for VLSI circuits, streaming algorithms, data structures, single-tape Turing machines, and circuit depth (Karchmer–Wigderson 1988).
+- **Formalized Statements:**
+  - `Protocol.leaves_le_two_pow_depth`: Every protocol tree satisfies $\mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$.
+  - `Protocol.transcript_rectangle` & `Protocol.transcript_monochromatic`: Every transcript induces a monochromatic combinatorial rectangle $A \times B \subseteq X \times Y$.
+  - `fooling_set_leaves_bound` & `fooling_set_depth_bound`: Any $b$-fooling set $S$ for $f$ forces $|S| \le \mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$ for every deterministic protocol $P$ computing $f$.
+  - `eq_comm_lower_bound`: Every deterministic protocol computing $\mathrm{EQ}_n$ on $n$-bit inputs has depth $\ge n$.
+- **Proof Architecture & Axioms:** Models deterministic protocols as inductive binary trees (`Protocol X Y`), proves rectangle closure by structural induction on transcripts, establishes injectivity of transcripts on fooling sets, and applies the bound to the diagonal fooling set of size $2^n$ for $\mathrm{EQ}_n$. Axioms: `[propext, Classical.choice, Quot.sound]` (`transcript_rectangle` uses only `[propext]`).
+
+### 07. The Deterministic Time Hierarchy Theorem & $\mathbf{P} \subsetneq \mathbf{EXP}$
+- **Directory:** [`theorems/07-time-hierarchy-theorem/`](theorems/07-time-hierarchy-theorem/)
+- **Historical Context:** Hartmanis and Stearns (1965) established the first Time Hierarchy Theorem by replacing the halting oracle in Turing's diagonalization with a clocked universal simulator; Hennie and Stearns (1966) tightened the universal simulation overhead to $O(T \log T)$, yielding $f(n)\log f(n) = o(g(n)) \implies \mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$ and the unconditional separation $\mathbf{P} \subsetneq \mathbf{EXP}$.
+- **Formalized Statements:**
+  - `pow_le_two_pow`, `poly_log_littleO`, `exp_log_littleO`: First-principles proofs over `Nat` that $n^c \le 2^n$ eventually, $n^a(\log_2 n^a + 1) = o(n^b)$ ($a < b$), and $2^n(\log_2 2^n + 1) = o(2^{2n})$.
+  - `time_hierarchy`: If $g$ is time-constructible and $f(n)(\log_2 f(n) + 1) = o(g(n))$, then $\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$.
+  - `dtime_poly_hierarchy` & `p_strict_subset_exp`: $\mathbf{DTIME}(n^a) \subsetneq \mathbf{DTIME}(n^b)$ ($a < b$) and $\mathbf{P} \subsetneq \mathbf{EXP}$.
+- **Proof Architecture & Axioms:** Combines elementary `Nat.log2` and `two_pow_ge_sq` ($m^2 \le 2^m$ for $m \ge 4$) growth bounds with padded machine descriptions (`padDesc`) and clocked diagonalization. Entirely constructive: depends only on `[propext, Quot.sound]` (zero `Classical.choice`).
+
+### 08. The Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$
+- **Directory:** [`theorems/08-space-hierarchy-theorem/`](theorems/08-space-hierarchy-theorem/)
+- **Historical Context:** Stearns, Hartmanis, and Lewis (1965) proved that deterministic space exhibits an even sharper hierarchy than time: because a fixed universal machine simulates any $k$-tape machine with only a constant-factor space overhead (using an $O(g(n))$-bit step counter to detect loops), $f(n) = o(g(n))$ alone suffices to separate $\mathbf{DSPACE}(f)$ from $\mathbf{DSPACE}(g)$.
+- **Formalized Statements:**
+  - `log2_succ_littleO_id` & `pow_littleO_pow`: $\log_2 n + 1 = o(n)$ and $n^a = o(n^b)$ ($a < b$).
+  - `space_hierarchy`: If $g$ is space-constructible and $f(n) = o(g(n))$, then $\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$.
+  - `dspace_poly_hierarchy` & `l_strict_subset_pspace`: $\mathbf{DSPACE}(n^a) \subsetneq \mathbf{DSPACE}(n^b)$ ($a < b$) and $\mathbf{L} \subsetneq \mathbf{PSPACE}$.
+- **Proof Architecture & Axioms:** Formalizes constant-factor space simulation diagonalization with padded descriptions and proves $\mathbf{L} \subsetneq \mathbf{DSPACE}(n) \subseteq \mathbf{PSPACE}$. Entirely constructive: depends only on `[propext, Quot.sound]`.
+
+### 09. Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)
+- **Directory:** [`theorems/09-ladners-theorem/`](theorems/09-ladners-theorem/)
+- **Historical Context:** In 1975, Richard E. Ladner proved that if $\mathbf{P} \neq \mathbf{NP}$, then $\mathbf{NP}$ does not split into just $\mathbf{P}$ and $\mathbf{NPC}$: there exist $\mathbf{NP}$-intermediate languages neither in $\mathbf{P}$ nor $\mathbf{NP}$-complete. His proof introduced *delayed diagonalization*, adaptively alternating between defeating polynomial-time deciders and polynomial-time reductions from $\mathrm{SAT}$.
+- **Formalized Statements:**
+  - `step_fn_unbounded_or_eventually_const` & `step_fn_crosses`: Every step function $f : \mathbb{N} \to \mathbb{N}$ ($f(0) = 0$, $f(n+1) \in \{f(n), f(n)+1\}$) either tends to $\infty$ (crossing every integer $j \mapsto j+1$) or is eventually constant.
+  - `no_even_sticking_point` & `no_odd_sticking_point`: Under $\mathbf{P} \neq \mathbf{NP}$, the progress function $f$ cannot stick at any $2i$ (forcing $L_f \in \mathbf{P}$ and $L_f =^{\text{ae}} \mathrm{SAT}$) or any $2i+1$ (forcing $\mathrm{SAT} \le_p L_f$ with $L_f$ finite).
+  - `f_tends_to_infty`, `ladners_theorem`, & `np_ne_p_union_npc`: Under $\mathbf{P} \neq \mathbf{NP}$, $L_f = \{x : x \in \mathrm{SAT} \land f(|x|) \text{ is even}\} \in \mathbf{NP} \setminus (\mathbf{P} \cup \mathbf{NPC})$.
+- **Proof Architecture & Axioms:** Proves the discrete dichotomy and intermediate-value lemmas from first principles over `Nat`, then derives both sticking-point contradictions cleanly from the exhaustiveness-in-the-limit specification. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 10. The Immerman–Szelepcsényi Theorem (Inductive Counting & $\mathbf{NL} = \mathbf{coNL}$)
+- **Directory:** [`theorems/10-immerman-szelepcsenyi-nl-conl/`](theorems/10-immerman-szelepcsenyi-nl-conl/)
+- **Historical Context:** Independently discovered by Neil Immerman and Róbert Szelepcsényi (1987/1988, 1995 Gödel Prize), this theorem resolved the decades-old LBA complementation problem by proving $\mathbf{NSPACE}(s(n)) = \mathbf{coNSPACE}(s(n))$ for $s(n) \ge \log n$, and in particular $\mathbf{NL} = \mathbf{coNL}$, via the *inductive counting* technique.
+- **Formalized Statements:**
+  - `reachCount_zero`: $c_0 = |R_0(s)| = 1$.
+  - `nodup_subset_eq_length_implies_mem`: Any duplicate-free list $L_1 \subseteq L_2$ with $|L_1| = |L_2|$ contains every element of $L_2$.
+  - `not_reachWithin_succ_iff_cert`: $v \notin R_{k+1}(s)$ iff there exists a duplicate-free list $L$ of $c_k$ vertices in $R_k(s)$ none of which equals $v$ or has an edge to $v$.
+  - `reachCount_succ_iff_cert`: Exact unique certification of $c_{k+1}$ from $c_k$ via a cover $(Y, N)$ of $\mathrm{Fin}\,n$.
+  - `not_reachable_iff_cert` & `nl_eq_conl`: Exact non-reachability certification for $\overline{\mathrm{STCON}}$ and the resulting closure $\mathbf{NL} = \mathbf{coNL}$.
+- **Proof Architecture & Axioms:** Proves the exhaustive-witness pigeonhole lemma and both directions of the inductive counting certificates directly on finite digraphs over `Fin n`, then deduces $\mathbf{NL} = \mathbf{coNL}$ from $\mathbf{NL}$-completeness of $\mathrm{STCON}$. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+---
 
 ## Formalization Roadmap
 
@@ -28,9 +131,9 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Savitch's Midpoint Reachability & $\mathbf{PSPACE} = \mathbf{NPSPACE}$ (`04-savitch-midpoint-reachability`)
 - [x] Deterministic Time Hierarchy Theorem ($\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$, $\mathbf{P} \subsetneq \mathbf{EXP}$) (`07-time-hierarchy-theorem`)
 - [x] Space Hierarchy Theorem ($\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$, $\mathbf{L} \subsetneq \mathbf{PSPACE}$) (`08-space-hierarchy-theorem`)
-- [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
 - [x] Ladner's Theorem ($\mathbf{P} \neq \mathbf{NP} \implies \mathbf{NPI} \neq \emptyset$ via delayed diagonalization) (`09-ladners-theorem`)
 - [x] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting) (`10-immerman-szelepcsenyi-nl-conl`)
+- [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
 - [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
 - [ ] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles)
 - [ ] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$)
@@ -62,6 +165,8 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [ ] Karchmer–Wigderson Games (Circuit Depth Equals Communication)
 - [ ] Average-Case Basics: Levin's Definition of Average Polynomial Time
 - [ ] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination
+
+---
 
 ## Repository Structure
 
@@ -95,8 +200,8 @@ GitHub Actions automatically runs the exact same typecheck, rejects any `sorryAx
 
 ## Repository Topics
 
-`lean4` · `formal-verification` · `complexity-theory` · `computational-complexity` · `theorem-proving` · `theoretical-computer-science` · `halting-problem` · `2sat` · `np-completeness` · `savitch-theorem` · `schwartz-zippel` · `communication-complexity`
+`lean4` · `formal-verification` · `complexity-theory` · `computational-complexity` · `theorem-proving` · `theoretical-computer-science` · `halting-problem` · `2sat` · `np-completeness` · `savitch-theorem` · `schwartz-zippel` · `communication-complexity` · `hierarchy-theorems` · `ladners-theorem` · `immerman-szelepcsenyi`
 
 ## Author & License
 
-Maintained by **Rajath Gadagkar** (`rajathgadagkar@gmail.com`). Released under the [MIT License](LICENSE).
+Maintained by **Rajath Gadagkar**. Released under the [MIT License](LICENSE).
