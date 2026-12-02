@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Haken's Resolution Lower Bound for the Pigeonhole Principle}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Armin Haken's Resolution lower bound for the Pigeonhole Principle $\mathrm{PHP}_n^{n+1}$ (1985), proving via critical assignments and tree splitting that every Resolution refutation of $\mathrm{PHP}_n^{n+1}$ ($n \ge 2$) has clause width at least $\lfloor (n+1)/3 \rfloor$.
+\end{abstract}
+
+\section{Historical Context}
+In 1985, Armin Haken proved the first exponential lower bound for Resolution by analyzing critical assignments of $\mathrm{PHP}_n^{n+1}$. Combined with the Ben-Sasson--Wigderson width framework, this yields a linear clause-width lower bound.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/75-haken-php-resolution/Theorem.lean} under \texttt{ComplexityTheory.HakenPHP}.
+
+\begin{lemma}[Complement Width Bound (\texttt{clause\_width\_ge\_complement\_crit})]
+If a clause $C$ has at least one critical pigeon, then $w(C) \ge (n+1) - |\mathrm{crit}(C)|$.
+\end{lemma}
+
+\begin{theorem}[Haken's Width Lower Bound (\texttt{haken\_php\_width\_lower\_bound})]
+For every $n \ge 2$ and every valid Resolution refutation $P$ of $\mathrm{PHP}_n^{n+1}$, $w(P) \ge \lfloor (n+1)/3 \rfloor$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

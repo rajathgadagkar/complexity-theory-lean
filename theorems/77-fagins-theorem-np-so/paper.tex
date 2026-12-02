@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$)}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Ronald Fagin's Theorem (1974), establishing $\mathbf{NP} = \mathbf{SO}\exists$ by proving polynomial-time first-order model checking and constructing an explicit existential second-order tableau formula for any $\mathbf{NP}$ computation specification.
+\end{abstract}
+
+\section{Historical Context}
+In 1974, Ronald Fagin launched descriptive complexity by proving that a property of finite structures is decidable in $\mathbf{NP}$ if and only if it is definable in existential second-order logic ($\mathbf{SO}\exists$).
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/77-fagins-theorem-np-so/Theorem.lean} under \texttt{ComplexityTheory.FaginTheorem}.
+
+\begin{lemma}[Polynomial-Time FO Evaluation (\texttt{evalTime\_poly\_bound})]
+For every $N \ge 1$ and first-order formula $\varphi$, $\mathrm{evalTime}(N, \varphi) \le (3N)^{\mathrm{qdepth}(\varphi)}$.
+\end{lemma}
+
+\begin{theorem}[Fagin's Theorem (\texttt{fagin\_np\_iff\_so\_exists})]
+For every $N \ge 1$, tableau specification $\mathrm{spec}$, and input $\mathrm{inp}$, $\mathrm{spec}.\mathrm{Accepts}(\mathrm{inp}) \iff (\mathrm{faginFormula}(\mathrm{spec})).\mathrm{eval}(\mathrm{inp})$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of the BBBV Quantum Search Lower Bound}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Bennett--Bernstein--Brassard--Vazirani (BBBV) $\Omega(\sqrt{N})$ quantum search lower bound (1997), proving via exact integer Cauchy--Schwarz and the hybrid argument that $N \cdot D \le 4 T^2 W$.
+\end{abstract}
+
+\section{Historical Context}
+In 1997, Bennett, Bernstein, Brassard, and Vazirani proved that unstructured quantum search over $N$ items requires $\Omega(\sqrt{N})$ queries, matching Grover's algorithm up to constant factors.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/76-bbbv-quantum-search-lower-bound/Theorem.lean} under \texttt{ComplexityTheory.BBBVQuantumSearch}.
+
+\begin{lemma}[Cauchy--Schwarz (\texttt{cauchy\_schwarz\_ones})]
+For any $T \in \mathbb{N}$ and $a : \mathbb{N} \to \mathbb{Z}$, $(\sum_{t < T} a(t))^2 \le T \sum_{t < T} a(t)^2$.
+\end{lemma}
+
+\begin{theorem}[BBBV Search Lower Bound (\texttt{bbbv\_search\_lower\_bound})]
+If $\mathrm{diff}(x) \le \sum_{t < T} 2\,\mathrm{amp}(x, t)$, $D \le \mathrm{diff}(x)^2$ for all $x < N$, and $\sum_{x < N} \mathrm{amp}(x, t)^2 \le W$ for all $t < T$, then $N \cdot D \le 4 T^2 W$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

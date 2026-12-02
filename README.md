@@ -80,6 +80,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 72 | **The Myhill–Nerode Theorem (Exact Characterization of Regular Languages)** (Myhill 1957, Nerode 1958) | [`Theorem.lean`](theorems/72-myhill-nerode-theorem/Theorem.lean) | [`proof.md`](theorems/72-myhill-nerode-theorem/proof.md) | [`audit.md`](theorems/72-myhill-nerode-theorem/audit.md) | [`paper.tex`](theorems/72-myhill-nerode-theorem/paper.tex) · [`paper.pdf`](theorems/72-myhill-nerode-theorem/paper.pdf) |
 | 73 | **Stockmeyer's Approximate Counting Theorem** (Stockmeyer 1983/1985) | [`Theorem.lean`](theorems/73-stockmeyer-approximate-counting/Theorem.lean) | [`proof.md`](theorems/73-stockmeyer-approximate-counting/proof.md) | [`audit.md`](theorems/73-stockmeyer-approximate-counting/audit.md) | [`paper.tex`](theorems/73-stockmeyer-approximate-counting/paper.tex) · [`paper.pdf`](theorems/73-stockmeyer-approximate-counting/paper.pdf) |
 | 74 | **Ben-Sasson–Wigderson Resolution Width–Size Tradeoff** (Ben-Sasson–Wigderson 1999/2001) | [`Theorem.lean`](theorems/74-resolution-width-size-bsw/Theorem.lean) | [`proof.md`](theorems/74-resolution-width-size-bsw/proof.md) | [`audit.md`](theorems/74-resolution-width-size-bsw/audit.md) | [`paper.tex`](theorems/74-resolution-width-size-bsw/paper.tex) · [`paper.pdf`](theorems/74-resolution-width-size-bsw/paper.pdf) |
+| 75 | **Haken's Resolution Lower Bound for $\mathrm{PHP}_n^{n+1}$** (Haken 1985) | [`Theorem.lean`](theorems/75-haken-php-resolution/Theorem.lean) | [`proof.md`](theorems/75-haken-php-resolution/proof.md) | [`audit.md`](theorems/75-haken-php-resolution/audit.md) | [`paper.tex`](theorems/75-haken-php-resolution/paper.tex) · [`paper.pdf`](theorems/75-haken-php-resolution/paper.pdf) |
+| 76 | **BBBV $\Omega(\sqrt{N})$ Quantum Search Lower Bound** (BBBV 1997) | [`Theorem.lean`](theorems/76-bbbv-quantum-search-lower-bound/Theorem.lean) | [`proof.md`](theorems/76-bbbv-quantum-search-lower-bound/proof.md) | [`audit.md`](theorems/76-bbbv-quantum-search-lower-bound/audit.md) | [`paper.tex`](theorems/76-bbbv-quantum-search-lower-bound/paper.tex) · [`paper.pdf`](theorems/76-bbbv-quantum-search-lower-bound/paper.pdf) |
+| 77 | **Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$: Descriptive Complexity)** (Fagin 1974) | [`Theorem.lean`](theorems/77-fagins-theorem-np-so/Theorem.lean) | [`proof.md`](theorems/77-fagins-theorem-np-so/proof.md) | [`audit.md`](theorems/77-fagins-theorem-np-so/audit.md) | [`paper.tex`](theorems/77-fagins-theorem-np-so/paper.tex) · [`paper.pdf`](theorems/77-fagins-theorem-np-so/paper.pdf) |
+| 78 | **Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$** (Fraïssé 1954, Ehrenfeucht 1961) | [`Theorem.lean`](theorems/78-ehrenfeucht-fraisse-games/Theorem.lean) | [`proof.md`](theorems/78-ehrenfeucht-fraisse-games/proof.md) | [`audit.md`](theorems/78-ehrenfeucht-fraisse-games/audit.md) | [`paper.tex`](theorems/78-ehrenfeucht-fraisse-games/paper.tex) · [`paper.pdf`](theorems/78-ehrenfeucht-fraisse-games/paper.pdf) |
 
 ---
 
@@ -722,11 +726,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `bsw_treelike_width_size`: Every tree-like refutation of size $< 2^d$ yields a refutation of width $\le F.\mathrm{maxWidth} + d$.
 - **Proof Architecture & Axioms:** `ResProof.sound` uses `[propext, Quot.sound]`; restriction, lifting, and BSW use `[propext, Classical.choice, Quot.sound]`.
 
+### 75. Haken's Resolution Lower Bound for the Pigeonhole Principle
+- **Directory:** [`theorems/75-haken-php-resolution/`](theorems/75-haken-php-resolution/)
+- **Historical Context:** Armin Haken (1985) proved the first exponential Resolution lower bound via critical assignments for $\mathrm{PHP}_n^{n+1}$, distilled into a linear clause-width lower bound.
+- **Formalized Statements:**
+  - `CritAssign.swap_eval_eq_or_hole` & `clause_width_ge_complement_crit`: Swapping unassigned pigeons forces distinct hole literals, giving $w(C) \ge (n+1) - |\mathrm{crit}(C)|$.
+  - `exists_mid_crit` & `haken_php_width_lower_bound`: Tree-splitting lemma and width lower bound $P.\mathrm{width} \ge \lfloor (n+1)/3 \rfloor$ for all $n \ge 2$.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 76. The BBBV Quantum Search Lower Bound ($\Omega(\sqrt{N})$ via Hybrid Argument)
+- **Directory:** [`theorems/76-bbbv-quantum-search-lower-bound/`](theorems/76-bbbv-quantum-search-lower-bound/)
+- **Historical Context:** Bennett, Bernstein, Brassard, and Vazirani (1997) proved that unstructured quantum search over $N$ items requires $\Omega(\sqrt{N})$ queries, matching Grover's algorithm.
+- **Formalized Statements:**
+  - `cauchy_schwarz_ones` & `bbbv_hybrid_bound`: Exact integer Cauchy–Schwarz and hybrid query sensitivity bound $\mathrm{diff}(x)^2 \le 4T \sum_{t < T} \mathrm{amp}(x, t)^2$.
+  - `bbbv_search_lower_bound`: Exact integer bound $N \cdot D \le 4 T^2 W$ implying $T = \Omega(\sqrt{N})$.
+- **Proof Architecture & Axioms:** Pure `Int` arithmetic with zero floating point (`[propext, Classical.choice, Quot.sound]`).
+
+### 77. Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$: Descriptive Complexity)
+- **Directory:** [`theorems/77-fagins-theorem-np-so/`](theorems/77-fagins-theorem-np-so/)
+- **Historical Context:** Ronald Fagin (1974) founded descriptive complexity by proving that $\mathbf{NP}$ coincides with properties definable in existential second-order logic ($\mathbf{SO}\exists$).
+- **Formalized Statements:**
+  - `evalTime_poly_bound` & `so_exists_in_np`: Polynomial-time FO evaluation $\le (3N)^{\mathrm{qdepth}}$ ($\mathbf{SO}\exists \subseteq \mathbf{NP}$).
+  - `faginFormula` & `fagin_np_iff_so_exists`: Explicit $\mathbf{SO}\exists$ tableau encoding proving `spec.Accepts inp ↔ (faginFormula spec).eval inp`.
+- **Proof Architecture & Axioms:** `evalTime_poly_bound` uses `[propext, Quot.sound]`; `so_exists_in_np` and `fagin_np_iff_so_exists` use `[propext, Classical.choice, Quot.sound]`.
+
+### 78. Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$
+- **Directory:** [`theorems/78-ehrenfeucht-fraisse-games/`](theorems/78-ehrenfeucht-fraisse-games/)
+- **Historical Context:** Roland Fraïssé (1954) and Andrzej Ehrenfeucht (1961) characterized first-order equivalence up to quantifier rank $k$ via $k$-round back-and-forth pebble games.
+- **Formalized Statements:**
+  - `ef_implies_fo_equiv`: EF Soundness Theorem ($\mathrm{EFEquiv}\,A\,B\,k \implies \varphi.\mathrm{eval}\,A = \varphi.\mathrm{eval}\,B$ for $\mathrm{qrank}(\varphi) \le k$).
+  - `closeK_implies_efEquiv` & `even_not_fo_definable`: Duplicator winning strategy for $A, B \ge 2^k$ and proof that $\mathrm{EVEN} \notin \mathbf{FO}$.
+- **Proof Architecture & Axioms:** Distance-preserving invariant `CloseK` with `bestLeft`/`bestRight` nearest-pebble selection (`[propext, Classical.choice, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
 
-All **74/74** roadmap theorems (Phase 1: 34/34 + Phase 2: 40/40) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **78/78** roadmap theorems (Phase 1: 34/34 + Phase 2: 44/44) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -812,6 +848,10 @@ All **74/74** roadmap theorems (Phase 1: 34/34 + Phase 2: 40/40) are formalized 
 - [x] The Myhill–Nerode Theorem — Exact Characterization of Regular Languages (`72-myhill-nerode-theorem`)
 - [x] Stockmeyer's Approximate Counting Theorem (`73-stockmeyer-approximate-counting`)
 - [x] Ben-Sasson–Wigderson Resolution Width–Size Tradeoff (`74-resolution-width-size-bsw`)
+- [x] Haken's Resolution Lower Bound for $\mathrm{PHP}_n^{n+1}$ (`75-haken-php-resolution`)
+- [x] BBBV $\Omega(\sqrt{N})$ Quantum Search Lower Bound (`76-bbbv-quantum-search-lower-bound`)
+- [x] Fagin's Theorem — $\mathbf{NP} = \mathbf{SO}\exists$ (`77-fagins-theorem-np-so`)
+- [x] Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$ (`78-ehrenfeucht-fraisse-games`)
 
 ---
 
