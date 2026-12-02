@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Ben-Sasson--Wigderson Resolution Width--Size Tradeoff}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Eli Ben-Sasson and Avi Wigderson's Tree-like Resolution Width--Size Tradeoff (STOC 1999 / JACM 2001), proving that every tree-like Resolution refutation of a CNF formula $F$ of size $< 2^d$ can be transformed into a refutation of width at most $w(F) + d$.
+\end{abstract}
+
+\section{Historical Context}
+In 1999, Eli Ben-Sasson and Avi Wigderson proved that short Resolution refutations imply narrow Resolution refutations, unifying proof complexity lower bounds for Pigeonhole, Tseitin, and random $k$-CNF formulas under clause width.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/74-resolution-width-size-bsw/Theorem.lean} under \texttt{ComplexityTheory.BenSassonWigderson}.
+
+\begin{lemma}[Restriction and Lifting (\texttt{restrictProof\_spec}, \texttt{liftProof\_spec})]
+Restricting a valid proof $P$ by literal $\ell$ yields a valid proof from $F|_{\ell}$ of size $\le |P|$ and width $\le w(P)$. Conversely, any derivation from $F|_{\ell}$ lifts to a derivation of $C \cup \{\overline{\ell}\}$ from $F$ of width at most $\max(w(F), w + 1)$.
+\end{lemma}
+
+\begin{theorem}[BSW Tree-like Width--Size Theorem (\texttt{bsw\_treelike\_width\_size})]
+For every CNF formula $F$ and every valid tree-like Resolution refutation $P$ of $F$ with $|P| < 2^d$, there exists a valid tree-like refutation $P'$ of $F$ with $w(P') \le w(F) + d$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

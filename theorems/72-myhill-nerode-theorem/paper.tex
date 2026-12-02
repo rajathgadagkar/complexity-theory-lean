@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Myhill--Nerode Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Myhill--Nerode Theorem (1957--1958), proving both the minimal DFA state lower bound from pairwise Nerode-inequivalent words and the canonical quotient DFA construction from finite-index representatives, together with a formal proof that $\{0^k 1^k\}$ is not regular.
+\end{abstract}
+
+\section{Historical Context}
+John Myhill (1957) and Anil Nerode (1958) established that regular languages are precisely those whose right-congruence indistinguishability relation $\equiv_L$ has finite index, with the minimal DFA state count equal to that index.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/72-myhill-nerode-theorem/Theorem.lean} under \texttt{ComplexityTheory.MyhillNerode}.
+
+\begin{theorem}[Minimal DFA Lower Bound (\texttt{myhill\_nerode\_lower\_bound})]
+If an $n$-state DFA recognizes $L$, then any list of pairwise $\equiv_L$-inequivalent words has length at most $n$.
+\end{theorem}
+
+\begin{theorem}[Quotient DFA Construction (\texttt{nerode\_finite\_index\_implies\_dfa})]
+Given any finite list \texttt{reps} of $\equiv_L$-representatives covering $\Sigma^*$, the quotient DFA on \texttt{Fin reps.length} states recognizes $L$.
+\end{theorem}
+
+\begin{corollary}[Non-Regularity of $\{0^k 1^k\}$ (\texttt{anbn\_not\_regular})]
+For every $n \in \mathbb{N}$, no $n$-state DFA recognizes $\{0^k 1^k : k \in \mathbb{N}\}$.
+\end{corollary}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\end{document}

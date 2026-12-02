@@ -76,6 +76,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 68 | **Spira's Formula Depth Balancing Theorem ($O(\log L)$ Depth)** (Spira 1971) | [`Theorem.lean`](theorems/68-spira-formula-balancing/Theorem.lean) | [`proof.md`](theorems/68-spira-formula-balancing/proof.md) | [`audit.md`](theorems/68-spira-formula-balancing/audit.md) | [`paper.tex`](theorems/68-spira-formula-balancing/paper.tex) · [`paper.pdf`](theorems/68-spira-formula-balancing/paper.pdf) |
 | 69 | **Nisan's Space-Bounded PRG ($\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$)** (Nisan 1990) | [`Theorem.lean`](theorems/69-nisan-space-prg/Theorem.lean) | [`proof.md`](theorems/69-nisan-space-prg/proof.md) | [`audit.md`](theorems/69-nisan-space-prg/audit.md) | [`paper.tex`](theorems/69-nisan-space-prg/paper.tex) · [`paper.pdf`](theorems/69-nisan-space-prg/paper.pdf) |
 | 70 | **Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability** (Håstad 1997/2001) | [`Theorem.lean`](theorems/70-hastad-3bit-pcp-max3sat/Theorem.lean) | [`proof.md`](theorems/70-hastad-3bit-pcp-max3sat/proof.md) | [`audit.md`](theorems/70-hastad-3bit-pcp-max3sat/audit.md) | [`paper.tex`](theorems/70-hastad-3bit-pcp-max3sat/paper.tex) · [`paper.pdf`](theorems/70-hastad-3bit-pcp-max3sat/paper.pdf) |
+| 71 | **Kleene's Recursion Theorem (Fixed-Point Theorem, Quines & Rice's Theorem)** (Kleene 1938) | [`Theorem.lean`](theorems/71-kleenes-recursion-theorem/Theorem.lean) | [`proof.md`](theorems/71-kleenes-recursion-theorem/proof.md) | [`audit.md`](theorems/71-kleenes-recursion-theorem/audit.md) | [`paper.tex`](theorems/71-kleenes-recursion-theorem/paper.tex) · [`paper.pdf`](theorems/71-kleenes-recursion-theorem/paper.pdf) |
+| 72 | **The Myhill–Nerode Theorem (Exact Characterization of Regular Languages)** (Myhill 1957, Nerode 1958) | [`Theorem.lean`](theorems/72-myhill-nerode-theorem/Theorem.lean) | [`proof.md`](theorems/72-myhill-nerode-theorem/proof.md) | [`audit.md`](theorems/72-myhill-nerode-theorem/audit.md) | [`paper.tex`](theorems/72-myhill-nerode-theorem/paper.tex) · [`paper.pdf`](theorems/72-myhill-nerode-theorem/paper.pdf) |
+| 73 | **Stockmeyer's Approximate Counting Theorem** (Stockmeyer 1983/1985) | [`Theorem.lean`](theorems/73-stockmeyer-approximate-counting/Theorem.lean) | [`proof.md`](theorems/73-stockmeyer-approximate-counting/proof.md) | [`audit.md`](theorems/73-stockmeyer-approximate-counting/audit.md) | [`paper.tex`](theorems/73-stockmeyer-approximate-counting/paper.tex) · [`paper.pdf`](theorems/73-stockmeyer-approximate-counting/paper.pdf) |
+| 74 | **Ben-Sasson–Wigderson Resolution Width–Size Tradeoff** (Ben-Sasson–Wigderson 1999/2001) | [`Theorem.lean`](theorems/74-resolution-width-size-bsw/Theorem.lean) | [`proof.md`](theorems/74-resolution-width-size-bsw/proof.md) | [`audit.md`](theorems/74-resolution-width-size-bsw/audit.md) | [`paper.tex`](theorems/74-resolution-width-size-bsw/paper.tex) · [`paper.pdf`](theorems/74-resolution-width-size-bsw/paper.pdf) |
 
 ---
 
@@ -686,11 +690,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `linEq4Clauses_spec`, `total3SATClauses_eq`, & `hastad_max3sat_seven_eighths_gap`: Exact 4-clause 3LIN-to-3SAT gadget and $(4m - \varepsilon)$ vs. $(\frac{7}{8}(4m) + \varepsilon)$ gap.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`random_3sat_seven_eighths` and `linEq4Clauses_spec` use **zero axioms**; remaining 3 use `[propext, Quot.sound]`).
 
+### 71. Kleene's Recursion Theorem (Fixed-Point Theorem, Quines & Rice's Theorem)
+- **Directory:** [`theorems/71-kleenes-recursion-theorem/`](theorems/71-kleenes-recursion-theorem/)
+- **Historical Context:** Stephen Cole Kleene (1938) proved that every total computable program transformation has a semantic fixed point, yielding constructive quines and a fixed-point proof of Rice's Theorem.
+- **Formalized Statements:**
+  - `kleene_recursion_theorem`: $\forall f,\; \exists e,\; \varphi_e = \varphi_{f(e)}$ in any model with $s$-$m$-$n$ composition and diagonal self-application.
+  - `quine_exists` & `rice_via_kleene`: Self-printing program existence and undecidability of nontrivial semantic properties via fixed points.
+- **Proof Architecture & Axioms:** **100% constructive**: `kleene_recursion_theorem` and `quine_exists` use **zero axioms**; `rice_via_kleene` uses `[propext]`.
+
+### 72. The Myhill–Nerode Theorem (Exact Characterization of Regular Languages)
+- **Directory:** [`theorems/72-myhill-nerode-theorem/`](theorems/72-myhill-nerode-theorem/)
+- **Historical Context:** John Myhill (1957) and Anil Nerode (1958) proved that a language is regular iff its Nerode right-congruence has finite index, matching the minimal DFA state count.
+- **Formalized Statements:**
+  - `myhill_nerode_lower_bound`: Any DFA recognizing $L$ has at least as many states as any pairwise Nerode-inequivalent list of words.
+  - `nerode_finite_index_implies_dfa` & `anbn_not_regular`: Explicit quotient DFA construction from finite representatives and non-regularity of $\{0^k 1^k\}$.
+- **Proof Architecture & Axioms:** Pigeonhole on `Fin n` and inductive quotient transition tracking (`[propext, Classical.choice, Quot.sound]`).
+
+### 73. Stockmeyer's Approximate Counting Theorem
+- **Directory:** [`theorems/73-stockmeyer-approximate-counting/`](theorems/73-stockmeyer-approximate-counting/)
+- **Historical Context:** Larry J. Stockmeyer (1983/1985) proved $(1 \pm \varepsilon)$ multiplicative approximate counting for $\sharp\mathbf{P}$ in $\mathbf{BPP}^{\mathbf{NP}}$ via pairwise-independent hashing and Chebyshev's inequality.
+- **Formalized Statements:**
+  - `stockmeyer_first_moment`, `stockmeyer_second_moment`, & `stockmeyer_variance_identity`: Exact integer first/second moments and $\sum_h (M Z(h) - |S|)^2 = |H| |S| (M - 1)$.
+  - `stockmeyer_chebyshev_approx`: At least $3/4$ of hashes yield a $(1 \pm 1/k)$ multiplicative estimate when $4 k^2 M \le |S|$.
+- **Proof Architecture & Axioms:** First/second moments and variance identity are **100% constructive** (`[propext, Quot.sound]`); `stockmeyer_chebyshev_approx` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 74. Ben-Sasson–Wigderson Resolution Width–Size Tradeoff
+- **Directory:** [`theorems/74-resolution-width-size-bsw/`](theorems/74-resolution-width-size-bsw/)
+- **Historical Context:** Eli Ben-Sasson and Avi Wigderson (1999/2001) proved $w(F \vdash \bot) \le w(F) + \lceil \log_2 S_{\text{tree}} \rceil$, unifying proof complexity lower bounds under clause width.
+- **Formalized Statements:**
+  - `ResProof.sound`, `restrictProof_spec`, & `liftProof_spec`: Semantic soundness, proof restriction, and width-preserving lifting.
+  - `bsw_treelike_width_size`: Every tree-like refutation of size $< 2^d$ yields a refutation of width $\le F.\mathrm{maxWidth} + d$.
+- **Proof Architecture & Axioms:** `ResProof.sound` uses `[propext, Quot.sound]`; restriction, lifting, and BSW use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **70/70** roadmap theorems (Phase 1: 34/34 + Phase 2: 36/36) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **74/74** roadmap theorems (Phase 1: 34/34 + Phase 2: 40/40) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -772,6 +808,10 @@ All **70/70** roadmap theorems (Phase 1: 34/34 + Phase 2: 36/36) are formalized 
 - [x] Spira's Formula Depth Balancing Theorem (`68-spira-formula-balancing`)
 - [x] Nisan's Space-Bounded PRG — $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$ (`69-nisan-space-prg`)
 - [x] Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
+- [x] Kleene's Recursion Theorem — Fixed-Point Theorem, Quines & Rice's Theorem (`71-kleenes-recursion-theorem`)
+- [x] The Myhill–Nerode Theorem — Exact Characterization of Regular Languages (`72-myhill-nerode-theorem`)
+- [x] Stockmeyer's Approximate Counting Theorem (`73-stockmeyer-approximate-counting`)
+- [x] Ben-Sasson–Wigderson Resolution Width–Size Tradeoff (`74-resolution-width-size-bsw`)
 
 ---
 
