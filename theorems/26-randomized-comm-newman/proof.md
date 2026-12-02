@@ -11,8 +11,8 @@
    - `eqPubProto r x y := (dot r x == dot r y)` has 0 error when $x = y$ and exact error $2^{n-1} / 2^n = 1/2$ when $x \neq y$.
    - Repeating $k$ times (`eqPubAmplified`) yields exact error $2^{-k}$ using $k$ bits.
 2. **Exact Pure-`Nat` Exponential Chernoff Bound (`sum_weight_allTuples`, `chernoff_one_twelfth`):**
-   - Avoids real analysis and `exp` entirely by assigning integer weight $4^{(\# \text{errors in } T)}$ to each $t$-tuple $T \in \Omega^t$.
-   - Proves the exact MGF identity $\sum_{T \in \Omega^t} 4^{\# \text{errors}(T)} = (|\Omega| + 3|\mathrm{Bad}|)^t$.
+   - Avoids real analysis and `exp` entirely by assigning integer weight $4^{\mathrm{err}(T)}$ to each $t$-tuple $T \in \Omega^t$.
+   - Proves the exact MGF identity $\sum_{T \in \Omega^t} 4^{\mathrm{err}(T)} = (|\Omega| + 3|\mathrm{Bad}|)^t$.
    - For $12 |\mathrm{Bad}| \le |\Omega|$ (error $\le 1/12$) and $t = 3m$, threshold $m$ (error rate $\ge 1/3$):
      $$4^{3m} \cdot 4^m \cdot |\mathrm{BadTuples}| = 256^m \cdot |\mathrm{BadTuples}| \le 5^{3m} |\Omega|^{3m} = 125^m |\Omega|^{3m}.$$
      Since $2 \cdot 125 = 250 < 256$, we get $2^m \cdot |\mathrm{BadTuples}| < |\Omega|^{3m}$ for every $m \ge 1$!
@@ -26,6 +26,6 @@
 |---|---|
 | 1-bit public-coin $\mathrm{EQ}_n$ completeness & soundness ($1/2$) | `eq_pub_completeness`, `eq_pub_soundness` |
 | $k$-bit amplified public-coin $\mathrm{EQ}_n$ error ($2^{-k}$) | `eq_pub_amplified` |
-| Integer MGF identity $\sum_T 4^{\#\text{err}(T)} = (|\Omega| + 3|\mathrm{Bad}|)^t$ | `sum_weight_allTuples` |
+| Integer MGF identity $\sum_T 4^{\mathrm{err}(T)} = (|\Omega| + 3|\mathrm{Bad}|)^t$ | `sum_weight_allTuples` |
 | Pure-`Nat` exponential Chernoff bound ($2^m \cdot |\mathrm{BadTuples}| < |\Omega|^{3m}$) | `chernoff_one_twelfth` |
 | Newman's Theorem (general & $n$-bit inputs, $t = 6n + 3$) | `newmans_theorem`, `newmans_theorem_nbit` |

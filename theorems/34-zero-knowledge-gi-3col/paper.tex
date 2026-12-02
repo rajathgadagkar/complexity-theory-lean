@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Zero-Knowledge Proofs for Graph Isomorphism and 3-Colouring in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the two canonical zero-knowledge protocols of Goldreich, Micali, and Wigderson (1986/1991): Perfect Zero Knowledge for Graph Isomorphism ($\mathrm{GI} \in \mathbf{PZK}$) and Computational Zero Knowledge for Graph 3-Colouring ($\mathrm{3COL} \in \mathbf{CZK}$). For both protocols we machine-check completeness, soundness, and the exact simulator / uniform-view indistinguishability properties.
+\end{abstract}
+
+\section{Historical Background}
+Goldwasser, Micali, and Rackoff (1985) introduced zero-knowledge interactive proofs, demonstrating that proof verification need not leak any knowledge of a witness. Goldreich, Micali, and Wigderson (1986, full version 1991) constructed a perfect zero-knowledge proof for Graph Isomorphism and a computational zero-knowledge proof for the $\mathbf{NP}$-complete problem Graph 3-Colouring, thereby proving that every language in $\mathbf{NP}$ admits a computational zero-knowledge proof assuming commitment schemes exist.
+
+\section{Main Results Formalized}
+
+\begin{theorem}[Graph Isomorphism in $\mathbf{PZK}$, \texttt{gi\_zk\_completeness}, \texttt{gi\_zk\_soundness}, \texttt{gi\_perfect\_zero\_knowledge}]
+In the GMW Graph Isomorphism protocol on $(G_0, G_1)$:
+\begin{enumerate}
+  \item \emph{Completeness}: If $\sigma(G_0) = G_1$, the honest prover's transcript $(H, b, \tau)$ is always accepted.
+  \item \emph{Soundness}: If $G_0 \not\cong G_1$, for every commitment graph $H$ at most one challenge bit $b \in \{0, 1\}$ admits an accepting response.
+  \item \emph{Perfect Zero Knowledge}: For every challenge bit $b \in \{0, 1\}$ and every transcript $t$, the number of prover random permutations $\rho$ yielding $t$ equals the exact number of simulator permutations $\tau$ yielding $t$ without access to $\sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Graph 3-Colouring in $\mathbf{CZK}$, \texttt{col3\_zk\_completeness}, \texttt{col3\_zk\_soundness}, \texttt{col3\_edge\_view\_uniform}]
+In the GMW 3-Colouring protocol on $G = (V, E)$:
+\begin{enumerate}
+  \item \emph{Completeness}: Any valid 3-colouring $c$ permuted by any $\pi \in S_3$ yields distinct colours on every edge $(u, v) \in E$.
+  \item \emph{Soundness}: If $G$ is not 3-colourable, every committed colouring $f : V \to \mathrm{Fin}\;3$ has at least one monochromatic edge, so the verifier rejects with probability at least $1/|E|$.
+  \item \emph{Uniform Edge View}: For any distinct colours $a \neq b \in \mathrm{Fin}\;3$ and any distinct target colours $x \neq y \in \mathrm{Fin}\;3$, exactly $1$ of the $6$ permutations $\pi \in S_3$ satisfies $\pi(a) = x$ and $\pi(b) = y$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

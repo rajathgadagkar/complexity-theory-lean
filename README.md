@@ -36,6 +36,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 28 | **$\mathrm{TQBF}$ is $\mathbf{PSPACE}$-Complete & Tree Evaluation Space Recursion** (Stockmeyer–Meyer 1973) | [`Theorem.lean`](theorems/28-tqbf-pspace-complete/Theorem.lean) | [`proof.md`](theorems/28-tqbf-pspace-complete/proof.md) | [`audit.md`](theorems/28-tqbf-pspace-complete/audit.md) | [`paper.tex`](theorems/28-tqbf-pspace-complete/paper.tex) · [`paper.pdf`](theorems/28-tqbf-pspace-complete/paper.pdf) |
 | 29 | **$\mathrm{CVP}$ is $\mathbf{P}$-Complete & the Class $\mathbf{NC}$** (Ladner 1975, Borodin 1977, Pippenger 1979) | [`Theorem.lean`](theorems/29-cvp-p-complete-and-nc/Theorem.lean) | [`proof.md`](theorems/29-cvp-p-complete-and-nc/proof.md) | [`audit.md`](theorems/29-cvp-p-complete-and-nc/audit.md) | [`paper.tex`](theorems/29-cvp-p-complete-and-nc/paper.tex) · [`paper.pdf`](theorems/29-cvp-p-complete-and-nc/paper.pdf) |
 | 30 | **Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination** (Levin 1986, Impagliazzo 1995) | [`Theorem.lean`](theorems/30-average-case-levin-distnp/Theorem.lean) | [`proof.md`](theorems/30-average-case-levin-distnp/proof.md) | [`audit.md`](theorems/30-average-case-levin-distnp/audit.md) | [`paper.tex`](theorems/30-average-case-levin-distnp/paper.tex) · [`paper.pdf`](theorems/30-average-case-levin-distnp/paper.pdf) |
+| 31 | **$\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$)** (Furst–Saxe–Sipser 1984, Razborov–Smolensky 1987) | [`Theorem.lean`](theorems/31-parity-not-in-ac0/Theorem.lean) | [`proof.md`](theorems/31-parity-not-in-ac0/proof.md) | [`audit.md`](theorems/31-parity-not-in-ac0/audit.md) | [`paper.tex`](theorems/31-parity-not-in-ac0/paper.tex) · [`paper.pdf`](theorems/31-parity-not-in-ac0/paper.pdf) |
+| 32 | **Interactive Proofs: $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$ & $\mathbf{MIP} \subseteq \mathbf{NEXP}$** (GMR 1985, GMW 1986, BGKW 1988) | [`Theorem.lean`](theorems/32-ip-gni-pspace-mip/Theorem.lean) | [`proof.md`](theorems/32-ip-gni-pspace-mip/proof.md) | [`audit.md`](theorems/32-ip-gni-pspace-mip/audit.md) | [`paper.tex`](theorems/32-ip-gni-pspace-mip/paper.tex) · [`paper.pdf`](theorems/32-ip-gni-pspace-mip/paper.pdf) |
+| 33 | **Public Coins: Goldwasser–Sipser Set Lower-Bound Protocol & $\mathrm{GNI} \in \mathbf{AM}$** (Babai 1985, Goldwasser–Sipser 1986) | [`Theorem.lean`](theorems/33-goldwasser-sipser-gni-am/Theorem.lean) | [`proof.md`](theorems/33-goldwasser-sipser-gni-am/proof.md) | [`audit.md`](theorems/33-goldwasser-sipser-gni-am/audit.md) | [`paper.tex`](theorems/33-goldwasser-sipser-gni-am/paper.tex) · [`paper.pdf`](theorems/33-goldwasser-sipser-gni-am/paper.pdf) |
+| 34 | **Zero-Knowledge Proofs for Graph Isomorphism ($\mathbf{PZK}$) & 3-Colouring ($\mathbf{CZK}$)** (GMR 1985, GMW 1986/1991) | [`Theorem.lean`](theorems/34-zero-knowledge-gi-3col/Theorem.lean) | [`proof.md`](theorems/34-zero-knowledge-gi-3col/proof.md) | [`audit.md`](theorems/34-zero-knowledge-gi-3col/audit.md) | [`paper.tex`](theorems/34-zero-knowledge-gi-3col/paper.tex) · [`paper.pdf`](theorems/34-zero-knowledge-gi-3col/paper.pdf) |
 
 ---
 
@@ -228,7 +232,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 21. Random Self-Reducibility of the Permanent (Lipton's Theorem)
 - **Directory:** [`theorems/21-permanent-random-self-reducibility/`](theorems/21-permanent-random-self-reducibility/)
-- **Historical Context:** Following Valiant's 1979 proof of $\mathbf{\#P}$-completeness of the permanent, Richard Lipton (1991) proved that computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix, via univariate interpolation along a random affine line $A + t R$.
+- **Historical Context:** Following Valiant's 1979 proof of $\sharp\mathbf{P}$-completeness of the permanent, Richard Lipton (1991) proved that computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix, via univariate interpolation along a random affine line $A + t R$.
 - **Formalized Statements:**
   - `poly_eval_zero_of_many_roots` & `lagrange_interp_zero`: Ruffini root bound and exact Lagrange interpolation at $t = 0$ over any `FinField F`.
   - `perm_line_poly`: $t \mapsto \mathrm{perm}(A + t R)$ is a degree-$\le n$ univariate polynomial with value $\mathrm{perm}(A)$ at $t = 0$.
@@ -273,7 +277,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Public-coin inner-product hashing reduces Equality $\mathrm{EQ}_n$ from $n$ deterministic bits to $O(1)$ randomized bits; Ilan Newman (1991) proved that public coins can always be converted to private coins at an additive cost of only $O(\log n)$ communication bits.
 - **Formalized Statements:**
   - `eq_pub_completeness`, `eq_pub_soundness`, & `eq_pub_amplified`: 1-bit public-coin $\mathrm{EQ}_n$ has error $0$ on equal inputs and exact error $1/2$ on unequal inputs ($2^{-k}$ with $k$ bits).
-  - `sum_weight_allTuples` & `chernoff_one_twelfth`: Exact integer MGF identity and pure-`Nat` exponential Chernoff bound using weight $4^{\#\mathrm{errors}}$ and $2 \cdot 125 < 256$.
+  - `sum_weight_allTuples` & `chernoff_one_twelfth`: Exact integer MGF identity and pure-`Nat` exponential Chernoff bound using weight $4^{\mathrm{err}(T)}$ and $2 \cdot 125 < 256$.
   - `newmans_theorem` & `newmans_theorem_nbit`: Any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ reduces to a fixed table $T$ of $6n + 3$ strings ($O(\log n)$ private random bits) with error $< 1/3$ on every input.
 - **Proof Architecture & Axioms:** Pure `Nat` probabilistic method with zero real analysis or floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`eq_pub_completeness` and `sum_weight_allTuples` use `[propext, Quot.sound]`).
 
@@ -311,11 +315,46 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `dominated_expectation_transfer`, `avgReduction_preserves_levinAvgPoly`, `domination_trans`, & `avgReduction_trans`: Fiber-partition expectation transfer under $K$-domination, preservation of $\mathbf{AvgP}$ under average-case reductions, and transitivity of domination and reductions.
 - **Proof Architecture & Axioms:** Pure `Nat` weighted distributions with zero floating point. **100% constructive**: zero `Classical.choice` across all 8 theorems (`[propext, Quot.sound]`; `levin_closed_under_power` uses only `[propext]`).
 
+### 31. $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$)
+- **Directory:** [`theorems/31-parity-not-in-ac0/`](theorems/31-parity-not-in-ac0/)
+- **Historical Context:** Following Ajtai (1983), Furst–Saxe–Sipser (1984), and Håstad's Switching Lemma (1986), Alexander Razborov (1987) and Roman Smolensky (1987) introduced the algebraic polynomial method over $\mathbb{F}_3$ to prove exponential size lower bounds for $\mathbf{AC}^0$ (and $\mathbf{AC}^0[3]$) computing $\mathrm{PARITY}_n$.
+- **Formalized Statements:**
+  - `monom_eq_parity_mul_compl` & `every_fn_is_poly`: Sign-hypercube complement identity $y_I(x) = \mathrm{PARITY}_n(x) \cdot y_{\overline{I}}(x)$ and exact multilinear interpolation of every $f : \{0, 1\}^n \to \mathbb{F}_3$.
+  - `smolensky_degree_reduction` & `smolensky_agreement_bound`: Any degree-$\le d$ $\mathbb{F}_3$-polynomial agreeing with $\mathrm{PARITY}_n$ on $S$ collapses all functions on $S$ to degree $\le \lfloor n/2 \rfloor + d$, forcing $|S| \le \sum_{k \le \lfloor n/2 \rfloor + d} \binom{n}{k}$.
+  - `parity_not_in_ac0`: Probabilistic-polynomial averaging extracts a fixed low-degree polynomial exceeding Smolensky's agreement bound, excluding $\mathrm{PARITY}_n$ from $\mathbf{AC}^0$.
+- **Proof Architecture & Axioms:** Pure `Z3 := Fin 3` multilinear algebra, constructive indicator interpolation, and finite surjection pigeonhole counting. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 32. Interactive Proofs: $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$ & $\mathbf{MIP} \subseteq \mathbf{NEXP}$
+- **Directory:** [`theorems/32-ip-gni-pspace-mip/`](theorems/32-ip-gni-pspace-mip/)
+- **Historical Context:** Introduced by Goldwasser–Micali–Rackoff (1985), Babai (1985), Goldreich–Micali–Wigderson (1986), and Ben-Or–Goldwasser–Kilian–Wigderson (1988), interactive and multi-prover proofs revealed that randomness and interaction capture $\mathbf{PSPACE}$ (Shamir 1992) and $\mathbf{NEXP}$ (Babai–Fortnow–Lund 1991).
+- **Formalized Statements:**
+  - `gni_ip_completeness` & `gni_ip_soundness`: Private-coin GNI protocol has completeness $1$ when $G_0 \not\cong G_1$ and exact soundness $1/2$ when $G_0 \cong G_1$.
+  - `evalWithProver_le_opt`, `optAcceptCount_achieved`, & `ip_evalSpace_eq_depth`: Alternating game-tree optimal acceptance count equals the maximum over all prover strategies and is evaluated in stack space equal to interaction depth ($\mathbf{IP} \subseteq \mathbf{PSPACE}$).
+  - `mip_in_nexp_witness`: Exact characterization of two-prover MIP acceptance via exponential-size deterministic strategy tables ($\mathbf{MIP} \subseteq \mathbf{NEXP}$).
+- **Proof Architecture & Axioms:** Explicit permutation involution for GNI soundness and inductive game-tree DFS evaluation. `ip_evalSpace_eq_depth` uses only `[propext]`; `evalWithProver_le_opt`, `optAcceptCount_achieved`, and `mip_in_nexp_witness` use `[propext, Quot.sound]`; GNI theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 33. Public Coins: Goldwasser–Sipser Set Lower-Bound Protocol & $\mathrm{GNI} \in \mathbf{AM}$
+- **Directory:** [`theorems/33-goldwasser-sipser-gni-am/`](theorems/33-goldwasser-sipser-gni-am/)
+- **Historical Context:** Shafi Goldwasser and Michael Sipser (1986) proved that public coins match private coins ($\mathbf{IP}[k] \subseteq \mathbf{AM}[k+2]$) via the pairwise-independent hashing Set Lower-Bound Protocol, placing $\mathrm{GNI} \in \mathbf{AM}$ in two public-coin messages.
+- **Formalized Statements:**
+  - `gs_small_set_soundness` & `gs_large_set_completeness`: Cleared-denominator union-bound soundness ($\Pr \le |S|/M$) and Bonferroni inclusion–exclusion completeness ($\Pr \ge |S|/M - |S|(|S|-1)/(2M^2)$) for any pairwise-independent hash family.
+  - `gs_protocol_gap`: At $M = 2K$, sets of size $K$ hit with probability $\ge 3/8$ while sets of size $\le K/2$ hit with probability $\le 1/4$.
+  - `gni_orbit_dichotomy`: Deduplicated union of isomorphism orbits $O_0 \cup O_1$ has size $2P$ when $G_0 \not\cong G_1$ vs. $P$ when $G_0 \cong G_1$.
+- **Proof Architecture & Axioms:** Exact integer counting over duplicate-free lists. `gs_small_set_soundness` uses only `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 34. Zero-Knowledge Proofs for Graph Isomorphism ($\mathbf{PZK}$) & 3-Colouring ($\mathbf{CZK}$)
+- **Directory:** [`theorems/34-zero-knowledge-gi-3col/`](theorems/34-zero-knowledge-gi-3col/)
+- **Historical Context:** Goldwasser, Micali, and Rackoff (1985) introduced zero-knowledge proofs; Goldreich, Micali, and Wigderson (1986/1991) constructed a Perfect Zero-Knowledge protocol for Graph Isomorphism and a Computational Zero-Knowledge protocol for $\mathbf{NP}$-complete 3-Colouring, showing that every language in $\mathbf{NP}$ has a zero-knowledge proof assuming commitments exist.
+- **Formalized Statements:**
+  - `gi_zk_completeness`, `gi_zk_soundness`, & `gi_perfect_zero_knowledge`: Completeness $1$, soundness $\le 1/2$, and exact real-vs.-simulator transcript-count equality for $\mathrm{GI} \in \mathbf{PZK}$.
+  - `col3_zk_completeness`, `col3_zk_soundness`, & `col3_edge_view_uniform`: Completeness $1$, per-round rejection probability $\ge 1/|E|$ on non-3-colourable graphs, and exact $1$-out-of-$6$ $S_3$ uniformity of revealed edge colour pairs for $\mathrm{3COL} \in \mathbf{CZK}$.
+- **Proof Architecture & Axioms:** Explicit `Fin n` permutation group bijection for GI simulation and concrete 6-element $S_3$ enumeration for 3-colouring. `col3_zk_completeness` uses only `[propext]`; `gi_zk_completeness` and `gi_zk_soundness` use `[propext, Quot.sound]`; simulator and soundness theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-Theorems are formalized incrementally, one self-contained module at a time:
+All **34/34** roadmap theorems are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -340,16 +379,16 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$ (`29-cvp-p-complete-and-nc`)
 - [x] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound (`15-parity-depth2-khrapchenko`)
 - [x] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$) (`20-barringtons-theorem`)
-- [ ] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Håstad's Switching Lemma / Razborov–Smolensky)
+- [x] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$) (`31-parity-not-in-ac0`)
 
 ### Randomness, Algebraic Methods, Interactive Proofs & PCPs
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
 - [x] Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$) (`17-sipser-gacs-lautemann`)
 - [x] Valiant–Vazirani Isolation Lemma (`18-valiant-vazirani-isolation`)
 - [x] Random Self-Reducibility of the Permanent (Lipton 1991) (`21-permanent-random-self-reducibility`)
-- [ ] Graph Non-Isomorphism ($\mathrm{GNI} \in \mathbf{IP}$), $\mathbf{IP} \subseteq \mathbf{PSPACE}$, and Two-Prover $\mathbf{MIP} \subseteq \mathbf{NEXP}$
-- [ ] Public Coins: Goldwasser–Sipser Protocol & $\mathrm{GNI} \in \mathbf{AM}$
-- [ ] Zero-Knowledge Proofs for Graph Isomorphism and 3-Colouring
+- [x] Graph Non-Isomorphism ($\mathrm{GNI} \in \mathbf{IP}$), $\mathbf{IP} \subseteq \mathbf{PSPACE}$, and Two-Prover $\mathbf{MIP} \subseteq \mathbf{NEXP}$ (`32-ip-gni-pspace-mip`)
+- [x] Public Coins: Goldwasser–Sipser Protocol & $\mathrm{GNI} \in \mathbf{AM}$ (`33-goldwasser-sipser-gni-am`)
+- [x] Zero-Knowledge Proofs for Graph Isomorphism and 3-Colouring (`34-zero-knowledge-gi-3col`)
 - [x] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test (`19-blr-linearity-testing`)
 
 ### Average-Case & Communication Complexity

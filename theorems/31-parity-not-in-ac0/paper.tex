@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Machine-Checked Proof of $\mathrm{PARITY} \notin \mathbf{AC}^0$ via Smolensky's Polynomial Method in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of Roman Smolensky's (1987) algebraic proof that constant-depth Boolean circuits cannot compute $\mathrm{PARITY}$. Working over the finite field $\mathbb{F}_3$ on the sign hypercube $\{+1, -1\}^n$, we formalize exact multilinear interpolation, Smolensky's degree-reduction lemma, the $\sum_{k \le \lfloor n/2 \rfloor + d} \binom{n}{k}$ agreement upper bound for degree-$d$ polynomials, and the probabilistic-polynomial averaging argument excluding $\mathrm{PARITY}$ from $\mathbf{AC}^0$.
+\end{abstract}
+
+\section{Historical Background}
+Establishing super-polynomial lower bounds for constant-depth unbounded-fan-in Boolean circuits ($\mathbf{AC}^0$) was one of the landmark breakthroughs of 1980s complexity theory. Ajtai (1983) and Furst, Saxe, and Sipser (1984) proved $\mathrm{PARITY} \notin \mathbf{AC}^0$ using random restrictions, and H\aa stad (1986) obtained near-optimal exponential size lower bounds via the Switching Lemma. Shortly thereafter, Razborov (1987) and Smolensky (1987) introduced the \emph{polynomial method}: approximating each gate of a bounded-depth circuit by a low-degree randomized polynomial over a finite field $\mathbb{F}_p$ ($p$ an odd prime) and proving that no single low-degree polynomial can agree with $\mathrm{PARITY}_n$ on more than a $\frac{1}{2} + O(d/\sqrt{n})$ fraction of inputs.
+
+\section{Main Results Formalized}
+Let $\mathbb{F}_3 = \{0, 1, 2\}$ and encode $b \in \{0, 1\}$ as $\tilde{b} = (-1)^b \in \{+1, -1\} \subseteq \mathbb{F}_3$, so that $\mathrm{PARITY}_n(x) = \prod_{i=1}^n \tilde{x}_i$. For each mask $I \subseteq [n]$, define the multilinear monomial $y_I(x) = \prod_{i \in I} \tilde{x}_i$.
+
+\begin{lemma}[Multilinear Interpolation, \texttt{every\_fn\_is\_poly}]
+Every function $f : \{0, 1\}^n \to \mathbb{F}_3$ is represented identically on $\{0, 1\}^n$ by a multilinear polynomial $P_f(x) = \sum_{I \subseteq [n]} c_I y_I(x)$ over $\mathbb{F}_3$.
+\end{lemma}
+
+\begin{lemma}[Smolensky's Degree Reduction, \texttt{smolensky\_degree\_reduction}]
+Let $p$ be a multilinear polynomial of degree at most $d$ over $\mathbb{F}_3$ that agrees with $\mathrm{PARITY}_n$ on a subset $S \subseteq \{0, 1\}^n$. Then every function $f : \{0, 1\}^n \to \mathbb{F}_3$ agrees on $S$ with some multilinear polynomial $q$ of degree at most $\lfloor n/2 \rfloor + d$.
+\end{lemma}
+
+\begin{proof}[Proof Sketch]
+Write $f(x) = \sum_{I} c_I y_I(x)$. Retain all terms with $|I| \le \lfloor n/2 \rfloor$. For every term with $|I| > \lfloor n/2 \rfloor$, its complement satisfies $|\overline{I}| \le \lfloor n/2 \rfloor$ and $y_I(x) = \mathrm{PARITY}_n(x) \cdot y_{\overline{I}}(x) = p(x) \cdot y_{\overline{I}}(x)$ on $S$. Expanding $p(x) \cdot y_{\overline{I}}(x)$ and applying $y_J \cdot y_{\overline{I}} = y_{J \oplus \overline{I}}$ yields monomials of weight at most $|J| + |\overline{I}| \le d + \lfloor n/2 \rfloor$.
+\end{proof}
+
+\begin{theorem}[Smolensky's Agreement Bound, \texttt{smolensky\_agreement\_bound}]
+If $p$ is a multilinear polynomial over $\mathbb{F}_3$ of degree at most $d$ agreeing with $\mathrm{PARITY}_n$ on $S \subseteq \{0, 1\}^n$, then
+\[
+  |S| \le \sum_{k=0}^{\lfloor n/2 \rfloor + d} \binom{n}{k}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+By Lemma~2, evaluation on $S$ maps the $3^{\mathrm{monomCount}(n, \lfloor n/2 \rfloor + d)}$ coefficient tuples of degree $\le \lfloor n/2 \rfloor + d$ surjectively onto all $3^{|S|}$ functions $S \to \mathbb{F}_3$. Finite surjection counting gives $3^{|S|} \le 3^{\mathrm{monomCount}(n, \lfloor n/2 \rfloor + d)}$, whence $|S| \le \mathrm{monomCount}(n, \lfloor n/2 \rfloor + d)$.
+\end{proof}
+
+\begin{corollary}[$\mathrm{PARITY} \notin \mathbf{AC}^0$, \texttt{parity\_not\_in\_ac0}]
+If a function $f : \{0, 1\}^n \to \mathbb{F}_3$ admits a randomized degree-$d$ $\mathbb{F}_3$-polynomial approximation over a nonempty finite sample space $\Omega$ with pointwise agreement at least $m$ out of $|\Omega|$ trials, and $|\Omega| \cdot \sum_{k \le \lfloor n/2 \rfloor + d} \binom{n}{k} < 2^n \cdot m$, then $f$ cannot compute $\mathrm{PARITY}_n$.
+\end{corollary}
+
+\section{Lean 4 Verification}
+The complete proof in \texttt{Theorem.lean} compiles cleanly under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

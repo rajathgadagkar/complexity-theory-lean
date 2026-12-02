@@ -4,7 +4,7 @@
 
 In 1986, Leslie Valiant and Vijay Vazirani proved a landmark theorem connecting decision and counting complexity: **$\mathbf{NP}$ is as easy as detecting unique solutions** ($\mathrm{SAT} \le_{rp} \mathrm{USAT}$). Specifically, given a Boolean formula $\varphi(x_1, \dots, x_n)$ with an arbitrary nonempty set $S \subseteq \{0, 1\}^n$ of satisfying assignments, intersecting $S$ with the kernel of a random affine linear map $H_{A, b}(x) = A x \oplus b : \mathbb{F}_2^n \to \mathbb{F}_2^k$ (for a randomly chosen $k \in \{0, \dots, n+1\}$) isolates a **unique** satisfying assignment with probability $\Omega(1/n)$ (and probability $\ge 1/8$ once $k$ matches $\lfloor \log_2 |S| \rfloor + 2$).
 
-This isolation lemma is a key ingredient in Toda's Theorem ($\mathbf{PH} \subseteq \mathbf{P}^{\mathbf{\#P}}$), where unique-solution detection feeds into parity-based collapse ($\mathbf{\oplus P}$).
+This isolation lemma is a key ingredient in Toda's Theorem ($\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$), where unique-solution detection feeds into parity-based collapse ($\mathbf{\oplus P}$).
 
 ## Proof Architecture
 

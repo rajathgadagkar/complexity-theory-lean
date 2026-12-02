@@ -2,7 +2,7 @@
 
 ## Historical Context
 
-In 1979, Leslie Valiant proved that computing the permanent of a $0/1$ matrix is $\mathbf{\#P}$-complete. Twelve years later, Richard J. Lipton (1991) proved a remarkable worst-case to average-case equivalence: **computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix**.
+In 1979, Leslie Valiant proved that computing the permanent of a $0/1$ matrix is $\sharp\mathbf{P}$-complete. Twelve years later, Richard J. Lipton (1991) proved a remarkable worst-case to average-case equivalence: **computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix**.
 
 Lipton's reduction—sampling a uniformly random mask $R$, querying an average-case oracle on $n + 1$ points $A + t_1 R, \dots, A + t_{n+1} R$ along the affine line through $A$, and interpolating the degree-$\le n$ univariate polynomial $P(t) = \mathrm{perm}(A + t R)$ back to $t = 0$—became a foundational pillar of interactive proofs ($\mathrm{perm} \in \mathbf{IP}$), average-case hardness, and cryptographic hardness amplification.
 

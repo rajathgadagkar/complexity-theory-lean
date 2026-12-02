@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Public Coins and $\mathrm{GNI} \in \mathbf{AM}$: A Lean 4 Formalization of the Goldwasser--Sipser Set Lower-Bound Protocol}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of the Goldwasser--Sipser (1986) public-coin Set Lower-Bound Protocol via pairwise-independent hashing and its application proving Graph Non-Isomorphism lies in Arthur--Merlin ($\mathrm{GNI} \in \mathbf{AM}$). We prove exact cleared-denominator versions of the union-bound soundness estimate, the Bonferroni inclusion--exclusion completeness lower bound, the constant $3/8$ vs.\ $1/4$ public-coin gap, and the factor-of-2 orbit-size dichotomy for $\mathrm{GNI}$.
+\end{abstract}
+
+\section{Historical Background}
+Following the simultaneous introduction of private-coin interactive proofs ($\mathbf{IP}$, Goldwasser--Micali--Rackoff, 1985) and public-coin Arthur--Merlin games ($\mathbf{AM}$, Babai, 1985), Goldwasser and Sipser (1986) proved that public coins match private coins up to a constant number of rounds ($\mathbf{IP}[k] \subseteq \mathbf{AM}[k+2]$). Their central primitive---the Set Lower-Bound Protocol---replaces private verifier challenges with a public pairwise-independent hash function $h$ and target $y$, enabling Merlin to certify that a set $S$ is large without knowing any secret bits. Applying this primitive to the union of graph isomorphism orbits gives $\mathrm{GNI} \in \mathbf{AM}$.
+
+\section{Main Results Formalized}
+Let $\mathcal{H}$ be a finite pairwise-independent hash family from $X$ to $Y$ of codomain size $M > 0$, and let $\mathrm{hitCount}(\mathcal{H}, S, y) = |\{h \in \mathcal{H} : \exists x \in S,\; h(x) = y\}|$.
+
+\begin{theorem}[Soundness and Completeness, \texttt{gs\_small\_set\_soundness}, \texttt{gs\_large\_set\_completeness}]
+For every duplicate-free finite list $S \subseteq X$ and every $y \in Y$:
+\begin{align*}
+  M \cdot \mathrm{hitCount}(\mathcal{H}, S, y) &\le |S| \cdot |\mathcal{H}|, \\
+  2 M |S| \cdot |\mathcal{H}| &\le 2 M^2 \cdot \mathrm{hitCount}(\mathcal{H}, S, y) + |S|(|S|-1) \cdot |\mathcal{H}|.
+\end{align*}
+\end{theorem}
+
+\begin{corollary}[Public-Coin AM Gap, \texttt{gs\_protocol\_gap}]
+Setting $M = 2K$ ($K \ge 1$), any duplicate-free set $S$ of size $K$ satisfies $8 \cdot \mathrm{hitCount}(\mathcal{H}, S, y) \ge 3 |\mathcal{H}|$ (probability $\ge 3/8$), whereas any set $S$ with $2|S| \le K$ satisfies $4 \cdot \mathrm{hitCount}(\mathcal{H}, S, y) \le |\mathcal{H}|$ (probability $\le 1/4$).
+\end{corollary}
+
+\begin{theorem}[Orbit-Size Dichotomy for $\mathrm{GNI} \in \mathbf{AM}$, \texttt{gni\_orbit\_dichotomy}]
+For two duplicate-free isomorphism orbits $O_0, O_1$ of size $P$, their deduplicated union $O_0 \cup O_1$ has size $2P$ when $O_0 \cap O_1 = \emptyset$ ($G_0 \not\cong G_1$) and size $P$ when $O_0 = O_1$ ($G_0 \cong G_1$).
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}

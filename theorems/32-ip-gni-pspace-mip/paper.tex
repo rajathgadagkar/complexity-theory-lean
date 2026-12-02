@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Interactive Proof Systems: Formalizing $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$, and $\mathbf{MIP} \subseteq \mathbf{NEXP}$ in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean 4 formalization of three foundational results in interactive proof theory: (1) the Goldreich--Micali--Wigderson private-coin protocol showing $\mathrm{GNI} \in \mathbf{IP}$ with completeness $1$ and soundness $1/2$; (2) the upper bound $\mathbf{IP} \subseteq \mathbf{PSPACE}$ via optimal-prover evaluation on alternating game trees in stack space equal to interaction depth; and (3) the upper bound $\mathbf{MIP} \subseteq \mathbf{NEXP}$ via exponential-size deterministic strategy-table witnesses for two non-communicating provers.
+\end{abstract}
+
+\section{Historical Background}
+Interactive proof systems were introduced in 1985 by Goldwasser, Micali, and Rackoff (private coins) and Babai (public coins). Goldreich, Micali, and Wigderson (1986) showed that Graph Non-Isomorphism admits a two-message private-coin interactive proof, demonstrating the power of interaction beyond $\mathbf{NP}$. Ben-Or, Goldwasser, Kilian, and Wigderson (1988) extended the model to multiple non-communicating provers ($\mathbf{MIP}$). The natural upper bounds $\mathbf{IP} \subseteq \mathbf{PSPACE}$ and $\mathbf{MIP} \subseteq \mathbf{NEXP}$ proved here were subsequently shown to be exact characterizations by Shamir (1992) and Babai, Fortnow, and Lund (1991).
+
+\section{Main Results Formalized}
+
+\begin{theorem}[$\mathrm{GNI} \in \mathbf{IP}$, \texttt{gni\_ip\_completeness}, \texttt{gni\_ip\_soundness}]
+Let $G_0, G_1$ be $n$-vertex graphs and let the verifier sample $(b, \pi) \in \{0, 1\} \times S_n$ uniformly, sending $H = \pi(G_b)$ and accepting iff the prover outputs $b$.
+\begin{itemize}
+  \item If $G_0 \not\cong G_1$, there exists a prover strategy accepted on every pair $(b, \pi)$.
+  \item If $G_0 \cong G_1$, every prover strategy is accepted on exactly $|S_n|$ of the $2|S_n|$ pairs (acceptance probability $1/2$).
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[$\mathbf{IP} \subseteq \mathbf{PSPACE}$, \texttt{evalWithProver\_le\_opt}, \texttt{optAcceptCount\_achieved}, \texttt{ip\_evalSpace\_eq\_depth}]
+For any finite interactive protocol tree $T$, the recursive optimal acceptance count \texttt{optAcceptCount T} equals the maximum acceptance count over all prover strategies, is attained by an explicit prover \texttt{optProver T}, and can be evaluated recursively using stack space equal to $\mathrm{depth}(T)$.
+\end{theorem}
+
+\begin{theorem}[$\mathbf{MIP} \subseteq \mathbf{NEXP}$, \texttt{mip\_in\_nexp\_witness}]
+For any finite two-prover interactive protocol and threshold $\tau$, there exist deterministic prover strategies $(P_1, P_2)$ achieving acceptance count $\ge \tau$ if and only if there exists a pair of finite strategy tables $(w_1, w_2)$ whose exact acceptance count over all verifier random tapes is at least $\tau$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All results are verified in \texttt{Theorem.lean} using pure Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard foundational axioms.
+
+\end{document}
