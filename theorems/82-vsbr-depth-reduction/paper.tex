@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of VSBR Algebraic Circuit Depth Reduction}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Valiant--Skyum--Berkowitz--Rackoff (VSBR) algebraic circuit depth-reduction theorem (1983).
+\end{abstract}
+
+\section{Historical Context}
+Leslie G.~Valiant, Sven Skyum, Stuart Berkowitz, and Charles Rackoff (1983) proved that every algebraic circuit of size $s$ and formal degree $d$ can be balanced to depth $O(\log s \cdot \log d + \log^2 d)$, establishing $\mathbf{VP} \subseteq \text{algebraic }\mathbf{NC}^2$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/82-vsbr-depth-reduction/Theorem.lean} under \texttt{ComplexityTheory.VSBRDepthReduction}.
+
+\begin{theorem}[VSBR Fundamental Decomposition (\texttt{vsbr\_decomp\_eq})]
+For every gate $v < s$ in an algebraic DAG circuit $C$ with $\deg(v) \le 2m$,
+\[
+\mathrm{eval}(v) = \mathrm{constPart}(m, v) + \sum_{w < s} \mathrm{deriv}(m, w, v)\cdot \mathrm{frontierVal}(m, w).
+\]
+\end{theorem}
+
+\begin{theorem}[VSBR Depth Bound (\texttt{vsbr\_depth\_bound})]
+Recursive degree-halving yields depth $\mathrm{vsbrDepth}(s, d) \le (\lfloor \log_2 d \rfloor + 1)(\lfloor \log_2 s \rfloor + 3)$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

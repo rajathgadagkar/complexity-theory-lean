@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Immerman--Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Immerman--Vardi Theorem (1982/1986), proving that polynomial-time decidability ($\mathbf{P}$) over finite ordered structures coincides with first-order logic with least fixed points ($\mathbf{FO}(\mathrm{LFP})$).
+\end{abstract}
+
+\section{Historical Context}
+Neil Immerman (1982/1986) and Moshe Y.~Vardi (1982) independently proved that $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ on finite ordered structures, establishing the cornerstone characterization of descriptive complexity.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/80-immerman-vardi-p-lfp/Theorem.lean} under \texttt{ComplexityTheory.ImmermanVardi}.
+
+\begin{theorem}[LFP Polynomial Convergence (\texttt{lfp\_converges\_in\_poly\_steps})]
+Any monotone $\mathbf{FO}(\mathrm{LFP})$ operator on a finite ordered structure of size $n$ reaches its least fixed point in polynomial steps and can be evaluated in polynomial time.
+\end{theorem}
+
+\begin{theorem}[Immerman--Vardi Equivalence (\texttt{immerman\_vardi\_p\_iff\_folfp})]
+A property of finite ordered structures is decidable in $\mathbf{P}$ if and only if it is definable by an $\mathbf{FO}(\mathrm{LFP})$ sentence.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

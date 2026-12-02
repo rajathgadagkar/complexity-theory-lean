@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Alon--Matias--Szegedy ($F_2$) Streaming Sketch}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Alon--Matias--Szegedy (AMS) streaming algorithm (1996/1999) for approximating the second frequency moment $F_2$ using 4-wise independent random signs.
+\end{abstract}
+
+\section{Historical Context}
+Noga Alon, Yossi Matias, and Mario Szegedy (1996) introduced sublinear-space frequency-moment estimation via 4-wise independent linear sketches, launching the field of streaming algorithms and earning the 2005 G\"odel Prize.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/81-ams-f2-streaming-sketch/Theorem.lean} under \texttt{ComplexityTheory.AMSStreaming}.
+
+\begin{theorem}[Unbiased Expectation and Variance (\texttt{ams\_unbiased\_expectation}, \texttt{ams\_variance\_bound})]
+For any 4-wise independent sign family $H$, $\sum_{\sigma \in H} Z(\sigma)^2 = |H|\,F_2(f)$ and $\sum_{\sigma \in H} (Z(\sigma)^2 - F_2(f))^2 \le 2|H|\,F_2(f)^2$.
+\end{theorem}
+
+\begin{theorem}[Chebyshev Concentration (\texttt{ams\_chebyshev\_bound})]
+For any rational tolerance $\varepsilon = \mathrm{num}/\mathrm{den} > 0$, the subset $\mathrm{bad} \subseteq H$ where $|Z(\sigma)^2 - F_2(f)| \ge \varepsilon F_2(f)$ satisfies $|\mathrm{bad}| \cdot \mathrm{num}^2 \le 2|H|\,\mathrm{den}^2$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}

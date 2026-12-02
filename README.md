@@ -84,6 +84,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 76 | **BBBV $\Omega(\sqrt{N})$ Quantum Search Lower Bound** (BBBV 1997) | [`Theorem.lean`](theorems/76-bbbv-quantum-search-lower-bound/Theorem.lean) | [`proof.md`](theorems/76-bbbv-quantum-search-lower-bound/proof.md) | [`audit.md`](theorems/76-bbbv-quantum-search-lower-bound/audit.md) | [`paper.tex`](theorems/76-bbbv-quantum-search-lower-bound/paper.tex) · [`paper.pdf`](theorems/76-bbbv-quantum-search-lower-bound/paper.pdf) |
 | 77 | **Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$: Descriptive Complexity)** (Fagin 1974) | [`Theorem.lean`](theorems/77-fagins-theorem-np-so/Theorem.lean) | [`proof.md`](theorems/77-fagins-theorem-np-so/proof.md) | [`audit.md`](theorems/77-fagins-theorem-np-so/audit.md) | [`paper.tex`](theorems/77-fagins-theorem-np-so/paper.tex) · [`paper.pdf`](theorems/77-fagins-theorem-np-so/paper.pdf) |
 | 78 | **Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$** (Fraïssé 1954, Ehrenfeucht 1961) | [`Theorem.lean`](theorems/78-ehrenfeucht-fraisse-games/Theorem.lean) | [`proof.md`](theorems/78-ehrenfeucht-fraisse-games/proof.md) | [`audit.md`](theorems/78-ehrenfeucht-fraisse-games/audit.md) | [`paper.tex`](theorems/78-ehrenfeucht-fraisse-games/paper.tex) · [`paper.pdf`](theorems/78-ehrenfeucht-fraisse-games/paper.pdf) |
+| 79 | **Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$** (Razborov 1985, Alon–Boppana 1987) | [`Theorem.lean`](theorems/79-razborov-monotone-clique/Theorem.lean) | [`proof.md`](theorems/79-razborov-monotone-clique/proof.md) | [`audit.md`](theorems/79-razborov-monotone-clique/audit.md) | [`paper.tex`](theorems/79-razborov-monotone-clique/paper.tex) · [`paper.pdf`](theorems/79-razborov-monotone-clique/paper.pdf) |
+| 80 | **Immerman–Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)** (Immerman 1982/1986, Vardi 1982) | [`Theorem.lean`](theorems/80-immerman-vardi-p-lfp/Theorem.lean) | [`proof.md`](theorems/80-immerman-vardi-p-lfp/proof.md) | [`audit.md`](theorems/80-immerman-vardi-p-lfp/audit.md) | [`paper.tex`](theorems/80-immerman-vardi-p-lfp/paper.tex) · [`paper.pdf`](theorems/80-immerman-vardi-p-lfp/paper.pdf) |
+| 81 | **Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch** (Alon–Matias–Szegedy 1996/1999) | [`Theorem.lean`](theorems/81-ams-f2-streaming-sketch/Theorem.lean) | [`proof.md`](theorems/81-ams-f2-streaming-sketch/proof.md) | [`audit.md`](theorems/81-ams-f2-streaming-sketch/audit.md) | [`paper.tex`](theorems/81-ams-f2-streaming-sketch/paper.tex) · [`paper.pdf`](theorems/81-ams-f2-streaming-sketch/paper.pdf) |
+| 82 | **VSBR Algebraic Circuit Depth Reduction** (Valiant–Skyum–Berkowitz–Rackoff 1983) | [`Theorem.lean`](theorems/82-vsbr-depth-reduction/Theorem.lean) | [`proof.md`](theorems/82-vsbr-depth-reduction/proof.md) | [`audit.md`](theorems/82-vsbr-depth-reduction/audit.md) | [`paper.tex`](theorems/82-vsbr-depth-reduction/paper.tex) · [`paper.pdf`](theorems/82-vsbr-depth-reduction/paper.pdf) |
 
 ---
 
@@ -758,11 +762,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `closeK_implies_efEquiv` & `even_not_fo_definable`: Duplicator winning strategy for $A, B \ge 2^k$ and proof that $\mathrm{EVEN} \notin \mathbf{FO}$.
 - **Proof Architecture & Axioms:** Distance-preserving invariant `CloseK` with `bestLeft`/`bestRight` nearest-pebble selection (`[propext, Classical.choice, Quot.sound]`).
 
+### 79. Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$
+- **Directory:** [`theorems/79-razborov-monotone-clique/`](theorems/79-razborov-monotone-clique/)
+- **Historical Context:** Alexander A. Razborov (1985) proved the first super-polynomial monotone circuit lower bound for an explicit $\mathbf{NP}$-complete problem ($k$-$\mathrm{CLIQUE}$), later refined by Alon and Boppana (1987) to $n^{\Omega(\sqrt{k})}$.
+- **Formalized Statements:**
+  - `coloringGraph_no_clique` & `pluckSteps_no_false_neg`: $(k-1)$-colorings contain no $k$-clique and sunflower plucking introduces zero false negatives.
+  - `approx_false_neg_implies_trunc`, `approx_false_pos_implies_pluck`, & `razborov_monotone_clique_lower_bound`: One-sided truncation/plucking error decomposition and size lower bound.
+- **Proof Architecture & Axioms:** Normalized clique-indicator approximators `ApproxTree` with `PluckSteps` (`[propext, Classical.choice, Quot.sound]`).
+
+### 80. Immerman–Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)
+- **Directory:** [`theorems/80-immerman-vardi-p-lfp/`](theorems/80-immerman-vardi-p-lfp/)
+- **Historical Context:** Neil Immerman (1982/1986) and Moshe Y. Vardi (1982) proved that over finite ordered structures, $\mathbf{P}$ coincides with first-order logic augmented with least fixed points ($\mathbf{FO}(\mathrm{LFP})$).
+- **Formalized Statements:**
+  - `evalTime_poly_bound` & `lfp_converges_in_poly_steps`: Polynomial convergence and evaluation of monotone `LFPForm` operators.
+  - `immermanVardiLFP_iter_spec` & `immerman_vardi_p_iff_folfp`: Step-by-step TM simulation and $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ equivalence.
+- **Proof Architecture & Axioms:** `evalTime_poly_bound` and `relWeight_le` use `[propext, Quot.sound]`; convergence and equivalence use `[propext, Classical.choice, Quot.sound]`.
+
+### 81. The Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch
+- **Directory:** [`theorems/81-ams-f2-streaming-sketch/`](theorems/81-ams-f2-streaming-sketch/)
+- **Historical Context:** Alon, Matias, and Szegedy (1996/1999, 2005 Gödel Prize) proved that $F_2 = \sum f_i^2$ can be $(1 \pm \varepsilon)$-approximated in $O(\varepsilon^{-2} \log n)$ space using 4-wise independent random signs.
+- **Formalized Statements:**
+  - `four_tuple_sum` & `ams_unbiased_expectation`: Exact 4-tuple cancellation and $\sum Z(\sigma)^2 = |H| F_2$.
+  - `ams_fourth_moment_bound`, `ams_variance_bound`, & `ams_chebyshev_bound`: $\sum Z(\sigma)^4 \le 3|H|F_2^2$, $\mathrm{Var} \le 2F_2^2$, and Chebyshev concentration.
+- **Proof Architecture & Axioms:** Pure `Int` moment expansion (`[propext, Classical.choice, Quot.sound]`).
+
+### 82. VSBR Algebraic Circuit Depth Reduction
+- **Directory:** [`theorems/82-vsbr-depth-reduction/`](theorems/82-vsbr-depth-reduction/)
+- **Historical Context:** Valiant, Skyum, Berkowitz, and Rackoff (1983) proved that any algebraic circuit of size $s$ and formal degree $d$ balances to depth $O(\log s \cdot \log d + \log^2 d)$.
+- **Formalized Statements:**
+  - `vsbr_decomp_eq`: Exact frontier/derivative linearization for every gate with $\deg(v) \le 2m$.
+  - `vsbr_depth_bound`: Recursive degree-halving depth bound $(\lfloor \log_2 d \rfloor + 1)(\lfloor \log_2 s \rfloor + 3)$.
+- **Proof Architecture & Axioms:** `vsbr_depth_bound` uses `[propext, Quot.sound]`; `vsbr_decomp_eq` uses `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **78/78** roadmap theorems (Phase 1: 34/34 + Phase 2: 44/44) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **82/82** roadmap theorems (Phase 1: 34/34 + Phase 2: 48/48) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -852,6 +888,10 @@ All **78/78** roadmap theorems (Phase 1: 34/34 + Phase 2: 44/44) are formalized 
 - [x] BBBV $\Omega(\sqrt{N})$ Quantum Search Lower Bound (`76-bbbv-quantum-search-lower-bound`)
 - [x] Fagin's Theorem — $\mathbf{NP} = \mathbf{SO}\exists$ (`77-fagins-theorem-np-so`)
 - [x] Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$ (`78-ehrenfeucht-fraisse-games`)
+- [x] Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$ (`79-razborov-monotone-clique`)
+- [x] Immerman–Vardi Theorem — $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ (`80-immerman-vardi-p-lfp`)
+- [x] Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch (`81-ams-f2-streaming-sketch`)
+- [x] VSBR Algebraic Circuit Depth Reduction (`82-vsbr-depth-reduction`)
 
 ---
 
