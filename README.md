@@ -48,6 +48,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 40 | **The Nisan–Wigderson PRG & Hardness vs. Randomness** (Yao 1982, Nisan–Wigderson 1994) | [`Theorem.lean`](theorems/40-nisan-wigderson-prg/Theorem.lean) | [`proof.md`](theorems/40-nisan-wigderson-prg/proof.md) | [`audit.md`](theorems/40-nisan-wigderson-prg/audit.md) | [`paper.tex`](theorems/40-nisan-wigderson-prg/paper.tex) · [`paper.pdf`](theorems/40-nisan-wigderson-prg/paper.pdf) |
 | 41 | **Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$)** (Gotsman–Linial 1992, Huang 2019) | [`Theorem.lean`](theorems/41-huangs-sensitivity-theorem/Theorem.lean) | [`proof.md`](theorems/41-huangs-sensitivity-theorem/proof.md) | [`audit.md`](theorems/41-huangs-sensitivity-theorem/audit.md) | [`paper.tex`](theorems/41-huangs-sensitivity-theorem/paper.tex) · [`paper.pdf`](theorems/41-huangs-sensitivity-theorem/paper.pdf) |
 | 42 | **The Polynomial Method in Query Complexity** (Nisan–Szegedy 1994, BBCMW 1998) | [`Theorem.lean`](theorems/42-polynomial-method-query-complexity/Theorem.lean) | [`proof.md`](theorems/42-polynomial-method-query-complexity/proof.md) | [`audit.md`](theorems/42-polynomial-method-query-complexity/audit.md) | [`paper.tex`](theorems/42-polynomial-method-query-complexity/paper.tex) · [`paper.pdf`](theorems/42-polynomial-method-query-complexity/paper.pdf) |
+| 43 | **The Goldreich–Levin Hardcore Predicate Theorem** (Goldreich–Levin 1989) | [`Theorem.lean`](theorems/43-goldreich-levin-hardcore/Theorem.lean) | [`proof.md`](theorems/43-goldreich-levin-hardcore/proof.md) | [`audit.md`](theorems/43-goldreich-levin-hardcore/audit.md) | [`paper.tex`](theorems/43-goldreich-levin-hardcore/paper.tex) · [`paper.pdf`](theorems/43-goldreich-levin-hardcore/paper.pdf) |
+| 44 | **The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework** (Erdős–Rado 1960, Razborov 1985) | [`Theorem.lean`](theorems/44-sunflower-lemma-monotone-circuits/Theorem.lean) | [`proof.md`](theorems/44-sunflower-lemma-monotone-circuits/proof.md) | [`audit.md`](theorems/44-sunflower-lemma-monotone-circuits/audit.md) | [`paper.tex`](theorems/44-sunflower-lemma-monotone-circuits/paper.tex) · [`paper.pdf`](theorems/44-sunflower-lemma-monotone-circuits/paper.pdf) |
+| 45 | **The Nondeterministic Time Hierarchy Theorem (Žák's Lazy Diagonalization)** (Cook 1973, Seiferas–Fischer–Meyer 1978, Žák 1983) | [`Theorem.lean`](theorems/45-nondeterministic-time-hierarchy/Theorem.lean) | [`proof.md`](theorems/45-nondeterministic-time-hierarchy/proof.md) | [`audit.md`](theorems/45-nondeterministic-time-hierarchy/audit.md) | [`paper.tex`](theorems/45-nondeterministic-time-hierarchy/paper.tex) · [`paper.pdf`](theorems/45-nondeterministic-time-hierarchy/paper.pdf) |
+| 46 | **The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification** (Alon–Chung 1988, AKS 1987) | [`Theorem.lean`](theorems/46-expander-mixing-lemma-rp/Theorem.lean) | [`proof.md`](theorems/46-expander-mixing-lemma-rp/proof.md) | [`audit.md`](theorems/46-expander-mixing-lemma-rp/audit.md) | [`paper.tex`](theorems/46-expander-mixing-lemma-rp/paper.tex) · [`paper.pdf`](theorems/46-expander-mixing-lemma-rp/paper.pdf) |
 
 ---
 
@@ -426,11 +430,45 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `quantum_query_deg_le_2T`: Any sum of squares of degree-$\le T$ basis-state amplitude polynomials is represented identically on $\{0, 1\}^n$ by a multilinear polynomial of degree $\le 2T$.
 - **Proof Architecture & Axioms:** Exact `Int` multilinear algebra with bitwise-OR exponent reduction. `polyMul_deg_le` uses `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 43. The Goldreich–Levin Hardcore Predicate Theorem
+- **Directory:** [`theorems/43-goldreich-levin-hardcore/`](theorems/43-goldreich-levin-hardcore/)
+- **Historical Context:** Oded Goldreich and Leonid A. Levin (STOC 1989) proved that every one-way function $f$ admits a universal hardcore predicate via $g(x, r) = (f(x), r)$ and $\langle x, r \rangle \bmod 2$, introducing Hadamard list decoding via Fourier analysis over $\mathbb{F}_2^n$.
+- **Formalized Statements:**
+  - `parseval_hadamard` & `goldreich_levin_list_bound`: Exact integer Walsh–Hadamard Parseval ($\sum_x |\widehat{P}(x)|^2 = 4^n$) and list-size bound $|L_\varepsilon| \cdot \mathrm{num}^2 \le \mathrm{den}^2$ ($|L_\varepsilon| \le 1/\varepsilon^2$).
+  - `prefixMass_split` & `gl_level_width_bound`: Exact prefix-splitting Fourier mass conservation and $(\mathrm{den}/\mathrm{num})^2$ tree-pruning width bound at every depth $k \le n$.
+  - `predictor_bias_implies_heavy`: Any predictor agreeing with $r \mapsto \langle x, r \rangle$ on $\ge (\frac{1}{2} + \frac{\varepsilon}{2}) 2^n$ inputs places $x \in L_\varepsilon$.
+- **Proof Architecture & Axioms:** Pure `Int`/`Nat` Walsh–Hadamard algebra over `allVecs n`. `prefixMass_split` and `predictor_bias_implies_heavy` use `[propext, Quot.sound]`; Parseval and list/width bounds use `[propext, Classical.choice, Quot.sound]`.
+
+### 44. The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework
+- **Directory:** [`theorems/44-sunflower-lemma-monotone-circuits/`](theorems/44-sunflower-lemma-monotone-circuits/)
+- **Historical Context:** Paul Erdős and Richard Rado (1960) proved that every family of more than $k!(p-1)^k$ sets of size $\le k$ contains a $p$-petal sunflower; Alexander Razborov (1985) used it to power his method of approximations and prove the first super-polynomial monotone circuit lower bound for $\mathrm{CLIQUE}$.
+- **Formalized Statements:**
+  - `pigeonhole_hitting_set` & `erdos_rado_sunflower`: Hitting-set pigeonhole principle and full induction proving that any extensionally distinct (`SetDistinct`) family of duplicate-free sets of size $\le k$ with $k!(p-1)^k < |\mathcal{F}|$ contains a $p$-petal sunflower.
+  - `razborov_approximation_bound`: Gate-by-gate monotone approximation error accumulation bounding total misclassified inputs by $s \cdot E$ for an $s$-gate circuit.
+- **Proof Architecture & Axioms:** Greedy maximal pairwise-disjoint extraction (`greedyDisjoint`), extensional distinctness (`SetDistinct`) preserving injectivity under element erasure, and sunflower lifting. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 45. The Nondeterministic Time Hierarchy Theorem (Žák's Lazy Diagonalization)
+- **Directory:** [`theorems/45-nondeterministic-time-hierarchy/`](theorems/45-nondeterministic-time-hierarchy/)
+- **Historical Context:** Because $\mathbf{NTIME}$ is not known to be closed under complementation, Cook (1973), Seiferas–Fischer–Meyer (1978), and Stanislav Žák (1983) separated nondeterministic time classes via translational padding and lazy diagonalization across exponentially growing intervals.
+- **Formalized Statements:**
+  - `searchWitness_decides_naccepts` & `zak_interval_contradiction`: Constructive $2^t$-step deterministic witness search and Žák's interval shift-and-flip contradiction without complement closure.
+  - `zakLang_in_ntime`, `zakLang_not_in_ntime`, `ntime_hierarchy_general`, & `ntime_hierarchy_poly`: General separation $\mathbf{NTIME}(T_1) \subsetneq \mathbf{NTIME}(T_2)$ whenever $T_1(n+1) \le T_2(n)$ and $T_2$ is unbounded, instantiated to separate $\mathbf{NTIME}(n^a) \subsetneq \mathbf{NTIME}(n^b)$ for all integers $1 \le a < b$.
+- **Proof Architecture & Axioms:** Computable block lookup (`findBlock`), explicit verifier `zakVerifier`, and `ZakSchedule`. `zakLang_in_ntime` uses **zero axioms**; `zak_interval_contradiction` and `zakLang_not_in_ntime` use `[propext, Quot.sound]`; hierarchy existence theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 46. The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification
+- **Directory:** [`theorems/46-expander-mixing-lemma-rp/`](theorems/46-expander-mixing-lemma-rp/)
+- **Historical Context:** Noga Alon and Fan R. K. Chung (1988) proved the Expander Mixing Lemma quantifying edge pseudorandomness in $d$-regular spectral expanders; Ajtai, Komlós, and Szemerédi (1987) introduced expander random walks for randomness-efficient $\mathbf{RP}$ amplification.
+- **Formalized Statements:**
+  - `cauchy_schwarz_int`, `zeroMeanVec_sum`, & `zeroMeanVec_norm_sq`: Exact integer Lagrange Cauchy–Schwarz inequality and orthogonal zero-mean indicator decomposition with $\|v_S^\perp\|_2^2 = n |S|(n - |S|)$.
+  - `expander_mixing_lemma` & `expander_mixing_standard`: Exact integer Alon–Chung bound $(n \cdot e(S, T) - d |S||T|)^2 \le \lambda^2 |S|(n - |S|)|T|(n - |T|) \le \lambda^2 n^2 |S||T|$.
+  - `rp_one_step_bad_edges` & `rp_walk_amplification`: One-step bad-set edge contraction $n \cdot e(B, B) \le d |B|^2 + \lambda |B|(n - |B|)$ and exponential $t$-step walk decay.
+- **Proof Architecture & Axioms:** Pure `Int`/`Nat` spectral algebra with zero floating point. `zeroMeanVec_sum`, `zeroMeanVec_norm_sq`, and `rp_walk_amplification` use `[propext, Quot.sound]`; mixing and contraction theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **42/42** roadmap theorems (Phase 1: 34/34 + Phase 2: 8/8) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **46/46** roadmap theorems (Phase 1: 34/34 + Phase 2: 12/12) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -484,6 +522,10 @@ All **42/42** roadmap theorems (Phase 1: 34/34 + Phase 2: 8/8) are formalized as
 - [x] The Nisan–Wigderson PRG & Hardness vs. Randomness (`40-nisan-wigderson-prg`)
 - [x] Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$) (`41-huangs-sensitivity-theorem`)
 - [x] The Polynomial Method in Query Complexity (`42-polynomial-method-query-complexity`)
+- [x] The Goldreich–Levin Hardcore Predicate Theorem (`43-goldreich-levin-hardcore`)
+- [x] The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework (`44-sunflower-lemma-monotone-circuits`)
+- [x] The Nondeterministic Time Hierarchy Theorem — Žák's Lazy Diagonalization (`45-nondeterministic-time-hierarchy`)
+- [x] The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification (`46-expander-mixing-lemma-rp`)
 
 ---
 

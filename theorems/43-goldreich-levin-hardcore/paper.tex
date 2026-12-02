@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Goldreich--Levin Hardcore Predicate Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Fourier-analytic core of the Goldreich--Levin Hardcore Predicate Theorem (1989). Over $\mathbb{F}_2^n$, we prove Walsh--Hadamard character orthogonality, exact integer Parseval's identity ($\sum_x |\widehat{P}(x)|^2 = 4^n$), the Goldreich--Levin list-size bound ($|L_\varepsilon| \le 1/\varepsilon^2$), exact prefix-splitting Fourier mass conservation and tree-pruning width bounds at every depth $k \le n$, and the conversion from predictor bias to heavy Fourier list membership.
+\end{abstract}
+
+\section{Historical Context}
+Oded Goldreich and Leonid A.~Levin (STOC 1989) proved that every one-way function $f$ admits a universal hardcore predicate: for $g(x, r) = (f(x), r)$, the inner product $\langle x, r \rangle \bmod 2$ cannot be predicted with non-negligible advantage $\varepsilon$ unless $f$ can be inverted. Their proof introduced list decoding of the Hadamard code via Fourier analysis on $\{0, 1\}^n$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/43-goldreich-levin-hardcore/Theorem.lean} under \texttt{ComplexityTheory.GoldreichLevin}.
+
+\begin{definition}[Unnormalized Walsh--Hadamard Coefficient]
+For a Boolean predictor $P : \{0, 1\}^n \to \{0, 1\}$ and $x \in \{0, 1\}^n$,
+\[
+\widehat{P}(x) = \sum_{r \in \{0, 1\}^n} (-1)^{P(r) \oplus \langle x, r \rangle} \in \mathbb{Z}.
+\]
+\end{definition}
+
+\begin{theorem}[Parseval's Identity (\texttt{parseval\_hadamard})]
+For every $n \in \mathbb{N}$ and $P : \{0, 1\}^n \to \{0, 1\}$,
+\[
+\sum_{x \in \{0, 1\}^n} |\widehat{P}(x)|^2 = 4^n.
+\]
+\end{theorem}
+
+\begin{theorem}[Goldreich--Levin List-Size Bound (\texttt{goldreich\_levin\_list\_bound})]
+For any $\mathrm{num}, \mathrm{den} \in \mathbb{N}$, let $L_{\mathrm{num}/\mathrm{den}} = \{x \in \{0, 1\}^n : \mathrm{num}\cdot 2^n \le \mathrm{den}\cdot |\widehat{P}(x)|\}$. Then
+\[
+|L_{\mathrm{num}/\mathrm{den}}| \cdot \mathrm{num}^2 \le \mathrm{den}^2.
+\]
+\end{theorem}
+
+\begin{theorem}[Prefix-Tree Width Bound (\texttt{prefixMass\_split}, \texttt{gl\_level\_width\_bound})]
+For any prefix $u \in \{0, 1\}^k$ ($k \le n$), let $\mathrm{prefixMass}(P, u) = \sum_{v \in \{0, 1\}^{n - k}} |\widehat{P}(u \Vert v)|^2$. Then $\mathrm{prefixMass}(P, u) = \mathrm{prefixMass}(P, u \Vert 0) + \mathrm{prefixMass}(P, u \Vert 1)$, $\sum_{u \in \{0, 1\}^k} \mathrm{prefixMass}(P, u) = 4^n$, and at every depth $k \le n$ the number of prefixes with $\mathrm{num}^2 \cdot 4^n \le \mathrm{den}^2 \cdot \mathrm{prefixMass}(P, u)$ is at most $(\mathrm{den}/\mathrm{num})^2$.
+\end{theorem}
+
+\begin{theorem}[Predictor Bias to Heavy List (\texttt{predictor\_bias\_implies\_heavy})]
+If $P$ agrees with $r \mapsto \langle x, r \rangle$ on $h$ strings out of $2^n$ with $(\mathrm{num} + \mathrm{den})\cdot 2^n \le 2\cdot \mathrm{den}\cdot h$, then $x \in L_{\mathrm{num}/\mathrm{den}}$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

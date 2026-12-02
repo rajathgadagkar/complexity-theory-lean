@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Alon--Chung Expander Mixing Lemma and Random-Walk $\mathbf{RP}$ Amplification}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Alon--Chung Expander Mixing Lemma (1988) and random-walk $\mathbf{RP}$ error amplification (Ajtai--Koml\'os--Szemer\'edi, 1987) completely in exact integer arithmetic. We prove the Lagrange Cauchy--Schwarz inequality, exact zero-mean orthogonal decomposition, the sharp and standard forms of the Expander Mixing Lemma, one-step bad-set contraction, and exponential random-walk error decay.
+\end{abstract}
+
+\section{Historical Context}
+Noga Alon and Fan R.~K.~Chung (1988) proved the Expander Mixing Lemma, establishing that spectral expansion in $d$-regular graphs forces edge counts between arbitrary vertex subsets $S, T$ to track their random-graph expectation $\frac{d}{n}|S||T|$. In parallel, Ajtai, Koml\'os, and Szemer\'edi (1987) introduced expander random walks to amplify $\mathbf{RP}$ and $\mathbf{BPP}$ algorithms with exponential error decay using only $O(t \log d)$ additional random bits.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/46-expander-mixing-lemma-rp/Theorem.lean} under \texttt{ComplexityTheory.ExpanderMixing}.
+
+\begin{lemma}[Exact Integer Cauchy--Schwarz (\texttt{cauchy\_schwarz\_int})]
+For any finite list $V$ and $f, g : \alpha \to \mathbb{Z}$,
+\[
+\left(\sum_{v \in V} f(v) g(v)\right)^2 \le \left(\sum_{v \in V} f(v)^2\right)\left(\sum_{v \in V} g(v)^2\right).
+\]
+\end{lemma}
+
+\begin{theorem}[Alon--Chung Expander Mixing Lemma (\texttt{expander\_mixing\_lemma}, \texttt{expander\_mixing\_standard})]
+Let $G = (V, A)$ be a $d$-regular graph on $n = |V| > 0$ vertices with spectral bound $\lambda$ on zero-mean vectors. Then for all subsets $S, T \subseteq V$,
+\[
+\bigl(n \cdot e(S, T) - d \cdot |S| \cdot |T|\bigr)^2 \le \lambda^2 \cdot |S|(n - |S|) \cdot |T|(n - |T|) \le \lambda^2 \cdot n^2 \cdot |S| \cdot |T|.
+\]
+\end{theorem}
+
+\begin{theorem}[Random-Walk $\mathbf{RP}$ Amplification (\texttt{rp\_one\_step\_bad\_edges}, \texttt{rp\_walk\_amplification})]
+For any bad set $B \subseteq V$ and $\lambda \ge 0$, $n \cdot e(B, B) \le d \cdot |B|^2 + \lambda \cdot |B|(n - |B|)$. Furthermore, if each walk step contracts the bad-walk count by factor $p/q$, then after $t$ steps $\mathrm{badWalks}(t) \cdot q^t \le p^t \cdot \mathrm{badWalks}(0)$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

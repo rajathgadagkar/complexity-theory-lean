@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of the Erd\H{o}s--Rado Sunflower Lemma and Razborov's Approximation Framework}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the Erd\H{o}s--Rado Sunflower Lemma (1960) and Razborov's gate-by-gate monotone circuit approximation error bound (1985). Using extensionally distinct finite set families, greedy maximal pairwise-disjoint subfamilies, and a formalized hitting-set pigeonhole principle, we prove that every family of more than $k!(p - 1)^k$ sets of size at most $k$ contains a $p$-petal sunflower.
+\end{abstract}
+
+\section{Historical Context}
+Paul Erd\H{o}s and Richard Rado (1960) proved the Sunflower Lemma ($\Delta$-system lemma) in extremal set theory. In 1985, Alexander A.~Razborov used the Sunflower Lemma to power his method of approximations, establishing the first super-polynomial lower bound for monotone Boolean circuits computing $\mathrm{CLIQUE}$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/44-sunflower-lemma-monotone-circuits/Theorem.lean} under \texttt{ComplexityTheory.SunflowerMonotone}.
+
+\begin{definition}[Sunflowers and Extensional Distinctness]
+Two finite sets $A, B$ (represented as duplicate-free lists) are extensionally distinct (\texttt{SetNe}) if $\exists z,\; (z \in A) \ne (z \in B)$. A family $\mathcal{F}$ is \texttt{SetDistinct} if it is pairwise \texttt{SetNe}. A $p$-petal sunflower with core $C$ is a \texttt{SetDistinct} list $S$ of $p$ sets such that $(x \in A \land x \in B) \iff x \in C$ for all distinct $A, B \in S$.
+\end{definition}
+
+\begin{theorem}[Erd\H{o}s--Rado Sunflower Lemma (\texttt{erdos\_rado\_sunflower})]
+For every $k \in \mathbb{N}$, $p \ge 2$, and every extensionally distinct family $\mathcal{F}$ of duplicate-free sets of cardinality at most $k$ satisfying
+\[
+k! \cdot (p - 1)^k < |\mathcal{F}|,
+\]
+there exist $S \subseteq \mathcal{F}$ and $C$ such that $S$ is a $p$-petal sunflower with core $C$.
+\end{theorem}
+
+\begin{theorem}[Razborov Gate-by-Gate Error Bound (\texttt{razborov\_approximation\_bound})]
+If an $s$-gate monotone circuit is approximated gate-by-gate starting from exact inputs and each gate introduces at most $E$ newly misclassified inputs, then the final approximator disagrees with the circuit on at most $s \cdot E$ inputs.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}
