@@ -52,6 +52,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 44 | **The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework** (Erdős–Rado 1960, Razborov 1985) | [`Theorem.lean`](theorems/44-sunflower-lemma-monotone-circuits/Theorem.lean) | [`proof.md`](theorems/44-sunflower-lemma-monotone-circuits/proof.md) | [`audit.md`](theorems/44-sunflower-lemma-monotone-circuits/audit.md) | [`paper.tex`](theorems/44-sunflower-lemma-monotone-circuits/paper.tex) · [`paper.pdf`](theorems/44-sunflower-lemma-monotone-circuits/paper.pdf) |
 | 45 | **The Nondeterministic Time Hierarchy Theorem (Žák's Lazy Diagonalization)** (Cook 1973, Seiferas–Fischer–Meyer 1978, Žák 1983) | [`Theorem.lean`](theorems/45-nondeterministic-time-hierarchy/Theorem.lean) | [`proof.md`](theorems/45-nondeterministic-time-hierarchy/proof.md) | [`audit.md`](theorems/45-nondeterministic-time-hierarchy/audit.md) | [`paper.tex`](theorems/45-nondeterministic-time-hierarchy/paper.tex) · [`paper.pdf`](theorems/45-nondeterministic-time-hierarchy/paper.pdf) |
 | 46 | **The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification** (Alon–Chung 1988, AKS 1987) | [`Theorem.lean`](theorems/46-expander-mixing-lemma-rp/Theorem.lean) | [`proof.md`](theorems/46-expander-mixing-lemma-rp/proof.md) | [`audit.md`](theorems/46-expander-mixing-lemma-rp/audit.md) | [`paper.tex`](theorems/46-expander-mixing-lemma-rp/paper.tex) · [`paper.pdf`](theorems/46-expander-mixing-lemma-rp/paper.pdf) |
+| 47 | **Håstad's Switching Lemma & Canonical Decision Trees** (Håstad 1986, Razborov 1995) | [`Theorem.lean`](theorems/47-hastad-switching-lemma/Theorem.lean) | [`proof.md`](theorems/47-hastad-switching-lemma/proof.md) | [`audit.md`](theorems/47-hastad-switching-lemma/audit.md) | [`paper.tex`](theorems/47-hastad-switching-lemma/paper.tex) · [`paper.pdf`](theorems/47-hastad-switching-lemma/paper.pdf) |
+| 48 | **Low-Degree Testing & Local Self-Correction** (Rubinfeld–Sudan 1996, Arora–Sudan 1997) | [`Theorem.lean`](theorems/48-low-degree-testing-rubinfeld-sudan/Theorem.lean) | [`proof.md`](theorems/48-low-degree-testing-rubinfeld-sudan/proof.md) | [`audit.md`](theorems/48-low-degree-testing-rubinfeld-sudan/audit.md) | [`paper.tex`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.tex) · [`paper.pdf`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.pdf) |
+| 49 | **Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation** (Valiant 1979, Ben-Dor–Halevi 1993) | [`Theorem.lean`](theorems/49-valiant-permanent-sharpp/Theorem.lean) | [`proof.md`](theorems/49-valiant-permanent-sharpp/proof.md) | [`audit.md`](theorems/49-valiant-permanent-sharpp/audit.md) | [`paper.tex`](theorems/49-valiant-permanent-sharpp/paper.tex) · [`paper.pdf`](theorems/49-valiant-permanent-sharpp/paper.pdf) |
+| 50 | **Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification** (Impagliazzo 1995, Yao 1982) | [`Theorem.lean`](theorems/50-impagliazzo-hardcore-lemma/Theorem.lean) | [`proof.md`](theorems/50-impagliazzo-hardcore-lemma/proof.md) | [`audit.md`](theorems/50-impagliazzo-hardcore-lemma/audit.md) | [`paper.tex`](theorems/50-impagliazzo-hardcore-lemma/paper.tex) · [`paper.pdf`](theorems/50-impagliazzo-hardcore-lemma/paper.pdf) |
 
 ---
 
@@ -464,11 +468,47 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `rp_one_step_bad_edges` & `rp_walk_amplification`: One-step bad-set edge contraction $n \cdot e(B, B) \le d |B|^2 + \lambda |B|(n - |B|)$ and exponential $t$-step walk decay.
 - **Proof Architecture & Axioms:** Pure `Int`/`Nat` spectral algebra with zero floating point. `zeroMeanVec_sum`, `zeroMeanVec_norm_sq`, and `rp_walk_amplification` use `[propext, Quot.sound]`; mixing and contraction theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 47. Håstad's Switching Lemma & Canonical Decision Trees
+- **Directory:** [`theorems/47-hastad-switching-lemma/`](theorems/47-hastad-switching-lemma/)
+- **Historical Context:** Johan Håstad (STOC 1986) proved the Switching Lemma to establish optimal $2^{\Omega(n^{1/(d-1)})}$ lower bounds for depth-$d$ $\mathbf{AC}^0$ circuits computing $\mathrm{PARITY}_n$; Alexander Razborov (1995) introduced the celebrated injective encoding proof.
+- **Formalized Statements:**
+  - `dt_to_dnf_correct`, `dt_to_dnf_width`, `dt_to_cnf_correct`, & `dt_to_cnf_width`: Every depth-$s$ decision tree is computed identically by both an $s$-DNF and an $s$-CNF.
+  - `eval_restrictDNF`: Exact soundness of applying partial restrictions to DNFs.
+  - `razborov_switching_encoding_bound` & `hastad_switching_lemma`: Any bad-restriction family admitting an invertible canonical-tree encoding into `Target × Fin (4 * w)^s` satisfies $|\mathrm{Bad}| \le |\mathrm{Target}| \cdot (4w)^s$.
+- **Proof Architecture & Axioms:** `eval_restrictDNF` uses `[propext]`; all DNF/CNF switching theorems use `[propext, Quot.sound]` (zero `Classical.choice`); encoding counting bounds use `[propext, Classical.choice, Quot.sound]`.
+
+### 48. Low-Degree Testing & Local Self-Correction (Rubinfeld–Sudan)
+- **Directory:** [`theorems/48-low-degree-testing-rubinfeld-sudan/`](theorems/48-low-degree-testing-rubinfeld-sudan/)
+- **Historical Context:** Ronitt Rubinfeld and Madhu Sudan (1996) and Sanjeev Arora and Madhu Sudan (1997) established low-degree testing and local self-correction for multivariate polynomials over finite fields, powering PCPs and Reed–Muller locally decodable codes.
+- **Formalized Statements:**
+  - `upoly_root_bound`: Constructive Ruffini-division proof that any degree-$\le d$ polynomial over `FinField F` vanishing on $> d$ distinct points is identically zero.
+  - `self_correct_completeness` & `poly_self_correct_soundness`: Querying an oracle $f$ (at distance $\Delta$ from $P$) along a random affine line $x + t_i \cdot h$ and Lagrange-interpolating at $t = 0$ fails on at most $|\mathrm{ts}| \cdot \Delta$ directions $h$.
+  - `low_degree_unique_decoding`: Any oracle within distance $< D / 2$ of two polynomials of minimum distance $\ge D$ uniquely identifies $P_1 = P_2$.
+- **Proof Architecture & Axioms:** `self_correct_completeness` uses **zero axioms**; `upoly_root_bound` uses `[propext, Quot.sound]`; soundness and unique decoding use `[propext, Classical.choice, Quot.sound]`.
+
+### 49. Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation
+- **Directory:** [`theorems/49-valiant-permanent-sharpp/`](theorems/49-valiant-permanent-sharpp/)
+- **Historical Context:** Leslie G. Valiant (1979) introduced $\sharp\mathbf{P}$ and proved that computing the permanent of $\{0, 1\}$-matrices (counting cycle covers / bipartite perfect matchings) is $\sharp\mathbf{P}$-complete; Ben-Dor and Halevi (1993) simplified the reduction via small integer XOR gadgets.
+- **Formalized Statements:**
+  - `allPerms_length` & `perm_zero_one_eq_count`: Explicit $n!$ permutation enumeration and exact identity $\mathrm{perm}(A) = |\{\sigma \in S_n : \mathrm{isCycleCover}\,E\,\sigma\}|$.
+  - `valiant_xor_gadget_00`, `valiant_xor_gadget_11`, `valiant_xor_gadget_10`, `valiant_xor_gadget_01`, & `valiant_xor_gadget_spec`: Pure kernel verification (`rfl`, **zero axioms**) of all 4 boundary states of Valiant's 4-vertex XOR gadget ($0, 0, 4, 4$).
+  - `valiant_counting_reduction`: Exact $\sharp\mathrm{3SAT} \le_p \mathrm{PERM}$ gadget-sum counting identity $\sum w = C \cdot \sharp\mathrm{SAT}$.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 8 theorems (all 5 XOR gadget theorems use **zero axioms**; remaining 3 use `[propext, Quot.sound]`).
+
+### 50. Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification
+- **Directory:** [`theorems/50-impagliazzo-hardcore-lemma/`](theorems/50-impagliazzo-hardcore-lemma/)
+- **Historical Context:** Russell Impagliazzo (FOCS 1995) proved that mild average-case hardness implies the existence of a $\delta$-dense hardcore set on which $f$ is almost completely unpredictable, yielding a conceptual proof of Yao's XOR Lemma (1982).
+- **Formalized Statements:**
+  - `maj_err_implies_corr_nonpos` & `impagliazzo_majority_error_bound`: Any weighted ensemble achieving positive correlation on every $\delta$-dense subset yields a weighted majority circuit erring on $< \delta |X|$ inputs.
+  - `impagliazzo_hardcore_lemma` & `impagliazzo_minimax_hardcore_set`: Contrapositive hardcore set existence and minimax extraction of a single $\delta$-dense hardcore set defeating every $C \in \mathcal{C}$.
+  - `hardcore_miss_decay`: Exact integer $(1 - \delta)^k$ decay bound on missing $H$ across $k$ independent samples.
+- **Proof Architecture & Axioms:** `hardcore_miss_decay` uses `[propext]`; `maj_err_implies_corr_nonpos` uses `[propext, Quot.sound]`; majority/hardcore theorems use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **46/46** roadmap theorems (Phase 1: 34/34 + Phase 2: 12/12) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **50/50** roadmap theorems (Phase 1: 34/34 + Phase 2: 16/16) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -526,6 +566,10 @@ All **46/46** roadmap theorems (Phase 1: 34/34 + Phase 2: 12/12) are formalized 
 - [x] The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework (`44-sunflower-lemma-monotone-circuits`)
 - [x] The Nondeterministic Time Hierarchy Theorem — Žák's Lazy Diagonalization (`45-nondeterministic-time-hierarchy`)
 - [x] The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification (`46-expander-mixing-lemma-rp`)
+- [x] Håstad's Switching Lemma & Canonical Decision Trees (`47-hastad-switching-lemma`)
+- [x] Low-Degree Testing & Local Self-Correction — Rubinfeld–Sudan (`48-low-degree-testing-rubinfeld-sudan`)
+- [x] Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation (`49-valiant-permanent-sharpp`)
+- [x] Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification (`50-impagliazzo-hardcore-lemma`)
 
 ---
 

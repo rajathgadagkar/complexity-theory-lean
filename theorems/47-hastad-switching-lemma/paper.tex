@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of H\aa stad's Switching Lemma and Canonical Decision Trees}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the combinatorial core of H\aa stad's Switching Lemma (1986) and Razborov's encoding proof (1995). We prove exact equivalence between depth-$s$ decision trees and both $s$-DNFs and $s$-CNFs, soundness of restrictions on DNFs, and Razborov's injective encoding counting theorem $|\mathrm{Bad}| \le |\mathrm{Target}| \cdot (4w)^s$.
+\end{abstract}
+
+\section{Historical Context}
+Johan H\aa stad (STOC 1986) proved the Switching Lemma to establish optimal $2^{\Omega(n^{1/(d-1)})}$ lower bounds for depth-$d$ $\mathbf{AC}^0$ circuits computing $\mathrm{PARITY}_n$. Alexander A.~Razborov (1995) simplified the proof via an injective encoding mapping bad restrictions to deeper restrictions paired with a short canonical-tree path advice string.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/47-hastad-switching-lemma/Theorem.lean} under \texttt{ComplexityTheory.HastadSwitching}.
+
+\begin{theorem}[Decision-Tree Switching (\texttt{dt\_to\_dnf\_correct}, \texttt{dt\_to\_cnf\_correct})]
+Every Boolean decision tree $T$ of depth $s$ is computed identically by an $s$-DNF (\texttt{T.toDNF}) and by an $s$-CNF (\texttt{T.toCNF}), with all term and clause widths bounded by $s$.
+\end{theorem}
+
+\begin{theorem}[Restriction Soundness (\texttt{eval\_restrictDNF})]
+For any restriction $\rho$, DNF $\varphi$, and assignment $x$, $\mathrm{evalDNF}(\mathrm{restrictDNF}\,\rho\,\varphi, x) = \mathrm{evalDNF}(\varphi, \mathrm{applyRestriction}\,\rho\,x)$.
+\end{theorem}
+
+\begin{theorem}[H\aa stad's Switching Lemma via Razborov Encoding (\texttt{razborov\_switching\_encoding\_bound}, \texttt{hastad\_switching\_lemma})]
+If a duplicate-free list \texttt{Bad} of bad restrictions admits an invertible encoding into $\mathrm{Target} \times \mathrm{Fin}(4w)^s$, then $|\mathrm{Bad}| \le |\mathrm{Target}| \cdot (4w)^s$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; all DNF/CNF switching and restriction theorems use zero \texttt{Classical.choice}).
+
+\end{document}

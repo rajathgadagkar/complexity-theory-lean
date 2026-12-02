@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Zero-Dependency Lean~4 Formalization of Impagliazzo's Hardcore Lemma and Hardcore-to-XOR Amplification}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the exact-integer minimax and majority-combining core of Russell Impagliazzo's Hardcore Lemma (FOCS 1995) together with the exponential hardcore-miss decay underlying Yao's XOR Lemma.
+\end{abstract}
+
+\section{Historical Context}
+Russell Impagliazzo (FOCS 1995) proved that if a Boolean function $f$ cannot be computed by small circuits on more than a $1 - \delta$ fraction of inputs, then there exists a $\delta$-dense hardcore subset $H$ on which $f$ is almost completely unpredictable. Combined with the $(1 - \delta)^k$ decay of missing $H$ across $k$ independent samples, this yields a clean conceptual proof of Yao's XOR Lemma (1982).
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/50-impagliazzo-hardcore-lemma/Theorem.lean} under \texttt{ComplexityTheory.ImpagliazzoHardcore}.
+
+\begin{theorem}[Majority-Combining Error Bound (\texttt{impagliazzo\_majority\_error\_bound})]
+If a weighted circuit ensemble $E$ achieves strictly positive total correlation on every $\delta$-dense subset $H \subseteq X$ ($\delta = \mathrm{num}/\mathrm{den}$), then the weighted majority circuit \texttt{weightedMaj E} errs on strictly fewer than $\delta |X|$ inputs.
+\end{theorem}
+
+\begin{theorem}[Impagliazzo's Hardcore Lemma (\texttt{impagliazzo\_hardcore\_lemma}, \texttt{impagliazzo\_minimax\_hardcore\_set})]
+If \texttt{weightedMaj E} errs on at least $\delta |X|$ inputs, then there exists a $\delta$-dense subset $H \subseteq X$ on which $E$ has non-positive weighted correlation. Under the minimax dichotomy for circuit class $\mathcal{C}$, hardness against weighted majorities yields a single $\delta$-dense hardcore set $H$ defeating every $C \in \mathcal{C}$.
+\end{theorem}
+
+\begin{theorem}[Hardcore-to-XOR Miss Decay (\texttt{hardcore\_miss\_decay})]
+If $|X \setminus H| \cdot q \le (q - p) \cdot |X|$, then $|X \setminus H|^k \cdot q^k \le (q - p)^k \cdot |X|^k$ for all $k \in \mathbb{N}$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; \texttt{hardcore\_miss\_decay} uses only \texttt{propext}).
+
+\end{document}
