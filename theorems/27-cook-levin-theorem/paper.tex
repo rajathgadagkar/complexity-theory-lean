@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Machine-Checked Proof of the Cook--Levin Theorem\\in Zero-Dependency Lean 4}
+\author{Rajath Gadagkar}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency formalization of the Cook--Levin Theorem in Lean 4 (\texttt{v4.36.0}). Starting from concrete CNF and 3-CNF formulas and a nondeterministic local-window computation tableau model, we formalize both the polynomial-size tableau-to-CNF encoding ($\mathrm{Accepts}(\mathrm{spec}) \iff \mathrm{SAT}(\mathrm{tableauToCNF}(\mathrm{spec}))$) and the linear-blowup Tseitin clause-splitting reduction ($\mathrm{SAT} \le_p \mathrm{3SAT}$), proving that every bounded nondeterministic computation reduces to an explicit equisatisfiable 3-CNF formula.
+\end{abstract}
+
+\section{Historical Background}
+In 1971, Stephen A.~Cook proved in \emph{The Complexity of Theorem-Proving Procedures} that every language in $\mathbf{NP}$ reduces in polynomial time to Boolean satisfiability ($\mathrm{SAT}$) and 3-CNF satisfiability ($\mathrm{3SAT}$). Independently, Leonid A.~Levin (1973) established the universality of tiling and satisfiability for sequential search problems. Together with Karp's 1972 list of 21 $\mathbf{NP}$-complete combinatorial problems, the Cook--Levin Theorem established $\mathbf{NP}$-completeness as the cornerstone of computational complexity theory.
+
+\section{Formalized Definitions and Main Theorems}
+
+\begin{definition}[CNF, 3-CNF, and Local Tableaux]
+A literal is a pair $(v, b) \in \mathbb{N} \times \mathrm{Bool}$, a clause is a list of literals, and a CNF formula is a list of clauses. A formula $\varphi$ is in 3-CNF (\texttt{Is3CNF}) if every clause has length at most $3$. A nondeterministic local-window tableau specification (\texttt{LocalTableauSpec} $A\;T\;W$) consists of a boundary symbol $\mathrm{pad} \in \mathrm{Fin}\,A$, fixed initial-row constraints on row $0$, a local 3-to-1 transition predicate $\mathrm{validWindow} : (\mathrm{Fin}\,A)^4 \to \mathrm{Bool}$, and an accepting symbol predicate $\mathrm{isAccepting} : \mathrm{Fin}\,A \to \mathrm{Bool}$ on row $T$.
+\end{definition}
+
+\begin{theorem}[Tseitin Clause Splitting, \texttt{cnfTo3CNF\_equisatisfiable}]
+For every CNF formula $\varphi$ with all variables strictly below $V$, the deterministic transformation $\psi = \mathrm{cnfTo3CNF}(V, \varphi)$ satisfies:
+\begin{enumerate}
+  \item $\mathrm{Is3CNF}(\psi)$,
+  \item $|\psi| \le \sum_{c \in \varphi} (|c| + 1)$, and
+  \item $\mathrm{IsSatisfiable}(\varphi) \iff \mathrm{IsSatisfiable}(\psi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cook--Levin Theorem for $\mathrm{SAT}$ and $\mathrm{3SAT}$, \texttt{cook\_levin\_sat}, \texttt{cook\_levin\_3sat}]
+For every local-window tableau specification $\mathrm{spec}$ of time $T$, width $W$, and alphabet size $A$, the explicit formula $\mathrm{tableauToCNF}(\mathrm{spec})$ uses at most $(T+1)WA$ variables and at most
+\[
+  (T + 1)W + (T + 1)WA^2 + W + TWA^4 + 1
+\]
+clauses, and satisfies
+\[
+  \mathrm{Accepts}(\mathrm{spec}) \iff \mathrm{IsSatisfiable}(\mathrm{tableauToCNF}(\mathrm{spec})) \iff \mathrm{IsSatisfiable}(\mathrm{cnfTo3CNF}((T+1)WA, \mathrm{tableauToCNF}(\mathrm{spec}))).
+\]
+\end{theorem}
+
+\section{Proof Architecture and Verification}
+Variable indices are assigned via the injective map $\mathrm{cellVar}(A, W, t, i, s) = (tW + i)A + s$. Five clause families enforce cell uniqueness (at-least-one and pairwise at-most-one), fixed initial symbols, local 3-cell transition window validity, and final-row acceptance. Completeness constructs the canonical assignment via Euclidean division inversion, while soundness extracts the unique symbol per cell and verifies every transition window. The entire Lean 4 file compiles with zero external dependencies, zero \texttt{sorry}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}

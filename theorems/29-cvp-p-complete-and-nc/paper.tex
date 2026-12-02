@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Machine-Checked Proof of $\mathrm{CVP}$ $\mathbf{P}$-Completeness and the Class $\mathbf{NC}$\\in Zero-Dependency Lean 4}
+\author{Rajath Gadagkar}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 (\texttt{v4.36.0}) formalization of Ladner's $\mathbf{P}$-hardness of the Circuit Value Problem ($\mathrm{CVP}$), Borodin's depth-to-space theorem, and explicit $\mathbf{NC}^1$ balanced binary-tree circuits for $N$-way $\mathrm{OR}$ and $\mathrm{PARITY}$.
+\end{abstract}
+
+\section{Historical Background}
+Richard E.~Ladner (1975) proved that the Circuit Value Problem ($\mathrm{CVP}$) is $\mathbf{P}$-complete under log-space reductions, identifying circuit evaluation as a universal sequential problem. Allan Borodin (1977) established that fan-in-2 circuit depth $d$ is simulated in deterministic space $O(d)$ ($\mathbf{NC}^k \subseteq \mathbf{DSPACE}(O(\log^k n))$), and Nicholas Pippenger (1979) defined the parallel complexity hierarchy $\mathbf{NC} = \bigcup_{k \ge 1} \mathbf{NC}^k$.
+
+\section{Main Formalized Theorems}
+
+\begin{theorem}[$\mathrm{CVP}$ is $\mathbf{P}$-Hard, \texttt{tableauCircuit\_size\_le}, \texttt{cvp\_p\_hard}]
+For any deterministic local 3-cell transition rule $\mathrm{step} : \mathrm{Bool}^3 \to \mathrm{Bool}$, width $W$, and time bound $T$, the explicit circuit \texttt{buildTableauCircuit W step T} has exact size $1 + W + 32 W T$ gates and computes the exact $T$-step configuration \texttt{iterRow step T x} on every input $x \in \{0,1\}^W$.
+\end{theorem}
+
+\begin{theorem}[Borodin's Depth-to-Space Theorem, \texttt{borodin\_depth\_to\_space}]
+Every fan-in-2 tree circuit $C$ satisfies $\mathrm{evalSpace}(C) = \mathrm{depth}(C) + 1$.
+\end{theorem}
+
+\begin{theorem}[Explicit $\mathbf{NC}^1$ Balanced Trees, \texttt{balancedOr\_depth}, \texttt{balancedParity\_depth}]
+Over $N = 2^k$ inputs, the balanced binary-tree circuits \texttt{balancedOr k} and \texttt{balancedParity k} compute $N$-way $\mathrm{OR}$ in depth $k = \log_2 N$ and $N$-way $\mathrm{PARITY}$ in depth $3k = 3\log_2 N$.
+\end{theorem}
+
+\section{Kernel Verification}
+The Lean 4 formalization compiles with zero external dependencies and zero \texttt{sorry}. \texttt{borodin\_depth\_to\_space} depends solely on \texttt{[propext]}, all $\mathbf{NC}^1$ proofs depend only on \texttt{[propext, Quot.sound]}, and the $\mathrm{CVP}$ simulation theorems use only \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}

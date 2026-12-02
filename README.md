@@ -32,6 +32,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 24 | **Mahaney's Theorem (Sparse $\mathbf{NP}$-Hard Sets $\implies \mathbf{P} = \mathbf{NP}$)** (Mahaney 1982) | [`Theorem.lean`](theorems/24-mahaneys-theorem/Theorem.lean) | [`proof.md`](theorems/24-mahaneys-theorem/proof.md) | [`audit.md`](theorems/24-mahaneys-theorem/audit.md) | [`paper.tex`](theorems/24-mahaneys-theorem/paper.tex) · [`paper.pdf`](theorems/24-mahaneys-theorem/paper.pdf) |
 | 25 | **Deterministic Communication Complexity: Log-Rank Lower Bound** (Mehlhorn–Schmidt 1982) | [`Theorem.lean`](theorems/25-communication-log-rank/Theorem.lean) | [`proof.md`](theorems/25-communication-log-rank/proof.md) | [`audit.md`](theorems/25-communication-log-rank/audit.md) | [`paper.tex`](theorems/25-communication-log-rank/paper.tex) · [`paper.pdf`](theorems/25-communication-log-rank/paper.pdf) |
 | 26 | **Randomized Communication Complexity: Equality & Newman's Theorem** (Yao 1979, Newman 1991) | [`Theorem.lean`](theorems/26-randomized-comm-newman/Theorem.lean) | [`proof.md`](theorems/26-randomized-comm-newman/proof.md) | [`audit.md`](theorems/26-randomized-comm-newman/audit.md) | [`paper.tex`](theorems/26-randomized-comm-newman/paper.tex) · [`paper.pdf`](theorems/26-randomized-comm-newman/paper.pdf) |
+| 27 | **The Cook–Levin Theorem ($\mathrm{SAT}$ & $\mathrm{3SAT}$ are $\mathbf{NP}$-Complete)** (Cook 1971, Levin 1973) | [`Theorem.lean`](theorems/27-cook-levin-theorem/Theorem.lean) | [`proof.md`](theorems/27-cook-levin-theorem/proof.md) | [`audit.md`](theorems/27-cook-levin-theorem/audit.md) | [`paper.tex`](theorems/27-cook-levin-theorem/paper.tex) · [`paper.pdf`](theorems/27-cook-levin-theorem/paper.pdf) |
+| 28 | **$\mathrm{TQBF}$ is $\mathbf{PSPACE}$-Complete & Tree Evaluation Space Recursion** (Stockmeyer–Meyer 1973) | [`Theorem.lean`](theorems/28-tqbf-pspace-complete/Theorem.lean) | [`proof.md`](theorems/28-tqbf-pspace-complete/proof.md) | [`audit.md`](theorems/28-tqbf-pspace-complete/audit.md) | [`paper.tex`](theorems/28-tqbf-pspace-complete/paper.tex) · [`paper.pdf`](theorems/28-tqbf-pspace-complete/paper.pdf) |
+| 29 | **$\mathrm{CVP}$ is $\mathbf{P}$-Complete & the Class $\mathbf{NC}$** (Ladner 1975, Borodin 1977, Pippenger 1979) | [`Theorem.lean`](theorems/29-cvp-p-complete-and-nc/Theorem.lean) | [`proof.md`](theorems/29-cvp-p-complete-and-nc/proof.md) | [`audit.md`](theorems/29-cvp-p-complete-and-nc/audit.md) | [`paper.tex`](theorems/29-cvp-p-complete-and-nc/paper.tex) · [`paper.pdf`](theorems/29-cvp-p-complete-and-nc/paper.pdf) |
+| 30 | **Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination** (Levin 1986, Impagliazzo 1995) | [`Theorem.lean`](theorems/30-average-case-levin-distnp/Theorem.lean) | [`proof.md`](theorems/30-average-case-levin-distnp/proof.md) | [`audit.md`](theorems/30-average-case-levin-distnp/audit.md) | [`paper.tex`](theorems/30-average-case-levin-distnp/paper.tex) · [`paper.pdf`](theorems/30-average-case-levin-distnp/paper.pdf) |
 
 ---
 
@@ -273,6 +277,40 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `newmans_theorem` & `newmans_theorem_nbit`: Any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ reduces to a fixed table $T$ of $6n + 3$ strings ($O(\log n)$ private random bits) with error $< 1/3$ on every input.
 - **Proof Architecture & Axioms:** Pure `Nat` probabilistic method with zero real analysis or floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`eq_pub_completeness` and `sum_weight_allTuples` use `[propext, Quot.sound]`).
 
+### 27. The Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-Complete)
+- **Directory:** [`theorems/27-cook-levin-theorem/`](theorems/27-cook-levin-theorem/)
+- **Historical Context:** Independently proved by Stephen Cook (1971) and Leonid Levin (1973), the Cook–Levin Theorem established $\mathrm{SAT}$ and $\mathrm{3SAT}$ as the first $\mathbf{NP}$-complete problems, launching modern structural complexity theory.
+- **Formalized Statements:**
+  - `cnfTo3CNF_is3CNF`, `cnfTo3CNF_clause_bound`, & `cnfTo3CNF_equisatisfiable`: Linear-blowup Tseitin clause-splitting reduction from arbitrary CNF to equisatisfiable 3-CNF.
+  - `tableauToCNF_size_poly`, `cook_levin_sat`, & `cook_levin_3sat`: Polynomial-size CNF and 3-CNF encodings of any nondeterministic local-window computation tableau `LocalTableauSpec A T W`, proving exact equisatisfiability.
+- **Proof Architecture & Axioms:** Concrete `CNF`/`Clause`/`Lit` evaluators, injective cell variable indexing, and five explicit clause families. Axioms: `[propext, Classical.choice, Quot.sound]` (`cnfTo3CNF_is3CNF` uses `[propext, Quot.sound]`).
+
+### 28. $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-Complete & Tree Evaluation Space Recursion
+- **Directory:** [`theorems/28-tqbf-pspace-complete/`](theorems/28-tqbf-pspace-complete/)
+- **Historical Context:** Larry Stockmeyer and Albert Meyer (1973) proved $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete by combining Savitch's midpoint recursion with universal quantification over fresh configuration pairs to prevent exponential formula blowup.
+- **Formalized Statements:**
+  - `evalSpace_le_size`: Recursive DFS evaluation of any QBF uses stack space $\le |\varphi|$ ($\mathrm{TQBF} \in \mathbf{PSPACE}$).
+  - `reachQBF_size_linear`, `reachQBF_sound_complete`, & `tqbf_pspace_hard`: Universal-quantifier reuse encodes $2^k$-step reachability over $n$-bit configurations in a QBF of size linear in $k$, deciding start-to-target reachability.
+- **Proof Architecture & Axioms:** Bit-vector block quantifiers (`forallVec`, `existsVec`, `eqVec`) and disjoint environment writes. `evalSpace_le_size` and `reachQBF_size_linear` use `[propext, Quot.sound]`; `reachQBF_sound_complete` and `tqbf_pspace_hard` use `[propext, Classical.choice, Quot.sound]`.
+
+### 29. $\mathrm{CVP}$ is $\mathbf{P}$-Complete & the Class $\mathbf{NC}$
+- **Directory:** [`theorems/29-cvp-p-complete-and-nc/`](theorems/29-cvp-p-complete-and-nc/)
+- **Historical Context:** Richard Ladner (1975) proved the Circuit Value Problem ($\mathrm{CVP}$) is $\mathbf{P}$-complete; Allan Borodin (1977) related circuit depth to deterministic space ($\mathbf{NC}^k \subseteq \mathbf{DSPACE}(O(\log^k n))$); Nicholas Pippenger (1979) introduced the parallel hierarchy $\mathbf{NC}$.
+- **Formalized Statements:**
+  - `tableauCircuit_size_le` & `cvp_p_hard`: Explicit $1 + W + 32WT$-gate acyclic circuit simulating $T$ steps of any width-$W$ deterministic local-window transition.
+  - `borodin_depth_to_space`: Every fan-in-2 tree circuit satisfies `C.evalSpace = C.depth + 1`.
+  - `balancedOr_depth`, `balancedOr_correct`, `balancedParity_depth`, & `balancedParity_correct`: Explicit $\mathbf{NC}^1$ balanced binary-tree circuits of depth $k = \log_2 N$ (OR) and $3k$ (PARITY).
+- **Proof Architecture & Axioms:** Modular 4-gate mux, 14-gate 2-input, and 32-gate 3-input lookup gadgets. `borodin_depth_to_space` uses only `[propext]`; all $\mathbf{NC}^1$ theorems use `[propext, Quot.sound]`; `cvp_p_hard` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 30. Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination
+- **Directory:** [`theorems/30-average-case-levin-distnp/`](theorems/30-average-case-levin-distnp/)
+- **Historical Context:** Leonid Levin (1986) founded structural average-case complexity by showing that naive expected polynomial time fails under quadratic slowdown, introducing polynomial-on-average time, distributional problems ($\mathbf{DistNP}$), and dominated average-case reductions (further developed by Ben-David–Chor–Goldreich–Luby 1992 and Impagliazzo 1995).
+- **Formalized Statements:**
+  - `naive_exp_not_closed_under_squaring`: Concrete distribution and runtime with $\mathbb{E}[T] < 2$ yet $\mathbb{E}[T^2] > 2^n$.
+  - `levin_closed_under_power`, `levin_closed_under_add`, & `levin_closed_under_mul`: Exact integer formulation of Levin's $\mathbf{AvgP}$ is closed under polynomial powers, sums, and products.
+  - `dominated_expectation_transfer`, `avgReduction_preserves_levinAvgPoly`, `domination_trans`, & `avgReduction_trans`: Fiber-partition expectation transfer under $K$-domination, preservation of $\mathbf{AvgP}$ under average-case reductions, and transitivity of domination and reductions.
+- **Proof Architecture & Axioms:** Pure `Nat` weighted distributions with zero floating point. **100% constructive**: zero `Classical.choice` across all 8 theorems (`[propext, Quot.sound]`; `levin_closed_under_power` uses only `[propext]`).
+
 ---
 
 ## Formalization Roadmap
@@ -288,8 +326,8 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Space Hierarchy Theorem ($\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$, $\mathbf{L} \subsetneq \mathbf{PSPACE}$) (`08-space-hierarchy-theorem`)
 - [x] Ladner's Theorem ($\mathbf{P} \neq \mathbf{NP} \implies \mathbf{NPI} \neq \emptyset$ via delayed diagonalization) (`09-ladners-theorem`)
 - [x] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting) (`10-immerman-szelepcsenyi-nl-conl`)
-- [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
-- [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
+- [x] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete) (`27-cook-levin-theorem`)
+- [x] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion (`28-tqbf-pspace-complete`)
 - [x] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles) (`14-baker-gill-solovay-oracles`)
 - [x] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$) (`24-mahaneys-theorem`)
 - [x] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets (`16-p-poly-eq-p-sparse`)
@@ -299,7 +337,7 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Weak Karp–Lipton Theorem ($\mathrm{SAT} \in \mathbf{P/poly}$ decision-to-search & lexicographic minimality) (`12-weak-karp-lipton`)
 - [x] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`22-full-karp-lipton`)
 - [x] Kannan's Theorem & Meyer's Theorem (`23-kannan-and-meyer-theorems`)
-- [ ] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$
+- [x] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$ (`29-cvp-p-complete-and-nc`)
 - [x] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound (`15-parity-depth2-khrapchenko`)
 - [x] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$) (`20-barringtons-theorem`)
 - [ ] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Håstad's Switching Lemma / Razborov–Smolensky)
@@ -319,8 +357,8 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [x] Deterministic Communication Complexity: Log-Rank Lower Bound (`25-communication-log-rank`)
 - [x] Randomized Communication Complexity: Equality (Public vs. Private Coins) & Newman's Theorem (`26-randomized-comm-newman`)
 - [x] Karchmer–Wigderson Games (Circuit Depth Equals Communication) (`13-karchmer-wigderson-games`)
-- [ ] Average-Case Basics: Levin's Definition of Average Polynomial Time
-- [ ] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination
+- [x] Average-Case Basics: Levin's Definition of Average Polynomial Time (`30-average-case-levin-distnp`)
+- [x] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination (`30-average-case-levin-distnp`)
 
 ---
 

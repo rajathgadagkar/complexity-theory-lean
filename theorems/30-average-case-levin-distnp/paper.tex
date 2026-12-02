@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Machine-Checked Formalization of Average-Case Complexity:\\Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$, and Domination in Lean 4}
+\author{Rajath Gadagkar}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency, completely constructive Lean 4 (\texttt{v4.36.0}) formalization of the foundations of average-case complexity. We prove that naive expected polynomial time is not closed under squaring, formalize Levin's polynomial-on-average definition over exact weighted integer distributions, prove its closure under polynomial powers, addition, and multiplication, and establish the Domination Expectation Transfer Lemma, preservation of Levin average-$\mathbf{P}$ under average-case reductions, and transitivity of domination and reductions.
+\end{abstract}
+
+\section{Historical Background}
+In 1986, Leonid A.~Levin initiated structural average-case complexity by showing that naive expected polynomial time fails to be robust under polynomial slowdowns between machine models. He introduced polynomial-on-average time ($\mathbb{E}[T(x)^{1/c}/|x|] \le 1$), distributional problems $(L, D)$, and dominated average-case reductions, later refined by Ben-David, Chor, Goldreich, and Luby (1992) and Impagliazzo (1995).
+
+\section{Main Formalized Theorems}
+
+\begin{theorem}[Failure of Naive Expected Polynomial Time, \texttt{naive\_exp\_not\_closed\_under\_squaring}]
+For every $n \ge 1$, there exists a finite distribution $D_n$ and runtime $T_n$ such that $\mathbb{E}_{D_n}[T_n] < 2$ while $\mathbb{E}_{D_n}[T_n^2] > 2^n$.
+\end{theorem}
+
+\begin{theorem}[Robustness of Levin's Average-$\mathbf{P}$, \texttt{levin\_closed\_under\_power}, \texttt{add}, \texttt{mul}]
+Levin's average polynomial-time predicate \texttt{LevinAvgPoly} is closed under arbitrary polynomial powers ($T \mapsto T^k$, $k \ge 1$), addition ($T_1 + T_2$), and multiplication ($T_1 \cdot T_2$).
+\end{theorem}
+
+\begin{theorem}[Domination Transfer \& Reduction Closure, \texttt{avgReduction\_preserves\_levinAvgPoly}, \texttt{avgReduction\_trans}]
+If $D_1$ is $K$-dominated by $D_2$ under $f$, then $\mathbb{E}_{D_1}[g \circ f] \le K \cdot \mathbb{E}_{D_2}[g]$ for every $g : \beta \to \mathbb{N}$. Consequently, if $(L_1, D_1) \le_{\mathrm{avg}} (L_2, D_2)$ via a $K$-dominated average-polynomial reduction and $(L_2, D_2) \in \mathbf{AvgP}$, then $(L_1, D_1) \in \mathbf{AvgP}$. Moreover, domination composes multiplicatively ($K_1 K_2$) and average-case reductions are transitive.
+\end{theorem}
+
+\section{Kernel Verification}
+All 8 exported theorems compile in pure Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and \textbf{zero \texttt{Classical.choice}} (depending only on \texttt{[propext, Quot.sound]}, with \texttt{levin\_closed\_under\_power} using solely \texttt{[propext]}).
+
+\end{document}
