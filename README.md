@@ -68,6 +68,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 60 | **Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample** (Fortnow 1989, Feige 1991, Raz 1995/1998) | [`Theorem.lean`](theorems/60-raz-parallel-repetition-core/Theorem.lean) | [`proof.md`](theorems/60-raz-parallel-repetition-core/proof.md) | [`audit.md`](theorems/60-raz-parallel-repetition-core/audit.md) | [`paper.tex`](theorems/60-raz-parallel-repetition-core/paper.tex) · [`paper.pdf`](theorems/60-raz-parallel-repetition-core/paper.pdf) |
 | 61 | **Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product** (RVW 2000, Reingold 2005/2008) | [`Theorem.lean`](theorems/61-reingold-ustcon-in-l/Theorem.lean) | [`proof.md`](theorems/61-reingold-ustcon-in-l/proof.md) | [`audit.md`](theorems/61-reingold-ustcon-in-l/audit.md) | [`paper.tex`](theorems/61-reingold-ustcon-in-l/paper.tex) · [`paper.pdf`](theorems/61-reingold-ustcon-in-l/paper.pdf) |
 | 62 | **Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$** (Gill 1977, Valiant 1979) | [`Theorem.lean`](theorems/62-toda-valiant-counting-classes/Theorem.lean) | [`proof.md`](theorems/62-toda-valiant-counting-classes/proof.md) | [`audit.md`](theorems/62-toda-valiant-counting-classes/audit.md) | [`paper.tex`](theorems/62-toda-valiant-counting-classes/paper.tex) · [`paper.pdf`](theorems/62-toda-valiant-counting-classes/paper.pdf) |
+| 63 | **Kolmogorov Complexity & the Incompressibility Method** (Kolmogorov 1965, Paul–Seiferas–Simon) | [`Theorem.lean`](theorems/63-kolmogorov-incompressibility/Theorem.lean) | [`proof.md`](theorems/63-kolmogorov-incompressibility/proof.md) | [`audit.md`](theorems/63-kolmogorov-incompressibility/audit.md) | [`paper.tex`](theorems/63-kolmogorov-incompressibility/paper.tex) · [`paper.pdf`](theorems/63-kolmogorov-incompressibility/paper.pdf) |
+| 64 | **Yao's XOR Lemma (Hardness Amplification from Hardcore Sets)** (Yao 1982, GNW 1995, Impagliazzo 1995) | [`Theorem.lean`](theorems/64-yaos-xor-lemma/Theorem.lean) | [`proof.md`](theorems/64-yaos-xor-lemma/proof.md) | [`audit.md`](theorems/64-yaos-xor-lemma/audit.md) | [`paper.tex`](theorems/64-yaos-xor-lemma/paper.tex) · [`paper.pdf`](theorems/64-yaos-xor-lemma/paper.pdf) |
+| 65 | **Ambainis's Quantum Adversary Bound** (Ambainis 2000/2002) | [`Theorem.lean`](theorems/65-ambainis-quantum-adversary/Theorem.lean) | [`proof.md`](theorems/65-ambainis-quantum-adversary/proof.md) | [`audit.md`](theorems/65-ambainis-quantum-adversary/audit.md) | [`paper.tex`](theorems/65-ambainis-quantum-adversary/paper.tex) · [`paper.pdf`](theorems/65-ambainis-quantum-adversary/paper.pdf) |
+| 66 | **Sipser–Spielman Expander Codes (Linear-Time Decoding)** (Sipser–Spielman 1996) | [`Theorem.lean`](theorems/66-sipser-spielman-expander-codes/Theorem.lean) | [`proof.md`](theorems/66-sipser-spielman-expander-codes/proof.md) | [`audit.md`](theorems/66-sipser-spielman-expander-codes/audit.md) | [`paper.tex`](theorems/66-sipser-spielman-expander-codes/paper.tex) · [`paper.pdf`](theorems/66-sipser-spielman-expander-codes/paper.pdf) |
 
 ---
 
@@ -614,11 +618,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `streamingCount_eq_countAcc` & `pp_streaming_decider_correct`: Exact $O(m)$-space streaming witness counter proving $\mathbf{PP} \subseteq \mathbf{PSPACE}$.
 - **Proof Architecture & Axioms:** `sharpp_closed_add`, `streamingCount_eq_countAcc`, and `pp_streaming_decider_correct` use `[propext]` only; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
+### 63. Kolmogorov Complexity & the Incompressibility Method
+- **Directory:** [`theorems/63-kolmogorov-incompressibility/`](theorems/63-kolmogorov-incompressibility/)
+- **Historical Context:** Andrey Kolmogorov (1965), Ray Solomonoff (1964), and Gregory Chaitin (1966) founded algorithmic information theory, powering the Incompressibility Method and the $\Omega(n^2)$ single-tape Turing machine lower bound for $\mathrm{PALINDROMES}$.
+- **Formalized Statements:**
+  - `kolmogorov_counting_bound` & `exists_incompressible`: At most $2^m - 1$ strings are $m$-compressible under any decompressor $U$, guaranteeing incompressible strings in $\{0, 1\}^n$.
+  - `incompressible_image_lower_bound` & `palindrome_time_omega_n_sq`: Injection lower bound and $\Omega(n^2)$ crossing-sequence lower bound across $n$ middle cuts.
+- **Proof Architecture & Axioms:** Finite surjection counting over `allProgsLt m` and `allVecs n`. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 64. Yao's XOR Lemma (Hardness Amplification from Hardcore Sets)
+- **Directory:** [`theorems/64-yaos-xor-lemma/`](theorems/64-yaos-xor-lemma/)
+- **Historical Context:** Andrew Chi-Chih Yao (FOCS 1982) stated the XOR Lemma; Goldreich–Nisan–Wigderson (1995) and Impagliazzo (1995) gave full proofs showing $f^{\oplus k}$ amplifies average-case hardness exponentially in $k$.
+- **Formalized Statements:**
+  - `sumInt_partition` & `xor_advantage_split`: Exact partition of $X^k$ into miss and hit tuples with $|\sum g| \le |\mathrm{Miss}| + |\sum_{\mathrm{Hit}} g|$.
+  - `yaos_xor_lemma`: Exact integer bound proving $\mathrm{adv}(C, f^{\oplus k}) \le (1 - p/q)^k + \varepsilon$.
+- **Proof Architecture & Axioms:** `allTuples_length` and `sumInt_partition` use `[propext, Quot.sound]`; `xor_advantage_split` and `yaos_xor_lemma` use `[propext, Classical.choice, Quot.sound]`.
+
+### 65. Ambainis's Quantum Adversary Bound
+- **Directory:** [`theorems/65-ambainis-quantum-adversary/`](theorems/65-ambainis-quantum-adversary/)
+- **Historical Context:** Andris Ambainis (STOC 2000 / JCSS 2002) introduced the Quantum Adversary Method via inner-product progress functions $W(t)$ over hard relations $R \subseteq f^{-1}(1) \times f^{-1}(0)$.
+- **Formalized Statements:**
+  - `cauchy_schwarz_int` & `ambainis_telescoping_bound`: Exact integer Lagrange Cauchy–Schwarz and $T \cdot \Delta$ progress telescoping bound.
+  - `ambainis_adversary_lower_bound` & `quantum_or_adversary_bound`: General $T = \Omega(\sqrt{M})$ adversary bound, instantiated to $n \le 36 T^2$ ($T(\mathrm{OR}_n) = \Omega(\sqrt{n})$).
+- **Proof Architecture & Axioms:** Pure `Int`/`Nat` algebra with zero floating point. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 66. Sipser–Spielman Expander Codes (Linear-Time Decoding)
+- **Directory:** [`theorems/66-sipser-spielman-expander-codes/`](theorems/66-sipser-spielman-expander-codes/)
+- **Historical Context:** Michael Sipser and Daniel A. Spielman (1996) constructed the first asymptotically good linear-time decodable error-correcting codes from $(c, d)$-regular bipartite expander graphs.
+- **Formalized Statements:**
+  - `unique_neighbor_expansion` & `expander_code_min_distance`: Exact bound $2 |N_S| \le c s + |U|$ guaranteeing unique neighbors and linear minimum distance.
+  - `exists_majority_unsat_var`, `flip_strictly_decreases_syndrome`, & `sipser_spielman_decoding`: Majority-unsatisfied variable pigeonhole, strict syndrome decrease, and $O(n)$-step decoding convergence.
+- **Proof Architecture & Axioms:** `unique_neighbor_expansion`, `expander_code_min_distance`, `flip_strictly_decreases_syndrome`, and `sipser_spielman_decoding` use `[propext, Quot.sound]`; `exists_majority_unsat_var` uses `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **62/62** roadmap theorems (Phase 1: 34/34 + Phase 2: 28/28) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **66/66** roadmap theorems (Phase 1: 34/34 + Phase 2: 32/32) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -692,6 +728,10 @@ All **62/62** roadmap theorems (Phase 1: 34/34 + Phase 2: 28/28) are formalized 
 - [x] Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample (`60-raz-parallel-repetition-core`)
 - [x] Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product (`61-reingold-ustcon-in-l`)
 - [x] Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$ (`62-toda-valiant-counting-classes`)
+- [x] Kolmogorov Complexity & the Incompressibility Method (`63-kolmogorov-incompressibility`)
+- [x] Yao's XOR Lemma — Hardness Amplification from Hardcore Sets (`64-yaos-xor-lemma`)
+- [x] Ambainis's Quantum Adversary Bound (`65-ambainis-quantum-adversary`)
+- [x] Sipser–Spielman Expander Codes — Linear-Time Decoding (`66-sipser-spielman-expander-codes`)
 
 ---
 

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Ambainis's Quantum Adversary Bound}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the exact-integer Cauchy--Schwarz and progress-function core of Andris Ambainis's Quantum Adversary Method (STOC 2000 / JCSS 2002), together with its instantiation to the $\Omega(\sqrt{n})$ quantum search lower bound for $\mathrm{OR}_n$.
+\end{abstract}
+
+\section{Historical Context}
+Andris Ambainis (STOC 2000) introduced the Quantum Adversary Method by bounding the per-query change of an inner-product progress function $W(t)$ over a hard relation $R \subseteq f^{-1}(1) \times f^{-1}(0)$, proving tight $\Omega(\sqrt{n})$ and $\Omega(n^c)$ quantum query lower bounds.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/65-ambainis-quantum-adversary/Theorem.lean} under \texttt{ComplexityTheory.AmbainisAdversary}.
+
+\begin{theorem}[Ambainis's Adversary Lower Bound (\texttt{ambainis\_adversary\_lower\_bound})]
+If $W(0) = |R|$, $\mathrm{num} \cdot W(T) \le \mathrm{den} \cdot |R|$ ($\mathrm{den} < \mathrm{num}$), $W(t) - W(t + 1) \le \Delta$, and $M \cdot \Delta^2 \le C \cdot |R|^2$, then $(\mathrm{num} - \mathrm{den})^2 M \cdot |R|^2 \le \mathrm{num}^2 C \cdot T^2 \cdot |R|^2$, forcing $T = \Omega(\sqrt{M})$.
+\end{theorem}
+
+\begin{theorem}[Quantum Search Lower Bound (\texttt{quantum\_or\_adversary\_bound})]
+For $\mathrm{OR}_n$ ($|R| = M = n$, $C = 4$, $\mathrm{num} = 3$, $\mathrm{den} = 2$), any bounded-error quantum algorithm satisfies $n \le 36 \cdot T^2$, i.e., $T \ge \frac{1}{6}\sqrt{n}$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Sipser--Spielman Expander Codes}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of the combinatorial distance and linear-time bit-flipping decoding proof for Sipser--Spielman Expander Codes (IEEE Trans.\ Inf.\ Theory, 1996).
+\end{abstract}
+
+\section{Historical Context}
+Michael Sipser and Daniel A.~Spielman (1996) constructed the first asymptotically good error-correcting codes decodable in linear time by using $(c, d)$-regular bipartite expander graphs as parity-check graphs.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/66-sipser-spielman-expander-codes/Theorem.lean} under \texttt{ComplexityTheory.SipserSpielman}.
+
+\begin{lemma}[Unique-Neighbor Expansion and Minimum Distance (\texttt{unique\_neighbor\_expansion}, \texttt{expander\_code\_min\_distance})]
+For any variable subset $S$ of size $s$ with neighborhood $N_S$, $2 |N_S| \le c \cdot s + |U|$, where $U$ is the set of unique neighbors ($\mathrm{deg}_S(r) = 1$). Consequently, $c \cdot s < 2 |N_S|$ implies $\exists r \in N_S,\; \mathrm{deg}_S(r) \bmod 2 \ne 0$.
+\end{lemma}
+
+\begin{theorem}[Linear-Time Bit-Flipping Decoding (\texttt{exists\_majority\_unsat\_var}, \texttt{flip\_strictly\_decreases\_syndrome}, \texttt{sipser\_spielman\_decoding})]
+Whenever $c |S| < 2 \sum_{v \in S} \mathrm{unsatDeg}(v)$, some $v^* \in S$ has $> c/2$ unsatisfied neighbors; flipping $v^*$ strictly decreases the syndrome weight, guaranteeing exact codeword recovery in at most $\mathrm{syndrome}(0)$ steps.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\end{document}
