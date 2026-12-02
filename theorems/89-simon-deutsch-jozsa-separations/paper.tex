@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Exponential Quantum Query Separations:\\Deutsch--Jozsa and Simon's Algorithm in Lean 4}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of both the Deutsch--Jozsa (1992) and Simon (1994) exponential quantum-classical query separations, including exact integer Walsh--Hadamard interference and classical decision-tree and collision lower bounds.
+\end{abstract}
+
+\section{Deutsch--Jozsa Separation}
+\begin{theorem}[Quantum Exactness and Deterministic Lower Bound]
+For $A_0(f) = \sum_{x \in \{0,1\}^n} (-1)^{f(x)}$, $|A_0(f)| = 2^n$ when $f$ is constant and $A_0(f) = 0$ when $f$ is balanced. Conversely, any deterministic query tree distinguishing constant from balanced functions on $\{0,1\}^n$ ($n \ge 1$) has depth at least $2^{n-1} + 1$.
+\end{theorem}
+
+\section{Simon's Separation}
+\begin{theorem}[Quantum Orthogonality and Classical Collision Bound]
+For any period $s \in \mathbb{F}_2^n$, if $(-1)^{\langle y, x_0 \rangle} + (-1)^{\langle y, x_0 \oplus s \rangle} \neq 0$, then $\langle y, s \rangle = 0$. Conversely, for any list of $q$ classical queries with $\binom{q}{2} + 1 < 2^n$, there exists $s \neq 0$ avoiding all pairwise XORs $x_i \oplus x_j$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/89-simon-deutsch-jozsa-separations/Theorem.lean} (exit code 0, zero warnings).
+
+\end{document}

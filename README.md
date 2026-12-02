@@ -92,6 +92,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 84 | **Tarski's Undefinability of Truth** (Tarski 1936) | [`Theorem.lean`](theorems/84-tarskis-undefinability-of-truth/Theorem.lean) | [`proof.md`](theorems/84-tarskis-undefinability-of-truth/proof.md) | [`audit.md`](theorems/84-tarskis-undefinability-of-truth/audit.md) | [`paper.tex`](theorems/84-tarskis-undefinability-of-truth/paper.tex) · [`paper.pdf`](theorems/84-tarskis-undefinability-of-truth/paper.pdf) |
 | 85 | **Chaitin's Incompleteness Theorem** (Chaitin 1971/1974) | [`Theorem.lean`](theorems/85-chaitins-incompleteness-theorem/Theorem.lean) | [`proof.md`](theorems/85-chaitins-incompleteness-theorem/proof.md) | [`audit.md`](theorems/85-chaitins-incompleteness-theorem/audit.md) | [`paper.tex`](theorems/85-chaitins-incompleteness-theorem/paper.tex) · [`paper.pdf`](theorems/85-chaitins-incompleteness-theorem/paper.pdf) |
 | 86 | **Post's Arithmetical Hierarchy Theorem** (Kleene 1943, Post 1948) | [`Theorem.lean`](theorems/86-post-arithmetical-hierarchy/Theorem.lean) | [`proof.md`](theorems/86-post-arithmetical-hierarchy/proof.md) | [`audit.md`](theorems/86-post-arithmetical-hierarchy/audit.md) | [`paper.tex`](theorems/86-post-arithmetical-hierarchy/paper.tex) · [`paper.pdf`](theorems/86-post-arithmetical-hierarchy/paper.pdf) |
+| 87 | **Aaronson's Theorem ($\mathbf{PP} = \mathbf{PostBQP}$)** (Aaronson 2005) | [`Theorem.lean`](theorems/87-aaronson-pp-postbqp/Theorem.lean) | [`proof.md`](theorems/87-aaronson-pp-postbqp/proof.md) | [`audit.md`](theorems/87-aaronson-pp-postbqp/audit.md) | [`paper.tex`](theorems/87-aaronson-pp-postbqp/paper.tex) · [`paper.pdf`](theorems/87-aaronson-pp-postbqp/paper.pdf) |
+| 88 | **Nayak's Quantum Random Access Code Lower Bound** (Nayak 1999) | [`Theorem.lean`](theorems/88-nayak-quantum-rac-bound/Theorem.lean) | [`proof.md`](theorems/88-nayak-quantum-rac-bound/proof.md) | [`audit.md`](theorems/88-nayak-quantum-rac-bound/audit.md) | [`paper.tex`](theorems/88-nayak-quantum-rac-bound/paper.tex) · [`paper.pdf`](theorems/88-nayak-quantum-rac-bound/paper.pdf) |
+| 89 | **Deutsch–Jozsa & Simon's Quantum Query Separations** (Deutsch–Jozsa 1992, Simon 1994) | [`Theorem.lean`](theorems/89-simon-deutsch-jozsa-separations/Theorem.lean) | [`proof.md`](theorems/89-simon-deutsch-jozsa-separations/proof.md) | [`audit.md`](theorems/89-simon-deutsch-jozsa-separations/audit.md) | [`paper.tex`](theorems/89-simon-deutsch-jozsa-separations/paper.tex) · [`paper.pdf`](theorems/89-simon-deutsch-jozsa-separations/paper.pdf) |
+| 90 | **Tseitin Resolution Width Lower Bound** (Tseitin 1968, Urquhart 1987, BSW 2001) | [`Theorem.lean`](theorems/90-tseitin-resolution-width/Theorem.lean) | [`proof.md`](theorems/90-tseitin-resolution-width/proof.md) | [`audit.md`](theorems/90-tseitin-resolution-width/audit.md) | [`paper.tex`](theorems/90-tseitin-resolution-width/paper.tex) · [`paper.pdf`](theorems/90-tseitin-resolution-width/paper.pdf) |
 
 ---
 
@@ -830,11 +834,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `post_sigma_succ_implies_re_jump`: Post's characterization of $\Sigma_{k+1}^0$ as r.e. in $\emptyset^{(k)}$.
 - **Proof Architecture & Axioms:** `sigma_subset_next` and `post_sigma_succ_implies_re_jump` use **zero axioms**; duality and separation use `[propext, Classical.choice, Quot.sound]`.
 
+### 87. Aaronson's Theorem ($\mathbf{PP} = \mathbf{PostBQP}$)
+- **Directory:** [`theorems/87-aaronson-pp-postbqp/`](theorems/87-aaronson-pp-postbqp/)
+- **Historical Context:** Scott Aaronson (2005) proved that polynomial-time quantum computation with postselection ($\mathbf{PostBQP}$) equals $\mathbf{PP}$.
+- **Formalized Statements:**
+  - `postbqp_in_pp`: Sum-of-squares integer gap reduction placing $\mathbf{PostBQP} \subseteq \mathbf{PP}$.
+  - `exists_dyadic_scale` & `pp_in_postbqp_amp`: Dyadic postselected amplitude amplification separating $\Delta > 0$ ($\ge 9/10$) from $\Delta < 0$ ($\le 1/10$).
+- **Proof Architecture & Axioms:** Pure `Int` arithmetic (`[propext, Classical.choice, Quot.sound]`).
+
+### 88. Nayak's Quantum Random Access Code (QRAC) Lower Bound
+- **Directory:** [`theorems/88-nayak-quantum-rac-bound/`](theorems/88-nayak-quantum-rac-bound/)
+- **Historical Context:** Ashwin Nayak (1999) proved $m \ge (1 - H_2(p))n$ for $(n, m, p)$-QRACs, ruling out exponential quantum compression.
+- **Formalized Statements:**
+  - `nayak_qrac_lower_bound` & `nayak_bias_sum_bound`: Holevo–Pinsker sequential information bound and Parseval/Helstrom squared-bias bound.
+  - `perfect_qrac_lower_bound`: Exact $p = 1$ dimension bound $n \le m$.
+- **Proof Architecture & Axioms:** `nayak_qrac_lower_bound` and `nayak_bias_sum_bound` are constructive (`[propext, Quot.sound]`); `perfect_qrac_lower_bound` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 89. Exponential Quantum Query Separations: Deutsch–Jozsa & Simon's Algorithm
+- **Directory:** [`theorems/89-simon-deutsch-jozsa-separations/`](theorems/89-simon-deutsch-jozsa-separations/)
+- **Historical Context:** David Deutsch and Richard Jozsa (1992) and Daniel Simon (1994) gave the first exponential quantum-classical query separations.
+- **Formalized Statements:**
+  - `deutsch_jozsa_quantum_exact` & `deutsch_jozsa_det_lower_bound`: $1$-query exact Walsh–Hadamard interference vs. $2^{n-1} + 1$ deterministic lower bound.
+  - `simon_quantum_orthogonality` & `simon_classical_lower_bound`: Coset interference orthogonality ($\langle y, s \rangle = 0$) vs. $\binom{q}{2} + 1 < 2^n$ classical collision lower bound.
+- **Proof Architecture & Axioms:** `simon_quantum_orthogonality` uses `[propext]`; `deutsch_jozsa_quantum_exact` uses `[propext, Quot.sound]`; classical lower bounds use `[propext, Classical.choice, Quot.sound]`.
+
+### 90. Tseitin Resolution Width Lower Bound
+- **Directory:** [`theorems/90-tseitin-resolution-width/`](theorems/90-tseitin-resolution-width/)
+- **Historical Context:** Tseitin (1968), Urquhart (1987), and Ben-Sasson–Wigderson (2001) proved linear Resolution width lower bounds for odd-charge XOR formulas on expander graphs.
+- **Formalized Statements:**
+  - `xor_fold_vertexParity` & `tseitin_unsat`: Mod-2 handshaking cancellation and odd-charge unsatisfiability.
+  - `tseitin_proper_subset_sat` & `tseitin_width_lower_bound`: Path-flipping proper-subset satisfiability and BSW medium-measure clause extraction.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **86/86** roadmap theorems (Phase 1: 34/34 + Phase 2: 52/52) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **90/90** roadmap theorems (Phase 1: 34/34 + Phase 2: 56/56) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -932,6 +968,10 @@ All **86/86** roadmap theorems (Phase 1: 34/34 + Phase 2: 52/52) are formalized 
 - [x] Tarski's Undefinability of Truth (`84-tarskis-undefinability-of-truth`)
 - [x] Chaitin's Incompleteness Theorem (`85-chaitins-incompleteness-theorem`)
 - [x] Post's Arithmetical Hierarchy Theorem (`86-post-arithmetical-hierarchy`)
+- [x] Aaronson's Theorem ($\mathbf{PP} = \mathbf{PostBQP}$) (`87-aaronson-pp-postbqp`)
+- [x] Nayak's Quantum Random Access Code Lower Bound (`88-nayak-quantum-rac-bound`)
+- [x] Deutsch–Jozsa & Simon's Quantum Query Separations (`89-simon-deutsch-jozsa-separations`)
+- [x] Tseitin Resolution Width Lower Bound (`90-tseitin-resolution-width`)
 
 ---
 

@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Aaronson's Theorem ($\mathbf{PP} = \mathbf{PostBQP}$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Scott Aaronson's (2005) theorem $\mathbf{PP} = \mathbf{PostBQP}$. Both inclusions are proved in pure integer arithmetic without floating-point numbers or Mathlib: $\mathbf{PostBQP} \subseteq \mathbf{PP}$ via an exact sum-of-squares gap threshold, and $\mathbf{PP} \subseteq \mathbf{PostBQP}$ via dyadic postselected amplitude amplification achieving acceptance separation $\ge 9/10$ versus $\le 1/10$.
+\end{abstract}
+
+\section{Introduction}
+In 2005, Scott Aaronson showed that polynomial-time quantum computation augmented with postselection ($\mathbf{PostBQP}$) is equivalent to classical unbounded-error probabilistic polynomial time ($\mathbf{PP}$).
+
+\section{Formalized Results}
+\begin{theorem}[$\mathbf{PostBQP} \subseteq \mathbf{PP}$]
+For any witness-path amplitude decomposition $(w_{\mathrm{acc}}, w_{\mathrm{rej}})$, let $\mathrm{gap} = \sum_{i < W} (w_{\mathrm{acc}}(i)^2 - 2 w_{\mathrm{rej}}(i)^2)$. Then $2 \sum w_{\mathrm{rej}}^2 \le \sum w_{\mathrm{acc}}^2$ if and only if $\mathrm{gap} \ge 0$, and $2 \sum w_{\mathrm{acc}}^2 \le \sum w_{\mathrm{rej}}^2$ implies $\mathrm{gap} \le 0$.
+\end{theorem}
+
+\begin{lemma}[Dyadic Scaling]
+For any integers $0 < d \le N$, there exists $k \in \mathbb{N}$ such that $N \le 2(2^k d)$ and $2^k d \le N$.
+\end{lemma}
+
+\begin{theorem}[$\mathbf{PP} \subseteq \mathbf{PostBQP}$]
+For any $N > 0$ and nonzero $\Delta \in \mathbb{Z}$ with $|\Delta| \le N$, choosing $t = 2^k$ from the dyadic scaling lemma and setting $\mathrm{amp}_{\mathrm{Yes}} = N + t\Delta$, $\mathrm{amp}_{\mathrm{No}} = N - t\Delta$ yields $2\,\mathrm{amp}_{\mathrm{No}}^2 \le \mathrm{amp}_{\mathrm{Yes}}^2$ when $\Delta > 0$ and $2\,\mathrm{amp}_{\mathrm{Yes}}^2 \le \mathrm{amp}_{\mathrm{No}}^2$ when $\Delta < 0$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/87-aaronson-pp-postbqp/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

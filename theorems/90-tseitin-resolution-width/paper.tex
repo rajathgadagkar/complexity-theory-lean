@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Tseitin Resolution Width Lower Bound:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Tseitin Resolution width lower bound (Tseitin 1968, Urquhart 1987, Ben-Sasson--Wigderson 2001), proving odd-charge unsatisfiability, connected proper-subset satisfiability via path flipping, and the BSW medium-measure clause extraction theorem.
+\end{abstract}
+
+\section{Unsatisfiability and Proper-Subset Satisfiability}
+\begin{theorem}[Tseitin Unsatisfiability]
+For any graph $G = (V, E)$ with odd total vertex charge $\bigoplus_{w \in V} \chi(w) = 1$, no edge assignment $x : E \to \{0,1\}$ satisfies all vertex parity equations.
+\end{theorem}
+
+\begin{lemma}[Proper-Subset Satisfiability]
+If $G$ is connected and $S \subsetneq V$ is a proper subset, there exists an edge assignment $x$ satisfying every vertex parity equation in $S$.
+\end{lemma}
+
+\section{BSW Width Lower Bound}
+\begin{theorem}[Tseitin Width Lower Bound]
+For any connected Tseitin graph $G$ with $|V| \ge 3$, every Resolution refutation $P$ of $G$ contains a clause $C^*$ with $|V|/3 < \mu(C^*) \le 2\lfloor |V|/3 \rfloor$ and $w(C^*) \le w(P)$, forcing $w(P)$ to be at least the edge-cut expansion of $G$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/90-tseitin-resolution-width/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

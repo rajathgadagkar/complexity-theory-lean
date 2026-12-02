@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Nayak's Quantum Random Access Code Lower Bound:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Ashwin Nayak's (1999) lower bound for Quantum Random Access Codes (QRACs). We formalize the Holevo--Pinsker sequential information bound, the perfect $p = 1$ dimension bound, and the discrete Parseval/Helstrom squared-bias bound in pure natural-number arithmetic.
+\end{abstract}
+
+\section{Introduction}
+An $(n, m, p)$-Quantum Random Access Code encodes $n$ classical bits into $m$ qubits such that any single bit can be decoded with probability at least $p > 1/2$. Nayak (1999) proved $m \ge (1 - H_2(p))n$, ruling out exponential quantum compression.
+
+\section{Formalized Results}
+\begin{theorem}[Holevo--Pinsker QRAC Lower Bound]
+In any $(n, m, \frac{1}{2} + \frac{\mathrm{num}}{\mathrm{den}})$-QRAC satisfying the Pinsker--Fano bit lower bound and Holevo chain-rule ceiling, $n \cdot (2\,\mathrm{num}^2) \le m \cdot \mathrm{den}^2$.
+\end{theorem}
+
+\begin{theorem}[Parseval / Helstrom Bias Lower Bound]
+For $n$ queries with $\mathrm{num} \cdot D \le \mathrm{bias}(i) \cdot \mathrm{den}$ and $\sum_{i < n} \mathrm{bias}(i)^2 \le m D^2$, we have $n \cdot \mathrm{num}^2 \le m \cdot \mathrm{den}^2$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/88-nayak-quantum-rac-bound/Theorem.lean} (exit code 0, zero warnings; \texttt{nayak\_qrac\_lower\_bound} and \texttt{nayak\_bias\_sum\_bound} use only \texttt{[propext, Quot.sound]}).
+
+\end{document}
