@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Kannan's Theorem and Meyer's Theorem in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize Meyer's Theorem ($\mathbf{EXP} \subseteq \mathbf{P/poly} \implies \mathbf{EXP} = \mathbf{\Sigma_2^p}$) and Kannan's Theorem ($\forall k,\, \mathbf{\Sigma_2^p} \not\subseteq \mathbf{SIZE}(n^k)$) in pure Lean 4, including the constructive local-consistency characterization of deterministic computation tableaux and the existence and uniqueness of the lexicographically first hard truth table.
+\end{abstract}
+
+\section{Historical Background}
+Albert Meyer (1980, in Karp--Lipton) showed that polynomial-size circuits for $\mathbf{EXP}$ collapse $\mathbf{EXP}$ into $\mathbf{\Sigma_2^p}$ by existentially guessing a circuit for the deterministic computation tableau and universally checking local transitions. Two years later, Ravi Kannan (1982) combined Shannon counting with Karp--Lipton's collapse to prove the first fixed-polynomial circuit lower bound inside $\mathbf{\Sigma_2^p}$.
+
+\section{Main Theorems}
+\begin{theorem}[Meyer, 1980]
+If $\mathbf{EXP} \subseteq \mathbf{P/poly}$, then $\mathbf{EXP} = \mathbf{\Sigma_2^p}$.
+\end{theorem}
+\begin{proof}
+For any local deterministic machine $M$, a tableau function $D(t, i)$ satisfies $D(0, \cdot) = \mathrm{init}$ and every local 3-cell transition constraint for $t < T$ if and only if $D$ equals the true computation history $\mathrm{iterStep}(M, \mathrm{init})$. Under $\mathbf{EXP} \subseteq \mathbf{P/poly}$, the tableau belongs to a polynomial-size circuit class $\mathcal{C}$, placing every $L \in \mathbf{EXP}$ in $\mathbf{\Sigma_2^p}$.
+\end{proof}
+
+\begin{theorem}[Kannan, 1982]
+For every $k \in \mathbb{N}$, there exists a language $L \in \mathbf{\Sigma_2^p} \setminus \mathbf{SIZE}(n^k)$.
+\end{theorem}
+\begin{proof}
+If $\mathbf{NP} \not\subseteq \mathbf{P/poly}$, then some $L \in \mathbf{NP} \subseteq \mathbf{\Sigma_2^p}$ lies outside $\mathbf{SIZE}(n^k)$. Otherwise $\mathbf{NP} \subseteq \mathbf{P/poly}$, so Karp--Lipton collapses $\mathbf{\Sigma_4^p} \subseteq \mathbf{\Sigma_2^p}$, and the language defined by the unique lexicographically first truth table on $m(n) = \lceil (k+2)\log_2 n \rceil$ bits with no $n^k$-size circuit lies in $\mathbf{\Sigma_4^p} \setminus \mathbf{SIZE}(n^k) \subseteq \mathbf{\Sigma_2^p} \setminus \mathbf{SIZE}(n^k)$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

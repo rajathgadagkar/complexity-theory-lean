@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Randomized Communication Complexity: Equality and Newman's Theorem in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize two foundational results in randomized communication complexity in pure Lean 4: (1) the $1$-bit (and $k$-bit amplified) public-coin protocol for Equality $\mathrm{EQ}_n$ with exact error $1/2$ (resp.\ $2^{-k}$), and (2) Newman's Theorem (1991), proving via an exact integer Chernoff bound that any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ can be simulated by sampling from a fixed table of $6n + 3$ strings ($O(\log n)$ private coins) with error $< 1/3$ on every input.
+\end{abstract}
+
+\section{Historical Background}
+Public-coin inner-product hashing reduces the communication complexity of $\mathrm{EQ}_n$ from $n$ deterministic bits to $O(1)$ randomized bits. Ilan Newman (1991) proved that public randomness can always be converted to private randomness at a cost of only $O(\log n)$ extra bits of communication.
+
+\section{Main Theorems}
+\begin{theorem}[Public-Coin Equality]
+For $x, y \in \mathbb{F}_2^n$, the 1-bit public-coin protocol checking $\langle r, x \rangle = \langle r, y \rangle$ accepts with probability $1$ if $x = y$ and probability $1/2$ if $x \neq y$. Repeating $k$ times achieves error $2^{-k}$ using $k$ bits.
+\end{theorem}
+
+\begin{theorem}[Newman, 1991]
+Let $\Omega$ be a finite nonempty public-coin space, and let $\mathrm{err} : (\{0, 1\}^n \times \{0, 1\}^n) \times \Omega \to \{0, 1\}$ satisfy $\Pr_{r \sim \Omega}[\mathrm{err}((x, y), r) = 1] \le 1/12$ for all $x, y \in \{0, 1\}^n$. Then there exists a list $T$ of $6n + 3$ strings from $\Omega$ such that for every $x, y \in \{0, 1\}^n$,
+\[
+  \Pr_{r \sim T}\bigl[\mathrm{err}((x, y), r) = 1\bigr] \;<\; \frac{1}{3}.
+\]
+\end{theorem}
+\begin{proof}
+Assign integer weight $4^{\#\mathrm{err}(T)}$ to each $T \in \Omega^{3m}$. By induction on $t$, $\sum_{T \in \Omega^{3m}} 4^{\#\mathrm{err}(T)} = (|\Omega| + 3|\mathrm{Bad}|)^{3m} \le (\frac{5}{4}|\Omega|)^{3m} = (\frac{125}{64})^m |\Omega|^{3m}$. By Markov's inequality, tuples with $\ge m$ errors occupy at most $(\frac{125}{256})^m < 2^{-m}$ of $\Omega^{3m}$. Taking $m = 2n + 1$ and union-bounding over all $2^{2n}$ pairs $(x, y)$ yields a good table $T$ of size $3m = 6n + 3$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

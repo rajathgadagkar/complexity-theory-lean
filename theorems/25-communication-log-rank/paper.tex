@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Deterministic Communication Complexity: The Log-Rank Lower Bound in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Mehlhorn--Schmidt Log-Rank Lower Bound (1982) in pure Lean 4 over an arbitrary field $F$: every deterministic protocol $P$ computing $f : X \times Y \to \{0, 1\}$ yields a rank-$\mathrm{oneLeaves}(P)$ factorization of the communication matrix $M_f$, forcing $\mathrm{rank}_F(M_f) \le 2^{\mathrm{depth}(P)}$. Via Gaussian-elimination induction we prove $\mathrm{rank}_F(I_N) = N$ over every field $F$ and deduce $D(\mathrm{EQ}_n) \ge n$.
+\end{abstract}
+
+\section{Historical Background}
+Kurt Mehlhorn and Erik Schmidt (1982) established the rank lower bound $D(f) \ge \lceil \log_2 \mathrm{rank}_F(M_f) \rceil$, launching the algebraic theory of communication complexity and motivating Lov\'asz and Saks's (1988) Log-Rank Conjecture.
+
+\section{Main Theorems}
+\begin{theorem}[Mehlhorn--Schmidt, 1982]
+Over any field $F$, for every deterministic protocol $P$ computing $f : X \times Y \to \{0, 1\}$, the communication matrix $M_f$ admits a rank-$\mathrm{oneLeaves}(P)$ factorization. Consequently, if $\mathrm{rank}_F(M_f) \ge R$, then $R \le 2^{\mathrm{depth}(P)}$.
+\end{theorem}
+\begin{proof}
+By structural induction on $P$. A $0$-leaf has rank $0$ and a $1$-leaf has rank $1$; an Alice (resp.\ Bob) internal node concatenates the factorizations of its two subtrees while gating Alice's rows (resp.\ Bob's columns) by the transmitted bit. Since $\mathrm{oneLeaves}(P) \le \mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$, $R \le 2^{\mathrm{depth}(P)}$.
+\end{proof}
+
+\begin{theorem}[Full Rank of $I_N$ and $D(\mathrm{EQ}_n) \ge n$]
+Over any field $F$, the $N \times N$ identity matrix $I_N$ has no factorization of rank $r < N$. Instantiating with $F = \mathbb{F}_2$ and $N = 2^n$ yields $D(\mathrm{EQ}_n) \ge n$.
+\end{theorem}
+\begin{proof}
+By induction on $N$: if $I_{N+1} = U V^T$ with $r + 1 < N + 1$, pick $k_0$ with $U_{0, k_0} \neq 0$ and eliminate column $k_0$ via the Schur complement $\tilde{U}_{i, k} = U_{i+1, k} - (U_{i+1, k_0} / U_{0, k_0}) U_{0, k}$, producing a rank-$r$ factorization of $I_N$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

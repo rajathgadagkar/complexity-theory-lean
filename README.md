@@ -28,6 +28,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 20 | **Barrington's Theorem (Width-5 Branching Programs = $\mathbf{NC}^1$)** (Barrington 1989) | [`Theorem.lean`](theorems/20-barringtons-theorem/Theorem.lean) | [`proof.md`](theorems/20-barringtons-theorem/proof.md) | [`audit.md`](theorems/20-barringtons-theorem/audit.md) | [`paper.tex`](theorems/20-barringtons-theorem/paper.tex) · [`paper.pdf`](theorems/20-barringtons-theorem/paper.pdf) |
 | 21 | **Random Self-Reducibility of the Permanent** (Lipton 1991) | [`Theorem.lean`](theorems/21-permanent-random-self-reducibility/Theorem.lean) | [`proof.md`](theorems/21-permanent-random-self-reducibility/proof.md) | [`audit.md`](theorems/21-permanent-random-self-reducibility/audit.md) | [`paper.tex`](theorems/21-permanent-random-self-reducibility/paper.tex) · [`paper.pdf`](theorems/21-permanent-random-self-reducibility/paper.pdf) |
 | 22 | **Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/22-full-karp-lipton/Theorem.lean) | [`proof.md`](theorems/22-full-karp-lipton/proof.md) | [`audit.md`](theorems/22-full-karp-lipton/audit.md) | [`paper.tex`](theorems/22-full-karp-lipton/paper.tex) · [`paper.pdf`](theorems/22-full-karp-lipton/paper.pdf) |
+| 23 | **Kannan's Theorem & Meyer's Theorem** (Meyer 1980, Kannan 1982) | [`Theorem.lean`](theorems/23-kannan-and-meyer-theorems/Theorem.lean) | [`proof.md`](theorems/23-kannan-and-meyer-theorems/proof.md) | [`audit.md`](theorems/23-kannan-and-meyer-theorems/audit.md) | [`paper.tex`](theorems/23-kannan-and-meyer-theorems/paper.tex) · [`paper.pdf`](theorems/23-kannan-and-meyer-theorems/paper.pdf) |
+| 24 | **Mahaney's Theorem (Sparse $\mathbf{NP}$-Hard Sets $\implies \mathbf{P} = \mathbf{NP}$)** (Mahaney 1982) | [`Theorem.lean`](theorems/24-mahaneys-theorem/Theorem.lean) | [`proof.md`](theorems/24-mahaneys-theorem/proof.md) | [`audit.md`](theorems/24-mahaneys-theorem/audit.md) | [`paper.tex`](theorems/24-mahaneys-theorem/paper.tex) · [`paper.pdf`](theorems/24-mahaneys-theorem/paper.pdf) |
+| 25 | **Deterministic Communication Complexity: Log-Rank Lower Bound** (Mehlhorn–Schmidt 1982) | [`Theorem.lean`](theorems/25-communication-log-rank/Theorem.lean) | [`proof.md`](theorems/25-communication-log-rank/proof.md) | [`audit.md`](theorems/25-communication-log-rank/audit.md) | [`paper.tex`](theorems/25-communication-log-rank/paper.tex) · [`paper.pdf`](theorems/25-communication-log-rank/paper.pdf) |
+| 26 | **Randomized Communication Complexity: Equality & Newman's Theorem** (Yao 1979, Newman 1991) | [`Theorem.lean`](theorems/26-randomized-comm-newman/Theorem.lean) | [`proof.md`](theorems/26-randomized-comm-newman/proof.md) | [`audit.md`](theorems/26-randomized-comm-newman/audit.md) | [`paper.tex`](theorems/26-randomized-comm-newman/paper.tex) · [`paper.pdf`](theorems/26-randomized-comm-newman/paper.pdf) |
 
 ---
 
@@ -235,6 +239,40 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `ph_collapse_of_pi2_subset_sigma2` & `karp_lipton_theorem`: $\mathbf{\Pi_2^p} \subseteq \mathbf{\Sigma_2^p}$ collapses $\mathbf{\Sigma_k^p} = \mathbf{\Pi_k^p} = \mathbf{\Sigma_2^p}$ for all $k \ge 2$, yielding $\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$.
 - **Proof Architecture & Axioms:** `Formula.eval_subst` uses `[propext]`; `searchSAT_complete` and `karp_lipton_quantifier_swap` use only `[propext, Quot.sound]` (zero `Classical.choice`); `karp_lipton_theorem` uses `[propext, Classical.choice, Quot.sound]`.
 
+### 23. Kannan's Theorem & Meyer's Theorem
+- **Directory:** [`theorems/23-kannan-and-meyer-theorems/`](theorems/23-kannan-and-meyer-theorems/)
+- **Historical Context:** Albert Meyer (1980, in Karp–Lipton) proved $\mathbf{EXP} \subseteq \mathbf{P/poly} \implies \mathbf{EXP} = \mathbf{\Sigma_2^p}$ via local transition consistency of computation tableaux; Ravi Kannan (1982) proved $\forall k,\; \mathbf{\Sigma_2^p} \not\subseteq \mathbf{SIZE}(n^k)$ via a Karp–Lipton case split and the lexicographically first hard truth table.
+- **Formalized Statements:**
+  - `locallyConsistent_iff_eq_iterStep` & `tableau_circuit_iff_accepts`: Local 3-cell consistency uniquely characterizes a deterministic computation history.
+  - `meyers_theorem`: $\mathbf{EXP} \subseteq \mathbf{P/poly} \implies \mathbf{EXP} = \mathbf{\Sigma_2^p}$.
+  - `lexFirstHard_exists_unique` & `kannans_theorem`: Unique lexicographically smallest hard truth table and $\forall k,\; \exists L \in \mathbf{\Sigma_2^p} \setminus \mathbf{SIZE}(n^k)$.
+- **Proof Architecture & Axioms:** `locallyConsistent_iff_eq_iterStep`, `tableau_circuit_iff_accepts`, and `meyers_theorem` use only `[propext, Quot.sound]` (zero `Classical.choice`); `lexFirstHard_exists_unique` and `kannans_theorem` use `[propext, Classical.choice, Quot.sound]`.
+
+### 24. Mahaney's Theorem (Sparse $\mathbf{NP}$-Hard Sets Imply $\mathbf{P} = \mathbf{NP}$)
+- **Directory:** [`theorems/24-mahaneys-theorem/`](theorems/24-mahaneys-theorem/)
+- **Historical Context:** In 1982, Stephen R. Mahaney resolved the Berman–Hartmanis conjecture for sparse sets: if any sparse set is $\mathbf{NP}$-hard under polynomial-time many-one reductions ($\le_m^p$), then $\mathbf{P} = \mathbf{NP}$.
+- **Formalized Statements:**
+  - `exists_max_witness` & `pruneOne_spec`: Largest-witness characterization and exact soundness of collision-or-sparsity interval pruning without querying $S$.
+  - `mahaney_search_correct` & `mahaneys_theorem`: $n$ rounds of `pruneToK ∘ splitAll` isolate the maximal witness into $\le K$ singletons in deterministic polynomial time, yielding $\mathbf{P} = \mathbf{NP}$.
+- **Proof Architecture & Axioms:** Concrete interval-pruning algorithm (`mahaneySearch`) over half-open `Nat` intervals `[lo, hi)`. Axioms: `[propext, Classical.choice, Quot.sound]` (`exists_max_witness` uses `[propext, Quot.sound]`).
+
+### 25. Deterministic Communication Complexity: The Log-Rank Lower Bound
+- **Directory:** [`theorems/25-communication-log-rank/`](theorems/25-communication-log-rank/)
+- **Historical Context:** Kurt Mehlhorn and Erik M. Schmidt (1982) proved $D(f) \ge \lceil \log_2 \mathrm{rank}_F(M_f) \rceil$ over every field $F$, launching algebraic communication complexity and inspiring the Log-Rank Conjecture (Lovász–Saks 1988).
+- **Formalized Statements:**
+  - `protocol_hasRankLe_oneLeaves` & `log_rank_lower_bound`: Every deterministic protocol $P$ induces a rank-$\mathrm{oneLeaves}(P)$ factorization of $M_f$, forcing $R \le 2^{\mathrm{depth}(P)}$.
+  - `identity_not_rank_lt` & `eq_log_rank_lower_bound`: Gaussian-elimination Schur-complement proof that $\mathrm{rank}_F(I_N) = N$ over any field $F$, giving $D(\mathrm{EQ}_n) \ge n$ via $\mathbb{F}_2$.
+- **Proof Architecture & Axioms:** `protocol_hasRankLe_oneLeaves` uses only `[propext, Quot.sound]` (zero `Classical.choice`); `log_rank_lower_bound`, `identity_not_rank_lt`, and `eq_log_rank_lower_bound` use `[propext, Classical.choice, Quot.sound]`.
+
+### 26. Randomized Communication Complexity: Equality & Newman's Theorem
+- **Directory:** [`theorems/26-randomized-comm-newman/`](theorems/26-randomized-comm-newman/)
+- **Historical Context:** Public-coin inner-product hashing reduces Equality $\mathrm{EQ}_n$ from $n$ deterministic bits to $O(1)$ randomized bits; Ilan Newman (1991) proved that public coins can always be converted to private coins at an additive cost of only $O(\log n)$ communication bits.
+- **Formalized Statements:**
+  - `eq_pub_completeness`, `eq_pub_soundness`, & `eq_pub_amplified`: 1-bit public-coin $\mathrm{EQ}_n$ has error $0$ on equal inputs and exact error $1/2$ on unequal inputs ($2^{-k}$ with $k$ bits).
+  - `sum_weight_allTuples` & `chernoff_one_twelfth`: Exact integer MGF identity and pure-`Nat` exponential Chernoff bound using weight $4^{\#\mathrm{errors}}$ and $2 \cdot 125 < 256$.
+  - `newmans_theorem` & `newmans_theorem_nbit`: Any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ reduces to a fixed table $T$ of $6n + 3$ strings ($O(\log n)$ private random bits) with error $< 1/3$ on every input.
+- **Proof Architecture & Axioms:** Pure `Nat` probabilistic method with zero real analysis or floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`eq_pub_completeness` and `sum_weight_allTuples` use `[propext, Quot.sound]`).
+
 ---
 
 ## Formalization Roadmap
@@ -253,14 +291,14 @@ Theorems are formalized incrementally, one self-contained module at a time:
 - [ ] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete)
 - [ ] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion
 - [x] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles) (`14-baker-gill-solovay-oracles`)
-- [ ] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$)
+- [x] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$) (`24-mahaneys-theorem`)
 - [x] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets (`16-p-poly-eq-p-sparse`)
 
 ### Circuit Complexity & Non-Uniformity
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
 - [x] Weak Karp–Lipton Theorem ($\mathrm{SAT} \in \mathbf{P/poly}$ decision-to-search & lexicographic minimality) (`12-weak-karp-lipton`)
 - [x] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`22-full-karp-lipton`)
-- [ ] Kannan's Theorem & Meyer's Theorem
+- [x] Kannan's Theorem & Meyer's Theorem (`23-kannan-and-meyer-theorems`)
 - [ ] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$
 - [x] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound (`15-parity-depth2-khrapchenko`)
 - [x] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$) (`20-barringtons-theorem`)
@@ -278,8 +316,8 @@ Theorems are formalized incrementally, one self-contained module at a time:
 
 ### Average-Case & Communication Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
-- [ ] Deterministic Communication Complexity: Log-Rank Lower Bound
-- [ ] Randomized Communication Complexity: Equality (Public vs. Private Coins) & Newman's Theorem
+- [x] Deterministic Communication Complexity: Log-Rank Lower Bound (`25-communication-log-rank`)
+- [x] Randomized Communication Complexity: Equality (Public vs. Private Coins) & Newman's Theorem (`26-randomized-comm-newman`)
 - [x] Karchmer–Wigderson Games (Circuit Depth Equals Communication) (`13-karchmer-wigderson-games`)
 - [ ] Average-Case Basics: Levin's Definition of Average Polynomial Time
 - [ ] Distributional Problems and Reductions: $\mathbf{DistNP}$ and Domination

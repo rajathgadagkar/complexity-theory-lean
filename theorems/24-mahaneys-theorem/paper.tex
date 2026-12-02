@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Mahaney's Theorem: Sparse $\mathbf{NP}$-Hard Sets Imply $\mathbf{P} = \mathbf{NP}$ in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize Stephen Mahaney's Theorem (1982) in pure Lean 4 via the deterministic interval-pruning algorithm over $\mathrm{LEFT\text{-}SAT}$: if a sparse language $S$ is $\mathbf{NP}$-hard under polynomial-time many-one reductions, then $\mathbf{P} = \mathbf{NP}$.
+\end{abstract}
+
+\section{Historical Background}
+Stephen R. Mahaney (1982) settled a central case of the Berman--Hartmanis isomorphism conjecture by proving that no sparse set can be $\mathbf{NP}$-hard under $\le_m^p$ unless $\mathbf{P} = \mathbf{NP}$. The modern proof maintains at most $K$ candidate intervals for the lexicographically largest satisfying assignment, pruning whenever two left endpoints collide under the reduction or when $K+1$ distinct images exceed the sparsity bound.
+
+\section{Main Theorem}
+\begin{theorem}[Mahaney, 1982]
+Let $P : \mathbb{N} \to \mathrm{Bool}$ and let $g : \mathbb{N} \to \alpha$ reduce $\mathrm{HasWitnessFrom}(P, \cdot, 2^n)$ into a finite set $S_{\mathrm{fin}}$ of size at most $K$. Then $n$ rounds of deterministic interval splitting and collision-or-sparsity pruning produce at most $K$ singleton intervals containing the maximal witness $w_{\max}$ whenever one exists, without ever querying $S_{\mathrm{fin}}$. Consequently, if a sparse set is $\mathbf{NP}$-hard under $\le_m^p$, then $\mathbf{P} = \mathbf{NP}$.
+\end{theorem}
+\begin{proof}
+Whenever more than $K$ disjoint sorted intervals remain, inspect the first $K+1$ left endpoints $a_0 < \dots < a_K$. If $g(a_i) = g(a_j)$ for some $i < j$, then $w_{\max}$ cannot lie in $[a_i, a_j)$ (which would give $a_i \le w_{\max} < a_j$), so interval $i$ is discarded. If all $K+1$ images are distinct, $|S_{\mathrm{fin}}| \le K$ and downward closure force $w_{\max} < a_K$, so all intervals from index $K$ onward are discarded. After $n$ halving rounds, every surviving interval has width $1$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}
