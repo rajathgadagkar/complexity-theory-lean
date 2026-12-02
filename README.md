@@ -88,6 +88,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 80 | **Immerman–Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)** (Immerman 1982/1986, Vardi 1982) | [`Theorem.lean`](theorems/80-immerman-vardi-p-lfp/Theorem.lean) | [`proof.md`](theorems/80-immerman-vardi-p-lfp/proof.md) | [`audit.md`](theorems/80-immerman-vardi-p-lfp/audit.md) | [`paper.tex`](theorems/80-immerman-vardi-p-lfp/paper.tex) · [`paper.pdf`](theorems/80-immerman-vardi-p-lfp/paper.pdf) |
 | 81 | **Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch** (Alon–Matias–Szegedy 1996/1999) | [`Theorem.lean`](theorems/81-ams-f2-streaming-sketch/Theorem.lean) | [`proof.md`](theorems/81-ams-f2-streaming-sketch/proof.md) | [`audit.md`](theorems/81-ams-f2-streaming-sketch/audit.md) | [`paper.tex`](theorems/81-ams-f2-streaming-sketch/paper.tex) · [`paper.pdf`](theorems/81-ams-f2-streaming-sketch/paper.pdf) |
 | 82 | **VSBR Algebraic Circuit Depth Reduction** (Valiant–Skyum–Berkowitz–Rackoff 1983) | [`Theorem.lean`](theorems/82-vsbr-depth-reduction/Theorem.lean) | [`proof.md`](theorems/82-vsbr-depth-reduction/proof.md) | [`audit.md`](theorems/82-vsbr-depth-reduction/audit.md) | [`paper.tex`](theorems/82-vsbr-depth-reduction/paper.tex) · [`paper.pdf`](theorems/82-vsbr-depth-reduction/paper.pdf) |
+| 83 | **Gödel's First Incompleteness Theorem** (Gödel 1931, Rosser 1936) | [`Theorem.lean`](theorems/83-godels-first-incompleteness/Theorem.lean) | [`proof.md`](theorems/83-godels-first-incompleteness/proof.md) | [`audit.md`](theorems/83-godels-first-incompleteness/audit.md) | [`paper.tex`](theorems/83-godels-first-incompleteness/paper.tex) · [`paper.pdf`](theorems/83-godels-first-incompleteness/paper.pdf) |
+| 84 | **Tarski's Undefinability of Truth** (Tarski 1936) | [`Theorem.lean`](theorems/84-tarskis-undefinability-of-truth/Theorem.lean) | [`proof.md`](theorems/84-tarskis-undefinability-of-truth/proof.md) | [`audit.md`](theorems/84-tarskis-undefinability-of-truth/audit.md) | [`paper.tex`](theorems/84-tarskis-undefinability-of-truth/paper.tex) · [`paper.pdf`](theorems/84-tarskis-undefinability-of-truth/paper.pdf) |
+| 85 | **Chaitin's Incompleteness Theorem** (Chaitin 1971/1974) | [`Theorem.lean`](theorems/85-chaitins-incompleteness-theorem/Theorem.lean) | [`proof.md`](theorems/85-chaitins-incompleteness-theorem/proof.md) | [`audit.md`](theorems/85-chaitins-incompleteness-theorem/audit.md) | [`paper.tex`](theorems/85-chaitins-incompleteness-theorem/paper.tex) · [`paper.pdf`](theorems/85-chaitins-incompleteness-theorem/paper.pdf) |
+| 86 | **Post's Arithmetical Hierarchy Theorem** (Kleene 1943, Post 1948) | [`Theorem.lean`](theorems/86-post-arithmetical-hierarchy/Theorem.lean) | [`proof.md`](theorems/86-post-arithmetical-hierarchy/proof.md) | [`audit.md`](theorems/86-post-arithmetical-hierarchy/audit.md) | [`paper.tex`](theorems/86-post-arithmetical-hierarchy/paper.tex) · [`paper.pdf`](theorems/86-post-arithmetical-hierarchy/paper.pdf) |
 
 ---
 
@@ -794,11 +798,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `vsbr_depth_bound`: Recursive degree-halving depth bound $(\lfloor \log_2 d \rfloor + 1)(\lfloor \log_2 s \rfloor + 3)$.
 - **Proof Architecture & Axioms:** `vsbr_depth_bound` uses `[propext, Quot.sound]`; `vsbr_decomp_eq` uses `[propext, Classical.choice, Quot.sound]`.
 
+### 83. Gödel's First Incompleteness Theorem
+- **Directory:** [`theorems/83-godels-first-incompleteness/`](theorems/83-godels-first-incompleteness/)
+- **Historical Context:** Kurt Gödel (1931) proved that any consistent, recursively axiomatizable system capable of representing elementary arithmetic is incomplete, later strengthened by J. Barkley Rosser (1936) to require only simple consistency.
+- **Formalized Statements:**
+  - `diagonal_fixed_point`: Constructive Diagonal / Fixed-Point Lemma yielding $G$ with $\vdash G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)$.
+  - `godel_first_incompleteness` & `godel_rosser_incompleteness`: Semantic/$\omega$-consistent incompleteness and Rosser's pure-consistency incompleteness.
+- **Proof Architecture & Axioms:** **100% constructive**: `diagonal_fixed_point` and `godel_rosser_incompleteness` use **zero axioms**; `godel_first_incompleteness` uses `[propext]`.
+
+### 84. Tarski's Undefinability of Truth
+- **Directory:** [`theorems/84-tarskis-undefinability-of-truth/`](theorems/84-tarskis-undefinability-of-truth/)
+- **Historical Context:** Alfred Tarski (1936) proved that arithmetical truth cannot be defined within arithmetic itself, establishing the object-language / metalanguage hierarchy.
+- **Formalized Statements:**
+  - `diagonal_lemma` & `tarski_liar_contradiction`: Diagonal fixed point and Liar paradox refutation.
+  - `tarski_undefinability_of_truth` & `tarski_no_self_truth_extension`: No formula in a sufficiently expressive language satisfies Tarski's T-schema for all sentences.
+- **Proof Architecture & Axioms:** **100% constructive**: `diagonal_lemma` and `tarski_liar_contradiction` use **zero axioms**; undefinability theorems use `[propext]`.
+
+### 85. Chaitin's Incompleteness Theorem
+- **Directory:** [`theorems/85-chaitins-incompleteness-theorem/`](theorems/85-chaitins-incompleteness-theorem/)
+- **Historical Context:** Gregory Chaitin (1971/1974) gave an information-theoretic incompleteness theorem via Kolmogorov complexity: no consistent formal system can prove $K(x) > L$ beyond a constant ceiling $L = c_S + O(1)$.
+- **Formalized Statements:**
+  - `exists_incompressible_above`: Infinitely many strings have $K(x) \ge M$ for every $M$.
+  - `chaitin_incompleteness_theorem` & `chaitin_explicit_threshold`: Berry-paradox ceiling and explicit `2 * cS + 16` bound.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]`).
+
+### 86. Post's Arithmetical Hierarchy Theorem
+- **Directory:** [`theorems/86-post-arithmetical-hierarchy/`](theorems/86-post-arithmetical-hierarchy/)
+- **Historical Context:** Stephen Kleene (1943) and Emil Post (1948) classified arithmetical sets into $\Sigma_k^0$ and $\Pi_k^0$, proving the hierarchy is strict and characterizing $\Sigma_{k+1}^0$ via Turing jumps $\emptyset^{(k)}$.
+- **Formalized Statements:**
+  - `sigma_pi_duality`, `sigma_subset_next`, & `arithmetical_hierarchy_proper`: Quantifier duality and strict $\Sigma_k^0 \subsetneq \Sigma_{k+1}^0$ separation.
+  - `post_sigma_succ_implies_re_jump`: Post's characterization of $\Sigma_{k+1}^0$ as r.e. in $\emptyset^{(k)}$.
+- **Proof Architecture & Axioms:** `sigma_subset_next` and `post_sigma_succ_implies_re_jump` use **zero axioms**; duality and separation use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **82/82** roadmap theorems (Phase 1: 34/34 + Phase 2: 48/48) are formalized as self-contained, zero-dependency Lean 4 modules:
+All **86/86** roadmap theorems (Phase 1: 34/34 + Phase 2: 52/52) are formalized as self-contained, zero-dependency Lean 4 modules:
 
 ### Computability, Time, Space & Structural Complexity
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -892,6 +928,10 @@ All **82/82** roadmap theorems (Phase 1: 34/34 + Phase 2: 48/48) are formalized 
 - [x] Immerman–Vardi Theorem — $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ (`80-immerman-vardi-p-lfp`)
 - [x] Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch (`81-ams-f2-streaming-sketch`)
 - [x] VSBR Algebraic Circuit Depth Reduction (`82-vsbr-depth-reduction`)
+- [x] Gödel's First Incompleteness Theorem (`83-godels-first-incompleteness`)
+- [x] Tarski's Undefinability of Truth (`84-tarskis-undefinability-of-truth`)
+- [x] Chaitin's Incompleteness Theorem (`85-chaitins-incompleteness-theorem`)
+- [x] Post's Arithmetical Hierarchy Theorem (`86-post-arithmetical-hierarchy`)
 
 ---
 

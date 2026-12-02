@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Chaitin's Incompleteness Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Gregory Chaitin's Incompleteness Theorem (1971/1974), proving that no sound formal system can certify Kolmogorov complexity lower bounds beyond its own description length.
+\end{abstract}
+
+\section{Historical Context}
+Gregory J.~Chaitin (1971/1974) formalized Berry's paradox in algorithmic information theory to show that every sound formal system $S$ has a finite complexity threshold $L_0 = |S| + O(1)$ above which no statement ``$K(x) > L_0$'' is provable.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/85-chaitins-incompleteness-theorem/Theorem.lean} under \texttt{ComplexityTheory.ChaitinIncompleteness}.
+
+\begin{theorem}[Chaitin's Incompleteness Theorem (\texttt{chaitin\_incompleteness\_theorem})]
+For any sound formal system $S$ and threshold $L$ with $\mathrm{berryLen}(L) \le L$, $S$ proves $\mathrm{ProvesK}(x, L)$ for no $x \in \mathbb{N}$, even though infinitely many $x$ satisfy $K_U(x) > L$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and only \texttt{propext} and \texttt{Quot.sound}.
+
+\end{document}

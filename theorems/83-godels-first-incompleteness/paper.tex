@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of G\"odel's First Incompleteness Theorem and Rosser's Strengthening}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of G\"odel's First Incompleteness Theorem (1931) and Rosser's consistency-only strengthening (1936).
+\end{abstract}
+
+\section{Historical Context}
+Kurt G\"odel (1931) proved that any consistent, $\omega$-consistent formal system extending elementary arithmetic leaves its diagonal G\"odel sentence undecidable; J.~Barkley Rosser (1936) eliminated $\omega$-consistency using a witness-comparison sentence.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/83-godels-first-incompleteness/Theorem.lean} under \texttt{ComplexityTheory.GodelsFirstIncompleteness}.
+
+\begin{theorem}[G\"odel's First Incompleteness Theorem (\texttt{godel\_first\_incompleteness})]
+For any formal system representing its own unprovability predicate, the G\"odel sentence $G$ is true in $\mathbb{N}$ yet unprovable under soundness, and independent ($\neg\mathrm{Provable}(G) \land \neg\mathrm{Provable}(\neg G)$) under $\omega$-consistency.
+\end{theorem}
+
+\begin{theorem}[G\"odel--Rosser Theorem (\texttt{godel\_rosser\_incompleteness})]
+Under simple consistency alone, the Rosser sentence $R$ satisfies $\neg\mathrm{Provable}(R) \land \neg\mathrm{Provable}(\neg R)$.
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (\texttt{diagonal\_fixed\_point} and \texttt{godel\_rosser\_incompleteness} use zero axioms; \texttt{godel\_first\_incompleteness} uses only \texttt{propext}).
+
+\end{document}

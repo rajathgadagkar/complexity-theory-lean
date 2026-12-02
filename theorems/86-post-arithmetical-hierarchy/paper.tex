@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Zero-Dependency Lean~4 Formalization of Post's Arithmetical Hierarchy Theorem}
+\author{Rajath Gadagkar}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}, no Mathlib) formalization of Post's Arithmetical Hierarchy Theorem (1943/1944), establishing quantifier duality, strict separation at every level, and the Turing-jump characterization.
+\end{abstract}
+
+\section{Historical Context}
+Stephen C.~Kleene (1943) and Emil L.~Post (1944) introduced the arithmetical hierarchy $\Sigma_n^0, \Pi_n^0, \Delta_n^0$ and proved its strictness alongside its correspondence with iterated Turing jumps $0^{(n)}$.
+
+\section{Formalized Results}
+All definitions and proofs reside in \texttt{theorems/86-post-arithmetical-hierarchy/Theorem.lean} under \texttt{ComplexityTheory.PostArithmeticalHierarchy}.
+
+\begin{theorem}[Strict Arithmetical Hierarchy (\texttt{arithmetical\_hierarchy\_proper})]
+At every level $k$ admitting a universal $\Sigma_k^0$ predicate $U$, the diagonal predicate $\mathrm{diag}(x) := \neg U(x, x)$ lies in $\Pi_k^0 \setminus \Sigma_k^0$ and $\Sigma_{k+1}^0 \setminus \Sigma_k^0$.
+\end{theorem}
+
+\begin{theorem}[Post's Jump Characterization (\texttt{post\_sigma\_succ\_implies\_re\_jump})]
+Every $\Sigma_{k+1}^0$ predicate is recursively enumerable relative to $\Delta_{k+1}^0$ (the $k$-th Turing jump).
+\end{theorem}
+
+\section{Machine Verification}
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean kernel axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\end{document}
