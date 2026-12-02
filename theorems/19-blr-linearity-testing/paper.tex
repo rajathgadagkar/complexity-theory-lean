@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Linearity Testing: The Blum--Luby--Rubinfeld Test via Discrete Fourier Analysis in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the Blum--Luby--Rubinfeld (BLR) Linearity Testing Theorem (1990) in pure Lean 4 via exact integer discrete Fourier analysis on $\mathbb{F}_2^n$: every linear function passes the 3-query test $f(x) \oplus f(y) = f(x \oplus y)$ with probability $1$, and every function $f : \mathbb{F}_2^n \to \mathbb{F}_2$ agrees with some linear function $\langle S, \cdot \rangle$ up to Hamming distance at most its BLR rejection probability.
+\end{abstract}
+
+\section{Historical Background}
+Introduced by Blum, Luby, and Rubinfeld (1990), the 3-query linearity test initiated the field of property testing and became a key building block of the PCP Theorem. Bellare, Coppersmith, H\aa stad, Kiwi, and Sudan (1996) gave the sharp Fourier-analytic proof establishing $\min_S \Pr_x[f(x) \neq \langle S, x \rangle] \le \Pr_{x,y}[f(x) \oplus f(y) \neq f(x \oplus y)]$.
+
+\section{Main Theorem}
+\begin{theorem}[BLR Linearity Testing, 1990 / 1996]
+For every Boolean function $f : \mathbb{F}_2^n \to \mathbb{F}_2$, let $\mathrm{fail}(f) = |\{(x, y) \in \mathbb{F}_2^n \times \mathbb{F}_2^n : f(x) \oplus f(y) \neq f(x \oplus y)\}|$.
+\begin{enumerate}
+  \item If $f(x) = \langle S, x \rangle$ for some $S \in \mathbb{F}_2^n$, then $\mathrm{fail}(f) = 0$.
+  \item In general, there exists $S^* \in \mathbb{F}_2^n$ such that
+  \[
+    2^n \cdot |\{x \in \mathbb{F}_2^n : f(x) \neq \langle S^*, x \rangle\}| \;\le\; \mathrm{fail}(f).
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Define $\widehat{F}(S) = \sum_{x \in \mathbb{F}_2^n} (-1)^{f(x) \oplus \langle S, x \rangle} \in \mathbb{Z}$. Character orthogonality gives Parseval's identity $\sum_S \widehat{F}(S)^2 = 4^n$ and the third-moment identity $\sum_S \widehat{F}(S)^3 = 2^n(4^n - 2\,\mathrm{fail}(f))$. Letting $S^* = \arg\max_S \widehat{F}(S)$, we obtain
+\[
+  2^n(4^n - 2\,\mathrm{fail}(f)) \;=\; \sum_S \widehat{F}(S)^3 \;\le\; \widehat{F}(S^*) \sum_S \widehat{F}(S)^2 \;=\; \bigl(2^n - 2\,\mathrm{dist}(f, \ell_{S^*})\bigr) \cdot 4^n,
+\]
+and cancelling $2^n > 0$ yields $2^n \cdot \mathrm{dist}(f, \ell_{S^*}) \le \mathrm{fail}(f)$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

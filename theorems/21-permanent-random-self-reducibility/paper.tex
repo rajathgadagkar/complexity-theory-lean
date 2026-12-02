@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Random Self-Reducibility of the Permanent (Lipton's Theorem) in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize Richard Lipton's (1991) worst-case to average-case reduction for the permanent over any finite field $F$ with $|F| \ge n + 2$ in pure Lean 4, proving Ruffini polynomial division, exact Lagrange interpolation at $0$, the degree-$\le n$ polynomial structure of $\mathrm{perm}(A + t R)$, and the exact union-bound error guarantee $|\{R : \mathrm{liptonEval}(O, ts, A, R) \neq \mathrm{perm}(A)\}| \le (n + 1) \cdot |\{M : O(M) \neq \mathrm{perm}(M)\}|$.
+\end{abstract}
+
+\section{Historical Background}
+Following Valiant's 1979 proof that the permanent is $\mathbf{\#P}$-complete, Richard Lipton (1991) established that computing the permanent on a random matrix over a sufficiently large finite field is as hard as computing it on every worst-case matrix, by interpolating along a random affine line $A + t R$.
+
+\section{Main Theorem}
+\begin{theorem}[Lipton, 1991]
+Let $F$ be a finite field, let $t_1, \dots, t_{n+1} \in F \setminus \{0\}$ be distinct, and let $O : F^{n \times n} \to F$ be any oracle. For every matrix $A \in F^{n \times n}$, define $\mathrm{liptonEval}(O, ts, A, R)$ to be the value at $0$ of the unique degree-$\le n$ Lagrange interpolant through $\{(t_i, O(A + t_i R))\}_{i=1}^{n+1}$. Then
+\[
+  |\{R \in F^{n \times n} : \mathrm{liptonEval}(O, ts, A, R) \neq \mathrm{perm}(A)\}| \;\le\; (n + 1) \cdot |\{M \in F^{n \times n} : O(M) \neq \mathrm{perm}(M)\}|.
+\]
+\end{theorem}
+\begin{proof}
+By Laplace expansion along row $0$, $P(t) = \mathrm{perm}(A + t R)$ is a univariate polynomial of degree $\le n$ with $P(0) = \mathrm{perm}(A)$. Whenever $O(A + t_i R) = \mathrm{perm}(A + t_i R)$ for all $i = 1, \dots, n+1$, Lagrange interpolation recovers $P(0) = \mathrm{perm}(A)$ exactly. For each nonzero $t_i$, the affine map $R \mapsto A + t_i R$ is a bijection on $F^{n \times n}$, so at most $|\{M : O(M) \neq \mathrm{perm}(M)\}|$ masks $R$ cause query $i$ to fail; the union bound over $i = 1, \dots, n+1$ completes the proof.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

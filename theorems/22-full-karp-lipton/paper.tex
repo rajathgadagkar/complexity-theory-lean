@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The Full Karp--Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) in Lean 4}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the full Karp--Lipton Theorem (1980) in pure Lean 4: if $\mathbf{NP} \subseteq \mathbf{P/poly}$, then the Polynomial Hierarchy collapses to $\mathbf{\Sigma_2^p}$. Our formalization proves the constructive self-certifying SAT decision-to-search quantifier swap ($\mathbf{\Pi_2^p} \subseteq \mathbf{\Sigma_2^p}$) with zero \texttt{Classical.choice}, followed by the full inductive collapse of $\mathbf{\Sigma_k^p}$ and $\mathbf{\Pi_k^p}$ for all $k \ge 2$.
+\end{abstract}
+
+\section{Historical Background}
+In 1980, Richard Karp and Richard Lipton showed that non-uniform polynomial-size circuits for $\mathbf{NP}$ would collapse the entire Polynomial Hierarchy to its second level. The proof's core trick is existential guessing of a SAT circuit combined with downward self-reducibility so that every witness is directly checked by evaluating the formula.
+
+\section{Main Theorems}
+\begin{lemma}[Self-Certifying Quantifier Swap]
+Let $\{\Phi(y)\}_{y \in Y}$ be propositional formulas on variables $< n$, and let $\mathcal{C}$ contain an accurate SAT decider $C^*$ for all prefix restrictions of $\Phi(y)$. Then
+\[
+  (\forall y \in Y,\; \mathrm{IsSat}(\Phi(y))) \;\Longleftrightarrow\; (\exists C \in \mathcal{C},\; \forall y \in Y,\; \Phi(y)(\mathrm{searchSAT}(C, n, \Phi(y))) = \mathrm{true}).
+\]
+\end{lemma}
+
+\begin{theorem}[Karp--Lipton, 1980]
+If $\mathbf{NP} \subseteq \mathbf{P/poly}$, then $\mathbf{\Pi_2^p} \subseteq \mathbf{\Sigma_2^p}$, and consequently $\mathbf{\Sigma_k^p} = \mathbf{\Pi_k^p} = \mathbf{\Sigma_2^p}$ for every $k \ge 2$ (i.e., $\mathbf{PH} = \mathbf{\Sigma_2^p}$).
+\end{theorem}
+\begin{proof}
+By the quantifier-swap lemma, every $\mathbf{\Pi_2^p}$ language belongs to $\mathbf{\Sigma_2^p}$. By complementation, $\mathbf{\Sigma_2^p} = \mathbf{\Pi_2^p}$. By induction on $k \ge 2$, every $\mathbf{\Sigma_{k+1}^p}$ language collapses into $\mathbf{\Sigma_2^p}$ by merging its outer existential quantifier with the leading existential quantifier of $\mathbf{\Sigma_2^p}$, collapsing all of $\mathbf{PH}$ to $\mathbf{\Sigma_2^p}$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Verified in \texttt{Theorem.lean} under Lean 4 (\texttt{v4.36.0}) with zero external dependencies, zero warnings, and zero \texttt{sorry}.
+
+\end{document}

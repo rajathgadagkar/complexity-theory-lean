@@ -24,6 +24,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 16 | **$\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$** (Meyer / Berman–Hartmanis 1977) | [`Theorem.lean`](theorems/16-p-poly-eq-p-sparse/Theorem.lean) | [`proof.md`](theorems/16-p-poly-eq-p-sparse/proof.md) | [`audit.md`](theorems/16-p-poly-eq-p-sparse/audit.md) | [`paper.tex`](theorems/16-p-poly-eq-p-sparse/paper.tex) · [`paper.pdf`](theorems/16-p-poly-eq-p-sparse/paper.pdf) |
 | 17 | **Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)** (Sipser–Gács–Lautemann 1983) | [`Theorem.lean`](theorems/17-sipser-gacs-lautemann/Theorem.lean) | [`proof.md`](theorems/17-sipser-gacs-lautemann/proof.md) | [`audit.md`](theorems/17-sipser-gacs-lautemann/audit.md) | [`paper.tex`](theorems/17-sipser-gacs-lautemann/paper.tex) · [`paper.pdf`](theorems/17-sipser-gacs-lautemann/paper.pdf) |
 | 18 | **Valiant–Vazirani Isolation Lemma** (Valiant–Vazirani 1986) | [`Theorem.lean`](theorems/18-valiant-vazirani-isolation/Theorem.lean) | [`proof.md`](theorems/18-valiant-vazirani-isolation/proof.md) | [`audit.md`](theorems/18-valiant-vazirani-isolation/audit.md) | [`paper.tex`](theorems/18-valiant-vazirani-isolation/paper.tex) · [`paper.pdf`](theorems/18-valiant-vazirani-isolation/paper.pdf) |
+| 19 | **BLR Linearity Testing** (Blum–Luby–Rubinfeld 1990, Bellare et al. 1996) | [`Theorem.lean`](theorems/19-blr-linearity-testing/Theorem.lean) | [`proof.md`](theorems/19-blr-linearity-testing/proof.md) | [`audit.md`](theorems/19-blr-linearity-testing/audit.md) | [`paper.tex`](theorems/19-blr-linearity-testing/paper.tex) · [`paper.pdf`](theorems/19-blr-linearity-testing/paper.pdf) |
+| 20 | **Barrington's Theorem (Width-5 Branching Programs = $\mathbf{NC}^1$)** (Barrington 1989) | [`Theorem.lean`](theorems/20-barringtons-theorem/Theorem.lean) | [`proof.md`](theorems/20-barringtons-theorem/proof.md) | [`audit.md`](theorems/20-barringtons-theorem/audit.md) | [`paper.tex`](theorems/20-barringtons-theorem/paper.tex) · [`paper.pdf`](theorems/20-barringtons-theorem/paper.pdf) |
+| 21 | **Random Self-Reducibility of the Permanent** (Lipton 1991) | [`Theorem.lean`](theorems/21-permanent-random-self-reducibility/Theorem.lean) | [`proof.md`](theorems/21-permanent-random-self-reducibility/proof.md) | [`audit.md`](theorems/21-permanent-random-self-reducibility/audit.md) | [`paper.tex`](theorems/21-permanent-random-self-reducibility/paper.tex) · [`paper.pdf`](theorems/21-permanent-random-self-reducibility/paper.pdf) |
+| 22 | **Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/22-full-karp-lipton/Theorem.lean) | [`proof.md`](theorems/22-full-karp-lipton/proof.md) | [`audit.md`](theorems/22-full-karp-lipton/audit.md) | [`paper.tex`](theorems/22-full-karp-lipton/paper.tex) · [`paper.pdf`](theorems/22-full-karp-lipton/paper.pdf) |
 
 ---
 
@@ -197,6 +201,40 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `isolates_count_lower_bound` & `valiant_vazirani_isolation`: Bonferroni lower bound and exact integer isolation bound: for every nonempty $S \subseteq \mathbb{F}_2^n$, $\exists k \le n + 1$ with $|\mathrm{AllHashes}| \le 8 \cdot |\{H : |S \cap H^{-1}(0^k)| = 1\}|$.
 - **Proof Architecture & Axioms:** Exact integer counting over $\mathbb{F}_2$ inner products, single- and multi-row hash families, and disjoint unique-hit events. Axioms: `[propext, Classical.choice, Quot.sound]` (`dot_xor_right` uses `[propext]`; `dot_zero_count` and `row_zero_count` use `[propext, Quot.sound]`).
 
+### 19. Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test
+- **Directory:** [`theorems/19-blr-linearity-testing/`](theorems/19-blr-linearity-testing/)
+- **Historical Context:** Introduced by Blum, Luby, and Rubinfeld (1990), the 3-query linearity test ($f(x) \oplus f(y) = f(x \oplus y)$) launched property testing and underpins the Hadamard PCP. Bellare, Coppersmith, Håstad, Kiwi, and Sudan (1996) gave the sharp discrete Fourier-analytic proof establishing $\min_S \Pr_x[f(x) \neq \langle S, x \rangle] \le \Pr_{x, y}[f(x) \oplus f(y) \neq f(x \oplus y)]$.
+- **Formalized Statements:**
+  - `char_orthogonality_zero` & `char_orthogonality_ne_zero`: $\sum_{S \in \mathbb{F}_2^n} \chi_S(v) = 2^n$ if $v = 0$ and $0$ otherwise.
+  - `parseval` & `blr_third_moment`: Integer forms of Parseval ($\sum_S \widehat{F}(S)^2 = 4^n$) and the third-moment BLR identity ($\sum_S \widehat{F}(S)^3 = 2^n(4^n - 2\,\mathrm{blrFailCount}(f))$).
+  - `blr_completeness` & `blr_soundness`: Linear functions have zero failures, and every $f : \mathbb{F}_2^n \to \mathbb{F}_2$ satisfies $2^n \cdot \mathrm{linearDist}(f, S^*) \le \mathrm{blrFailCount}(f)$ for some $S^* \in \mathbb{F}_2^n$.
+- **Proof Architecture & Axioms:** Pure `Int` discrete Fourier analysis with zero floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`char_orthogonality_zero` uses `[propext, Quot.sound]`).
+
+### 20. Barrington's Theorem (Width-5 Permutation Branching Programs Compute $\mathbf{NC}^1$)
+- **Directory:** [`theorems/20-barringtons-theorem/`](theorems/20-barringtons-theorem/)
+- **Historical Context:** In 1989, David A. Mix Barrington proved that width-5 polynomial-length permutation branching programs characterize $\mathbf{NC}^1$, exploiting the non-solvability of the symmetric group $S_5$ to represent Boolean conjunctions as commutators of 5-cycles.
+- **Formalized Statements:**
+  - `is5Cycle_ne_id` & `five_cycle_commutator`: Every 5-cycle $\sigma \in S_5$ is non-identity and equals a commutator $a b a^{-1} b^{-1}$ of two 5-cycles $a, b \in S_5$.
+  - `barringtons_theorem`: Every fan-in-2 Boolean formula $F$ (`var`, `not`, `and`, `or`) of depth $d$ is $\sigma$-computed by a nonempty width-5 permutation branching program of length $\le 4^d$.
+- **Proof Architecture & Axioms:** Concrete group $S_5$ (`Perm5`) with pure kernel `rfl` verification of `[cycle0, cycleB] = (0 4 1 3 2)`, zero-overhead negation via `postMul`, and De Morgan disjunctions. Completely constructive: depends only on `[propext, Quot.sound]` (zero `Classical.choice`).
+
+### 21. Random Self-Reducibility of the Permanent (Lipton's Theorem)
+- **Directory:** [`theorems/21-permanent-random-self-reducibility/`](theorems/21-permanent-random-self-reducibility/)
+- **Historical Context:** Following Valiant's 1979 proof of $\mathbf{\#P}$-completeness of the permanent, Richard Lipton (1991) proved that computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix, via univariate interpolation along a random affine line $A + t R$.
+- **Formalized Statements:**
+  - `poly_eval_zero_of_many_roots` & `lagrange_interp_zero`: Ruffini root bound and exact Lagrange interpolation at $t = 0$ over any `FinField F`.
+  - `perm_line_poly`: $t \mapsto \mathrm{perm}(A + t R)$ is a degree-$\le n$ univariate polynomial with value $\mathrm{perm}(A)$ at $t = 0$.
+  - `lipton_random_self_reducibility`: For any $n + 1$ distinct nonzero points `ts` and any oracle $O$, $|\{R : \mathrm{liptonEval}(O, ts, A, R) \neq \mathrm{perm}(A)\}| \le (n + 1) \cdot |\{M : O(M) \neq \mathrm{perm}(M)\}|$.
+- **Proof Architecture & Axioms:** Constructive polynomial algebra and Lagrange interpolation over `FinField F`, Laplace-expansion permanent, bijectivity of $R \mapsto A + t R$ ($t \neq 0$), and exact union bound over `allMatrices n`. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 22. The Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)
+- **Directory:** [`theorems/22-full-karp-lipton/`](theorems/22-full-karp-lipton/)
+- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that if $\mathbf{NP}$ has polynomial-size circuits, then the entire Polynomial Hierarchy collapses to $\mathbf{\Sigma_2^p}$. The key trick is existential guessing of a SAT circuit combined with downward self-reducibility so every witness is directly certified by evaluating the formula.
+- **Formalized Statements:**
+  - `searchSAT_complete` & `karp_lipton_quantifier_swap`: Constructive self-certifying quantifier swap turning $(\forall y,\; \mathrm{IsSat}(\Phi(y)))$ into $(\exists C \in \mathcal{C},\; \forall y,\; \Phi(y)(\mathrm{searchSAT}\,C\,n\,(\Phi(y))) = \mathrm{true})$.
+  - `ph_collapse_of_pi2_subset_sigma2` & `karp_lipton_theorem`: $\mathbf{\Pi_2^p} \subseteq \mathbf{\Sigma_2^p}$ collapses $\mathbf{\Sigma_k^p} = \mathbf{\Pi_k^p} = \mathbf{\Sigma_2^p}$ for all $k \ge 2$, yielding $\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$.
+- **Proof Architecture & Axioms:** `Formula.eval_subst` uses `[propext]`; `searchSAT_complete` and `karp_lipton_quantifier_swap` use only `[propext, Quot.sound]` (zero `Classical.choice`); `karp_lipton_theorem` uses `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
@@ -221,22 +259,22 @@ Theorems are formalized incrementally, one self-contained module at a time:
 ### Circuit Complexity & Non-Uniformity
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
 - [x] Weak Karp–Lipton Theorem ($\mathrm{SAT} \in \mathbf{P/poly}$ decision-to-search & lexicographic minimality) (`12-weak-karp-lipton`)
-- [ ] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) and $\mathbf{PSPACE} \subseteq \mathbf{P/poly} \implies \mathbf{PSPACE} = \mathbf{\Sigma_2^p}$
+- [x] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`22-full-karp-lipton`)
 - [ ] Kannan's Theorem & Meyer's Theorem
 - [ ] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$
 - [x] Lower Bounds for Parity in Restricted Models: Depth-2 Circuits & Khrapchenko's Formula Bound (`15-parity-depth2-khrapchenko`)
-- [ ] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$)
+- [x] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$) (`20-barringtons-theorem`)
 - [ ] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Håstad's Switching Lemma / Razborov–Smolensky)
 
 ### Randomness, Algebraic Methods, Interactive Proofs & PCPs
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
 - [x] Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$) (`17-sipser-gacs-lautemann`)
 - [x] Valiant–Vazirani Isolation Lemma (`18-valiant-vazirani-isolation`)
-- [ ] Random Self-Reducibility of the Permanent (Lipton 1991)
+- [x] Random Self-Reducibility of the Permanent (Lipton 1991) (`21-permanent-random-self-reducibility`)
 - [ ] Graph Non-Isomorphism ($\mathrm{GNI} \in \mathbf{IP}$), $\mathbf{IP} \subseteq \mathbf{PSPACE}$, and Two-Prover $\mathbf{MIP} \subseteq \mathbf{NEXP}$
 - [ ] Public Coins: Goldwasser–Sipser Protocol & $\mathrm{GNI} \in \mathbf{AM}$
 - [ ] Zero-Knowledge Proofs for Graph Isomorphism and 3-Colouring
-- [ ] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test
+- [x] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test (`19-blr-linearity-testing`)
 
 ### Average-Case & Communication Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
@@ -277,10 +315,6 @@ done
 ```
 
 GitHub Actions automatically runs the exact same typecheck, rejects any `sorryAx` / `Lean.ofReduceBool` / `Lean.trustCompiler` usage, and verifies that every theorem directory contains `Theorem.lean`, `proof.md`, `audit.md`, `paper.tex`, and `paper.pdf`.
-
-## Repository Topics
-
-`lean4` · `formal-verification` · `complexity-theory` · `computational-complexity` · `theorem-proving` · `theoretical-computer-science` · `halting-problem` · `2sat` · `np-completeness` · `savitch-theorem` · `schwartz-zippel` · `communication-complexity` · `hierarchy-theorems` · `ladners-theorem` · `immerman-szelepcsenyi`
 
 ## Author & License
 
