@@ -14,12 +14,12 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 06 | **Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$** (Yao 1979) | [`Theorem.lean`](theorems/06-communication-complexity-fooling-sets/Theorem.lean) | [`proof.md`](theorems/06-communication-complexity-fooling-sets/proof.md) | [`audit.md`](theorems/06-communication-complexity-fooling-sets/audit.md) | [`paper.tex`](theorems/06-communication-complexity-fooling-sets/paper.tex) · [`paper.pdf`](theorems/06-communication-complexity-fooling-sets/paper.pdf) |
 | 07 | **Deterministic Time Hierarchy Theorem & $\mathbf{P} \subsetneq \mathbf{EXP}$** (Hartmanis–Stearns 1965, Hennie–Stearns 1966) | [`Theorem.lean`](theorems/07-time-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/07-time-hierarchy-theorem/proof.md) | [`audit.md`](theorems/07-time-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/07-time-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/07-time-hierarchy-theorem/paper.pdf) |
 | 08 | **Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$** (Stearns–Hartmanis–Lewis 1965) | [`Theorem.lean`](theorems/08-space-hierarchy-theorem/Theorem.lean) | [`proof.md`](theorems/08-space-hierarchy-theorem/proof.md) | [`audit.md`](theorems/08-space-hierarchy-theorem/audit.md) | [`paper.tex`](theorems/08-space-hierarchy-theorem/paper.tex) · [`paper.pdf`](theorems/08-space-hierarchy-theorem/paper.pdf) |
-| 09 | **Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)** (Ladner 1975) | [`Theorem.lean`](theorems/09-ladners-theorem/Theorem.lean) | [`proof.md`](theorems/09-ladners-theorem/proof.md) | [`audit.md`](theorems/09-ladners-theorem/audit.md) | [`paper.tex`](theorems/09-ladners-theorem/paper.tex) · [`paper.pdf`](theorems/09-ladners-theorem/paper.pdf) |
+| 09 | **Ladner's Theorem (Existence of NP-Intermediate Languages)** (Ladner 1975) | [`Theorem.lean`](theorems/09-ladners-theorem/Theorem.lean) | [`proof.md`](theorems/09-ladners-theorem/proof.md) | [`audit.md`](theorems/09-ladners-theorem/audit.md) | [`paper.tex`](theorems/09-ladners-theorem/paper.tex) · [`paper.pdf`](theorems/09-ladners-theorem/paper.pdf) |
 | 10 | **Immerman–Szelepcsényi Theorem (Inductive Counting & $\mathbf{NL} = \mathbf{coNL}$)** (Immerman 1988, Szelepcsényi 1988) | [`Theorem.lean`](theorems/10-immerman-szelepcsenyi-nl-conl/Theorem.lean) | [`proof.md`](theorems/10-immerman-szelepcsenyi-nl-conl/proof.md) | [`audit.md`](theorems/10-immerman-szelepcsenyi-nl-conl/audit.md) | [`paper.tex`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.tex) · [`paper.pdf`](theorems/10-immerman-szelepcsenyi-nl-conl/paper.pdf) |
 | 11 | **Shannon's Counting Lower Bound & Circuit Prefix Embedding** (Shannon 1949) | [`Theorem.lean`](theorems/11-shannon-counting-circuit-hierarchy/Theorem.lean) | [`proof.md`](theorems/11-shannon-counting-circuit-hierarchy/proof.md) | [`audit.md`](theorems/11-shannon-counting-circuit-hierarchy/audit.md) | [`paper.tex`](theorems/11-shannon-counting-circuit-hierarchy/paper.tex) · [`paper.pdf`](theorems/11-shannon-counting-circuit-hierarchy/paper.pdf) |
-| 12 | **Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for $\mathrm{SAT}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/12-weak-karp-lipton/Theorem.lean) | [`proof.md`](theorems/12-weak-karp-lipton/proof.md) | [`audit.md`](theorems/12-weak-karp-lipton/audit.md) | [`paper.tex`](theorems/12-weak-karp-lipton/paper.tex) · [`paper.pdf`](theorems/12-weak-karp-lipton/paper.pdf) |
+| 12 | **Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for SAT)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/12-weak-karp-lipton/Theorem.lean) | [`proof.md`](theorems/12-weak-karp-lipton/proof.md) | [`audit.md`](theorems/12-weak-karp-lipton/audit.md) | [`paper.tex`](theorems/12-weak-karp-lipton/paper.tex) · [`paper.pdf`](theorems/12-weak-karp-lipton/paper.pdf) |
 | 13 | **Karchmer–Wigderson Games (Formula Depth = Communication)** (Karchmer–Wigderson 1988) | [`Theorem.lean`](theorems/13-karchmer-wigderson-games/Theorem.lean) | [`proof.md`](theorems/13-karchmer-wigderson-games/proof.md) | [`audit.md`](theorems/13-karchmer-wigderson-games/audit.md) | [`paper.tex`](theorems/13-karchmer-wigderson-games/paper.tex) · [`paper.pdf`](theorems/13-karchmer-wigderson-games/paper.pdf) |
-| 14 | **Baker–Gill–Solovay Theorem (Relativization of $\mathbf{P}$ vs. $\mathbf{NP}$)** (Baker–Gill–Solovay 1975) | [`Theorem.lean`](theorems/14-baker-gill-solovay-oracles/Theorem.lean) | [`proof.md`](theorems/14-baker-gill-solovay-oracles/proof.md) | [`audit.md`](theorems/14-baker-gill-solovay-oracles/audit.md) | [`paper.tex`](theorems/14-baker-gill-solovay-oracles/paper.tex) · [`paper.pdf`](theorems/14-baker-gill-solovay-oracles/paper.pdf) |
+| 14 | **Baker–Gill–Solovay Theorem (Relativization of P vs. NP)** (Baker–Gill–Solovay 1975) | [`Theorem.lean`](theorems/14-baker-gill-solovay-oracles/Theorem.lean) | [`proof.md`](theorems/14-baker-gill-solovay-oracles/proof.md) | [`audit.md`](theorems/14-baker-gill-solovay-oracles/audit.md) | [`paper.tex`](theorems/14-baker-gill-solovay-oracles/paper.tex) · [`paper.pdf`](theorems/14-baker-gill-solovay-oracles/paper.pdf) |
 | 15 | **Lower Bounds for Parity: Depth-2 Circuits & Khrapchenko's Formula Bound** (Khrapchenko 1971) | [`Theorem.lean`](theorems/15-parity-depth2-khrapchenko/Theorem.lean) | [`proof.md`](theorems/15-parity-depth2-khrapchenko/proof.md) | [`audit.md`](theorems/15-parity-depth2-khrapchenko/audit.md) | [`paper.tex`](theorems/15-parity-depth2-khrapchenko/paper.tex) · [`paper.pdf`](theorems/15-parity-depth2-khrapchenko/paper.pdf) |
 | 16 | **$\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$** (Meyer / Berman–Hartmanis 1977) | [`Theorem.lean`](theorems/16-p-poly-eq-p-sparse/Theorem.lean) | [`proof.md`](theorems/16-p-poly-eq-p-sparse/proof.md) | [`audit.md`](theorems/16-p-poly-eq-p-sparse/audit.md) | [`paper.tex`](theorems/16-p-poly-eq-p-sparse/paper.tex) · [`paper.pdf`](theorems/16-p-poly-eq-p-sparse/paper.pdf) |
 | 17 | **Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)** (Sipser–Gács–Lautemann 1983) | [`Theorem.lean`](theorems/17-sipser-gacs-lautemann/Theorem.lean) | [`proof.md`](theorems/17-sipser-gacs-lautemann/proof.md) | [`audit.md`](theorems/17-sipser-gacs-lautemann/audit.md) | [`paper.tex`](theorems/17-sipser-gacs-lautemann/paper.tex) · [`paper.pdf`](theorems/17-sipser-gacs-lautemann/paper.pdf) |
@@ -29,17 +29,17 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 21 | **Random Self-Reducibility of the Permanent** (Lipton 1991) | [`Theorem.lean`](theorems/21-permanent-random-self-reducibility/Theorem.lean) | [`proof.md`](theorems/21-permanent-random-self-reducibility/proof.md) | [`audit.md`](theorems/21-permanent-random-self-reducibility/audit.md) | [`paper.tex`](theorems/21-permanent-random-self-reducibility/paper.tex) · [`paper.pdf`](theorems/21-permanent-random-self-reducibility/paper.pdf) |
 | 22 | **Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Karp–Lipton 1980) | [`Theorem.lean`](theorems/22-full-karp-lipton/Theorem.lean) | [`proof.md`](theorems/22-full-karp-lipton/proof.md) | [`audit.md`](theorems/22-full-karp-lipton/audit.md) | [`paper.tex`](theorems/22-full-karp-lipton/paper.tex) · [`paper.pdf`](theorems/22-full-karp-lipton/paper.pdf) |
 | 23 | **Kannan's Theorem & Meyer's Theorem** (Meyer 1980, Kannan 1982) | [`Theorem.lean`](theorems/23-kannan-and-meyer-theorems/Theorem.lean) | [`proof.md`](theorems/23-kannan-and-meyer-theorems/proof.md) | [`audit.md`](theorems/23-kannan-and-meyer-theorems/audit.md) | [`paper.tex`](theorems/23-kannan-and-meyer-theorems/paper.tex) · [`paper.pdf`](theorems/23-kannan-and-meyer-theorems/paper.pdf) |
-| 24 | **Mahaney's Theorem (Sparse $\mathbf{NP}$-Hard Sets $\implies \mathbf{P} = \mathbf{NP}$)** (Mahaney 1982) | [`Theorem.lean`](theorems/24-mahaneys-theorem/Theorem.lean) | [`proof.md`](theorems/24-mahaneys-theorem/proof.md) | [`audit.md`](theorems/24-mahaneys-theorem/audit.md) | [`paper.tex`](theorems/24-mahaneys-theorem/paper.tex) · [`paper.pdf`](theorems/24-mahaneys-theorem/paper.pdf) |
+| 24 | **Mahaney's Theorem (Sparse NP-Hard Sets $\implies \mathbf{P} = \mathbf{NP}$)** (Mahaney 1982) | [`Theorem.lean`](theorems/24-mahaneys-theorem/Theorem.lean) | [`proof.md`](theorems/24-mahaneys-theorem/proof.md) | [`audit.md`](theorems/24-mahaneys-theorem/audit.md) | [`paper.tex`](theorems/24-mahaneys-theorem/paper.tex) · [`paper.pdf`](theorems/24-mahaneys-theorem/paper.pdf) |
 | 25 | **Deterministic Communication Complexity: Log-Rank Lower Bound** (Mehlhorn–Schmidt 1982) | [`Theorem.lean`](theorems/25-communication-log-rank/Theorem.lean) | [`proof.md`](theorems/25-communication-log-rank/proof.md) | [`audit.md`](theorems/25-communication-log-rank/audit.md) | [`paper.tex`](theorems/25-communication-log-rank/paper.tex) · [`paper.pdf`](theorems/25-communication-log-rank/paper.pdf) |
 | 26 | **Randomized Communication Complexity: Equality & Newman's Theorem** (Yao 1979, Newman 1991) | [`Theorem.lean`](theorems/26-randomized-comm-newman/Theorem.lean) | [`proof.md`](theorems/26-randomized-comm-newman/proof.md) | [`audit.md`](theorems/26-randomized-comm-newman/audit.md) | [`paper.tex`](theorems/26-randomized-comm-newman/paper.tex) · [`paper.pdf`](theorems/26-randomized-comm-newman/paper.pdf) |
-| 27 | **The Cook–Levin Theorem ($\mathrm{SAT}$ & $\mathrm{3SAT}$ are $\mathbf{NP}$-Complete)** (Cook 1971, Levin 1973) | [`Theorem.lean`](theorems/27-cook-levin-theorem/Theorem.lean) | [`proof.md`](theorems/27-cook-levin-theorem/proof.md) | [`audit.md`](theorems/27-cook-levin-theorem/audit.md) | [`paper.tex`](theorems/27-cook-levin-theorem/paper.tex) · [`paper.pdf`](theorems/27-cook-levin-theorem/paper.pdf) |
-| 28 | **$\mathrm{TQBF}$ is $\mathbf{PSPACE}$-Complete & Tree Evaluation Space Recursion** (Stockmeyer–Meyer 1973) | [`Theorem.lean`](theorems/28-tqbf-pspace-complete/Theorem.lean) | [`proof.md`](theorems/28-tqbf-pspace-complete/proof.md) | [`audit.md`](theorems/28-tqbf-pspace-complete/audit.md) | [`paper.tex`](theorems/28-tqbf-pspace-complete/paper.tex) · [`paper.pdf`](theorems/28-tqbf-pspace-complete/paper.pdf) |
-| 29 | **$\mathrm{CVP}$ is $\mathbf{P}$-Complete & the Class $\mathbf{NC}$** (Ladner 1975, Borodin 1977, Pippenger 1979) | [`Theorem.lean`](theorems/29-cvp-p-complete-and-nc/Theorem.lean) | [`proof.md`](theorems/29-cvp-p-complete-and-nc/proof.md) | [`audit.md`](theorems/29-cvp-p-complete-and-nc/audit.md) | [`paper.tex`](theorems/29-cvp-p-complete-and-nc/paper.tex) · [`paper.pdf`](theorems/29-cvp-p-complete-and-nc/paper.pdf) |
-| 30 | **Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination** (Levin 1986, Impagliazzo 1995) | [`Theorem.lean`](theorems/30-average-case-levin-distnp/Theorem.lean) | [`proof.md`](theorems/30-average-case-levin-distnp/proof.md) | [`audit.md`](theorems/30-average-case-levin-distnp/audit.md) | [`paper.tex`](theorems/30-average-case-levin-distnp/paper.tex) · [`paper.pdf`](theorems/30-average-case-levin-distnp/paper.pdf) |
+| 27 | **The Cook–Levin Theorem (SAT & 3SAT are NP-Complete)** (Cook 1971, Levin 1973) | [`Theorem.lean`](theorems/27-cook-levin-theorem/Theorem.lean) | [`proof.md`](theorems/27-cook-levin-theorem/proof.md) | [`audit.md`](theorems/27-cook-levin-theorem/audit.md) | [`paper.tex`](theorems/27-cook-levin-theorem/paper.tex) · [`paper.pdf`](theorems/27-cook-levin-theorem/paper.pdf) |
+| 28 | **TQBF is PSPACE-Complete & Tree Evaluation Space Recursion** (Stockmeyer–Meyer 1973) | [`Theorem.lean`](theorems/28-tqbf-pspace-complete/Theorem.lean) | [`proof.md`](theorems/28-tqbf-pspace-complete/proof.md) | [`audit.md`](theorems/28-tqbf-pspace-complete/audit.md) | [`paper.tex`](theorems/28-tqbf-pspace-complete/paper.tex) · [`paper.pdf`](theorems/28-tqbf-pspace-complete/paper.pdf) |
+| 29 | **CVP is P-Complete & the Class NC** (Ladner 1975, Borodin 1977, Pippenger 1979) | [`Theorem.lean`](theorems/29-cvp-p-complete-and-nc/Theorem.lean) | [`proof.md`](theorems/29-cvp-p-complete-and-nc/proof.md) | [`audit.md`](theorems/29-cvp-p-complete-and-nc/audit.md) | [`paper.tex`](theorems/29-cvp-p-complete-and-nc/paper.tex) · [`paper.pdf`](theorems/29-cvp-p-complete-and-nc/paper.pdf) |
+| 30 | **Average-Case Complexity: Levin's Average-P, DistNP & Domination** (Levin 1986, Impagliazzo 1995) | [`Theorem.lean`](theorems/30-average-case-levin-distnp/Theorem.lean) | [`proof.md`](theorems/30-average-case-levin-distnp/proof.md) | [`audit.md`](theorems/30-average-case-levin-distnp/audit.md) | [`paper.tex`](theorems/30-average-case-levin-distnp/paper.tex) · [`paper.pdf`](theorems/30-average-case-levin-distnp/paper.pdf) |
 | 31 | **$\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$)** (Furst–Saxe–Sipser 1984, Razborov–Smolensky 1987) | [`Theorem.lean`](theorems/31-parity-not-in-ac0/Theorem.lean) | [`proof.md`](theorems/31-parity-not-in-ac0/proof.md) | [`audit.md`](theorems/31-parity-not-in-ac0/audit.md) | [`paper.tex`](theorems/31-parity-not-in-ac0/paper.tex) · [`paper.pdf`](theorems/31-parity-not-in-ac0/paper.pdf) |
 | 32 | **Interactive Proofs: $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$ & $\mathbf{MIP} \subseteq \mathbf{NEXP}$** (GMR 1985, GMW 1986, BGKW 1988) | [`Theorem.lean`](theorems/32-ip-gni-pspace-mip/Theorem.lean) | [`proof.md`](theorems/32-ip-gni-pspace-mip/proof.md) | [`audit.md`](theorems/32-ip-gni-pspace-mip/audit.md) | [`paper.tex`](theorems/32-ip-gni-pspace-mip/paper.tex) · [`paper.pdf`](theorems/32-ip-gni-pspace-mip/paper.pdf) |
 | 33 | **Public Coins: Goldwasser–Sipser Set Lower-Bound Protocol & $\mathrm{GNI} \in \mathbf{AM}$** (Babai 1985, Goldwasser–Sipser 1986) | [`Theorem.lean`](theorems/33-goldwasser-sipser-gni-am/Theorem.lean) | [`proof.md`](theorems/33-goldwasser-sipser-gni-am/proof.md) | [`audit.md`](theorems/33-goldwasser-sipser-gni-am/audit.md) | [`paper.tex`](theorems/33-goldwasser-sipser-gni-am/paper.tex) · [`paper.pdf`](theorems/33-goldwasser-sipser-gni-am/paper.pdf) |
-| 34 | **Zero-Knowledge Proofs for Graph Isomorphism ($\mathbf{PZK}$) & 3-Colouring ($\mathbf{CZK}$)** (GMR 1985, GMW 1986/1991) | [`Theorem.lean`](theorems/34-zero-knowledge-gi-3col/Theorem.lean) | [`proof.md`](theorems/34-zero-knowledge-gi-3col/proof.md) | [`audit.md`](theorems/34-zero-knowledge-gi-3col/audit.md) | [`paper.tex`](theorems/34-zero-knowledge-gi-3col/paper.tex) · [`paper.pdf`](theorems/34-zero-knowledge-gi-3col/paper.pdf) |
+| 34 | **Zero-Knowledge Proofs for Graph Isomorphism (PZK) & 3-Colouring (CZK)** (GMR 1985, GMW 1986/1991) | [`Theorem.lean`](theorems/34-zero-knowledge-gi-3col/Theorem.lean) | [`proof.md`](theorems/34-zero-knowledge-gi-3col/proof.md) | [`audit.md`](theorems/34-zero-knowledge-gi-3col/audit.md) | [`paper.tex`](theorems/34-zero-knowledge-gi-3col/paper.tex) · [`paper.pdf`](theorems/34-zero-knowledge-gi-3col/paper.pdf) |
 | 35 | **The Sum-Check Protocol & Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$)** (LFKN 1990, Shamir 1992) | [`Theorem.lean`](theorems/35-sum-check-protocol-ip-pspace/Theorem.lean) | [`proof.md`](theorems/35-sum-check-protocol-ip-pspace/proof.md) | [`audit.md`](theorems/35-sum-check-protocol-ip-pspace/audit.md) | [`paper.tex`](theorems/35-sum-check-protocol-ip-pspace/paper.tex) · [`paper.pdf`](theorems/35-sum-check-protocol-ip-pspace/paper.pdf) |
 | 36 | **Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$** (Toda 1991) | [`Theorem.lean`](theorems/36-toda-polynomial-mod-amplification/Theorem.lean) | [`proof.md`](theorems/36-toda-polynomial-mod-amplification/proof.md) | [`audit.md`](theorems/36-toda-polynomial-mod-amplification/audit.md) | [`paper.tex`](theorems/36-toda-polynomial-mod-amplification/paper.tex) · [`paper.pdf`](theorems/36-toda-polynomial-mod-amplification/paper.pdf) |
 | 37 | **Yao's Minimax Principle & Distributional Query Complexity** (von Neumann 1928, Yao 1977) | [`Theorem.lean`](theorems/37-yao-minimax-principle/Theorem.lean) | [`proof.md`](theorems/37-yao-minimax-principle/proof.md) | [`audit.md`](theorems/37-yao-minimax-principle/audit.md) | [`paper.tex`](theorems/37-yao-minimax-principle/paper.tex) · [`paper.pdf`](theorems/37-yao-minimax-principle/paper.pdf) |
@@ -51,7 +51,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 43 | **The Goldreich–Levin Hardcore Predicate Theorem** (Goldreich–Levin 1989) | [`Theorem.lean`](theorems/43-goldreich-levin-hardcore/Theorem.lean) | [`proof.md`](theorems/43-goldreich-levin-hardcore/proof.md) | [`audit.md`](theorems/43-goldreich-levin-hardcore/audit.md) | [`paper.tex`](theorems/43-goldreich-levin-hardcore/paper.tex) · [`paper.pdf`](theorems/43-goldreich-levin-hardcore/paper.pdf) |
 | 44 | **The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework** (Erdős–Rado 1960, Razborov 1985) | [`Theorem.lean`](theorems/44-sunflower-lemma-monotone-circuits/Theorem.lean) | [`proof.md`](theorems/44-sunflower-lemma-monotone-circuits/proof.md) | [`audit.md`](theorems/44-sunflower-lemma-monotone-circuits/audit.md) | [`paper.tex`](theorems/44-sunflower-lemma-monotone-circuits/paper.tex) · [`paper.pdf`](theorems/44-sunflower-lemma-monotone-circuits/paper.pdf) |
 | 45 | **The Nondeterministic Time Hierarchy Theorem (Žák's Lazy Diagonalization)** (Cook 1973, Seiferas–Fischer–Meyer 1978, Žák 1983) | [`Theorem.lean`](theorems/45-nondeterministic-time-hierarchy/Theorem.lean) | [`proof.md`](theorems/45-nondeterministic-time-hierarchy/proof.md) | [`audit.md`](theorems/45-nondeterministic-time-hierarchy/audit.md) | [`paper.tex`](theorems/45-nondeterministic-time-hierarchy/paper.tex) · [`paper.pdf`](theorems/45-nondeterministic-time-hierarchy/paper.pdf) |
-| 46 | **The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification** (Alon–Chung 1988, AKS 1987) | [`Theorem.lean`](theorems/46-expander-mixing-lemma-rp/Theorem.lean) | [`proof.md`](theorems/46-expander-mixing-lemma-rp/proof.md) | [`audit.md`](theorems/46-expander-mixing-lemma-rp/audit.md) | [`paper.tex`](theorems/46-expander-mixing-lemma-rp/paper.tex) · [`paper.pdf`](theorems/46-expander-mixing-lemma-rp/paper.pdf) |
+| 46 | **The Alon–Chung Expander Mixing Lemma & Random-Walk RP Amplification** (Alon–Chung 1988, AKS 1987) | [`Theorem.lean`](theorems/46-expander-mixing-lemma-rp/Theorem.lean) | [`proof.md`](theorems/46-expander-mixing-lemma-rp/proof.md) | [`audit.md`](theorems/46-expander-mixing-lemma-rp/audit.md) | [`paper.tex`](theorems/46-expander-mixing-lemma-rp/paper.tex) · [`paper.pdf`](theorems/46-expander-mixing-lemma-rp/paper.pdf) |
 | 47 | **Håstad's Switching Lemma & Canonical Decision Trees** (Håstad 1986, Razborov 1995) | [`Theorem.lean`](theorems/47-hastad-switching-lemma/Theorem.lean) | [`proof.md`](theorems/47-hastad-switching-lemma/proof.md) | [`audit.md`](theorems/47-hastad-switching-lemma/audit.md) | [`paper.tex`](theorems/47-hastad-switching-lemma/paper.tex) · [`paper.pdf`](theorems/47-hastad-switching-lemma/paper.pdf) |
 | 48 | **Low-Degree Testing & Local Self-Correction** (Rubinfeld–Sudan 1996, Arora–Sudan 1997) | [`Theorem.lean`](theorems/48-low-degree-testing-rubinfeld-sudan/Theorem.lean) | [`proof.md`](theorems/48-low-degree-testing-rubinfeld-sudan/proof.md) | [`audit.md`](theorems/48-low-degree-testing-rubinfeld-sudan/audit.md) | [`paper.tex`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.tex) · [`paper.pdf`](theorems/48-low-degree-testing-rubinfeld-sudan/paper.pdf) |
 | 49 | **Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation** (Valiant 1979, Ben-Dor–Halevi 1993) | [`Theorem.lean`](theorems/49-valiant-permanent-sharpp/Theorem.lean) | [`proof.md`](theorems/49-valiant-permanent-sharpp/proof.md) | [`audit.md`](theorems/49-valiant-permanent-sharpp/audit.md) | [`paper.tex`](theorems/49-valiant-permanent-sharpp/paper.tex) · [`paper.pdf`](theorems/49-valiant-permanent-sharpp/paper.pdf) |
@@ -60,14 +60,14 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 52 | **Blum's Speedup Theorem** (Blum 1967) | [`Theorem.lean`](theorems/52-blum-speedup-theorem/Theorem.lean) | [`proof.md`](theorems/52-blum-speedup-theorem/proof.md) | [`audit.md`](theorems/52-blum-speedup-theorem/audit.md) | [`paper.tex`](theorems/52-blum-speedup-theorem/paper.tex) · [`paper.pdf`](theorems/52-blum-speedup-theorem/paper.pdf) |
 | 53 | **The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Odd Primes)** (Razborov 1987, Smolensky 1987) | [`Theorem.lean`](theorems/53-razborov-smolensky-modq-ac0p/Theorem.lean) | [`proof.md`](theorems/53-razborov-smolensky-modq-ac0p/proof.md) | [`audit.md`](theorems/53-razborov-smolensky-modq-ac0p/audit.md) | [`paper.tex`](theorems/53-razborov-smolensky-modq-ac0p/paper.tex) · [`paper.pdf`](theorems/53-razborov-smolensky-modq-ac0p/paper.pdf) |
 | 54 | **The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)** (Boppana–Håstad–Zachos 1987, Schöning 1988) | [`Theorem.lean`](theorems/54-boppana-hastad-zachos-gi-ph/Theorem.lean) | [`proof.md`](theorems/54-boppana-hastad-zachos-gi-ph/proof.md) | [`audit.md`](theorems/54-boppana-hastad-zachos-gi-ph/audit.md) | [`paper.tex`](theorems/54-boppana-hastad-zachos-gi-ph/paper.tex) · [`paper.pdf`](theorems/54-boppana-hastad-zachos-gi-ph/paper.pdf) |
-| 55 | **Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$** (Fortnow 1997/2000, Williams 2006) | [`Theorem.lean`](theorems/55-fortnow-time-space-sat/Theorem.lean) | [`proof.md`](theorems/55-fortnow-time-space-sat/proof.md) | [`audit.md`](theorems/55-fortnow-time-space-sat/audit.md) | [`paper.tex`](theorems/55-fortnow-time-space-sat/paper.tex) · [`paper.pdf`](theorems/55-fortnow-time-space-sat/paper.pdf) |
+| 55 | **Fortnow's Time-Space Lower Bound for SAT** (Fortnow 1997/2000, Williams 2006) | [`Theorem.lean`](theorems/55-fortnow-time-space-sat/Theorem.lean) | [`proof.md`](theorems/55-fortnow-time-space-sat/proof.md) | [`audit.md`](theorems/55-fortnow-time-space-sat/audit.md) | [`paper.tex`](theorems/55-fortnow-time-space-sat/paper.tex) · [`paper.pdf`](theorems/55-fortnow-time-space-sat/paper.pdf) |
 | 56 | **Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$)** (Adleman 1978) | [`Theorem.lean`](theorems/56-adlemans-theorem-bpp-ppoly/Theorem.lean) | [`proof.md`](theorems/56-adlemans-theorem-bpp-ppoly/proof.md) | [`audit.md`](theorems/56-adlemans-theorem-bpp-ppoly/audit.md) | [`paper.tex`](theorems/56-adlemans-theorem-bpp-ppoly/paper.tex) · [`paper.pdf`](theorems/56-adlemans-theorem-bpp-ppoly/paper.pdf) |
 | 57 | **The Aaronson–Wigderson Algebrization Barrier** (Aaronson–Wigderson 2008/2009) | [`Theorem.lean`](theorems/57-aaronson-wigderson-algebrization/Theorem.lean) | [`proof.md`](theorems/57-aaronson-wigderson-algebrization/proof.md) | [`audit.md`](theorems/57-aaronson-wigderson-algebrization/audit.md) | [`paper.tex`](theorems/57-aaronson-wigderson-algebrization/paper.tex) · [`paper.pdf`](theorems/57-aaronson-wigderson-algebrization/paper.pdf) |
 | 58 | **Dinur's PCP Gap Amplification Theorem** (Dinur 2006/2007) | [`Theorem.lean`](theorems/58-dinur-pcp-gap-amplification/Theorem.lean) | [`proof.md`](theorems/58-dinur-pcp-gap-amplification/proof.md) | [`audit.md`](theorems/58-dinur-pcp-gap-amplification/audit.md) | [`paper.tex`](theorems/58-dinur-pcp-gap-amplification/paper.tex) · [`paper.pdf`](theorems/58-dinur-pcp-gap-amplification/paper.pdf) |
 | 59 | **Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$: Algorithms to Lower Bounds)** (Williams 2010/2011/2014) | [`Theorem.lean`](theorems/59-williams-nexp-not-in-acc0/Theorem.lean) | [`proof.md`](theorems/59-williams-nexp-not-in-acc0/proof.md) | [`audit.md`](theorems/59-williams-nexp-not-in-acc0/audit.md) | [`paper.tex`](theorems/59-williams-nexp-not-in-acc0/paper.tex) · [`paper.pdf`](theorems/59-williams-nexp-not-in-acc0/paper.pdf) |
 | 60 | **Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample** (Fortnow 1989, Feige 1991, Raz 1995/1998) | [`Theorem.lean`](theorems/60-raz-parallel-repetition-core/Theorem.lean) | [`proof.md`](theorems/60-raz-parallel-repetition-core/proof.md) | [`audit.md`](theorems/60-raz-parallel-repetition-core/audit.md) | [`paper.tex`](theorems/60-raz-parallel-repetition-core/paper.tex) · [`paper.pdf`](theorems/60-raz-parallel-repetition-core/paper.pdf) |
 | 61 | **Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product** (RVW 2000, Reingold 2005/2008) | [`Theorem.lean`](theorems/61-reingold-ustcon-in-l/Theorem.lean) | [`proof.md`](theorems/61-reingold-ustcon-in-l/proof.md) | [`audit.md`](theorems/61-reingold-ustcon-in-l/audit.md) | [`paper.tex`](theorems/61-reingold-ustcon-in-l/paper.tex) · [`paper.pdf`](theorems/61-reingold-ustcon-in-l/paper.pdf) |
-| 62 | **Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$** (Gill 1977, Valiant 1979) | [`Theorem.lean`](theorems/62-toda-valiant-counting-classes/Theorem.lean) | [`proof.md`](theorems/62-toda-valiant-counting-classes/proof.md) | [`audit.md`](theorems/62-toda-valiant-counting-classes/audit.md) | [`paper.tex`](theorems/62-toda-valiant-counting-classes/paper.tex) · [`paper.pdf`](theorems/62-toda-valiant-counting-classes/paper.pdf) |
+| 62 | **Counting Complexity: #P Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$** (Gill 1977, Valiant 1979) | [`Theorem.lean`](theorems/62-toda-valiant-counting-classes/Theorem.lean) | [`proof.md`](theorems/62-toda-valiant-counting-classes/proof.md) | [`audit.md`](theorems/62-toda-valiant-counting-classes/audit.md) | [`paper.tex`](theorems/62-toda-valiant-counting-classes/paper.tex) · [`paper.pdf`](theorems/62-toda-valiant-counting-classes/paper.pdf) |
 | 63 | **Kolmogorov Complexity & the Incompressibility Method** (Kolmogorov 1965, Paul–Seiferas–Simon) | [`Theorem.lean`](theorems/63-kolmogorov-incompressibility/Theorem.lean) | [`proof.md`](theorems/63-kolmogorov-incompressibility/proof.md) | [`audit.md`](theorems/63-kolmogorov-incompressibility/audit.md) | [`paper.tex`](theorems/63-kolmogorov-incompressibility/paper.tex) · [`paper.pdf`](theorems/63-kolmogorov-incompressibility/paper.pdf) |
 | 64 | **Yao's XOR Lemma (Hardness Amplification from Hardcore Sets)** (Yao 1982, GNW 1995, Impagliazzo 1995) | [`Theorem.lean`](theorems/64-yaos-xor-lemma/Theorem.lean) | [`proof.md`](theorems/64-yaos-xor-lemma/proof.md) | [`audit.md`](theorems/64-yaos-xor-lemma/audit.md) | [`paper.tex`](theorems/64-yaos-xor-lemma/paper.tex) · [`paper.pdf`](theorems/64-yaos-xor-lemma/paper.pdf) |
 | 65 | **Ambainis's Quantum Adversary Bound** (Ambainis 2000/2002) | [`Theorem.lean`](theorems/65-ambainis-quantum-adversary/Theorem.lean) | [`proof.md`](theorems/65-ambainis-quantum-adversary/proof.md) | [`audit.md`](theorems/65-ambainis-quantum-adversary/audit.md) | [`paper.tex`](theorems/65-ambainis-quantum-adversary/paper.tex) · [`paper.pdf`](theorems/65-ambainis-quantum-adversary/paper.pdf) |
@@ -75,7 +75,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 67 | **Rice's Theorem (Undecidability of Non-Trivial Semantic Properties)** (Rice 1953) | [`Theorem.lean`](theorems/67-rices-theorem/Theorem.lean) | [`proof.md`](theorems/67-rices-theorem/proof.md) | [`audit.md`](theorems/67-rices-theorem/audit.md) | [`paper.tex`](theorems/67-rices-theorem/paper.tex) · [`paper.pdf`](theorems/67-rices-theorem/paper.pdf) |
 | 68 | **Spira's Formula Depth Balancing Theorem ($O(\log L)$ Depth)** (Spira 1971) | [`Theorem.lean`](theorems/68-spira-formula-balancing/Theorem.lean) | [`proof.md`](theorems/68-spira-formula-balancing/proof.md) | [`audit.md`](theorems/68-spira-formula-balancing/audit.md) | [`paper.tex`](theorems/68-spira-formula-balancing/paper.tex) · [`paper.pdf`](theorems/68-spira-formula-balancing/paper.pdf) |
 | 69 | **Nisan's Space-Bounded PRG ($\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$)** (Nisan 1990) | [`Theorem.lean`](theorems/69-nisan-space-prg/Theorem.lean) | [`proof.md`](theorems/69-nisan-space-prg/proof.md) | [`audit.md`](theorems/69-nisan-space-prg/audit.md) | [`paper.tex`](theorems/69-nisan-space-prg/paper.tex) · [`paper.pdf`](theorems/69-nisan-space-prg/paper.pdf) |
-| 70 | **Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability** (Håstad 1997/2001) | [`Theorem.lean`](theorems/70-hastad-3bit-pcp-max3sat/Theorem.lean) | [`proof.md`](theorems/70-hastad-3bit-pcp-max3sat/proof.md) | [`audit.md`](theorems/70-hastad-3bit-pcp-max3sat/audit.md) | [`paper.tex`](theorems/70-hastad-3bit-pcp-max3sat/paper.tex) · [`paper.pdf`](theorems/70-hastad-3bit-pcp-max3sat/paper.pdf) |
+| 70 | **Håstad's 3-Bit PCP & Optimal 7/8 Max-3SAT Inapproximability** (Håstad 1997/2001) | [`Theorem.lean`](theorems/70-hastad-3bit-pcp-max3sat/Theorem.lean) | [`proof.md`](theorems/70-hastad-3bit-pcp-max3sat/proof.md) | [`audit.md`](theorems/70-hastad-3bit-pcp-max3sat/audit.md) | [`paper.tex`](theorems/70-hastad-3bit-pcp-max3sat/paper.tex) · [`paper.pdf`](theorems/70-hastad-3bit-pcp-max3sat/paper.pdf) |
 | 71 | **Kleene's Recursion Theorem (Fixed-Point Theorem, Quines & Rice's Theorem)** (Kleene 1938) | [`Theorem.lean`](theorems/71-kleenes-recursion-theorem/Theorem.lean) | [`proof.md`](theorems/71-kleenes-recursion-theorem/proof.md) | [`audit.md`](theorems/71-kleenes-recursion-theorem/audit.md) | [`paper.tex`](theorems/71-kleenes-recursion-theorem/paper.tex) · [`paper.pdf`](theorems/71-kleenes-recursion-theorem/paper.pdf) |
 | 72 | **The Myhill–Nerode Theorem (Exact Characterization of Regular Languages)** (Myhill 1957, Nerode 1958) | [`Theorem.lean`](theorems/72-myhill-nerode-theorem/Theorem.lean) | [`proof.md`](theorems/72-myhill-nerode-theorem/proof.md) | [`audit.md`](theorems/72-myhill-nerode-theorem/audit.md) | [`paper.tex`](theorems/72-myhill-nerode-theorem/paper.tex) · [`paper.pdf`](theorems/72-myhill-nerode-theorem/paper.pdf) |
 | 73 | **Stockmeyer's Approximate Counting Theorem** (Stockmeyer 1983/1985) | [`Theorem.lean`](theorems/73-stockmeyer-approximate-counting/Theorem.lean) | [`proof.md`](theorems/73-stockmeyer-approximate-counting/proof.md) | [`audit.md`](theorems/73-stockmeyer-approximate-counting/audit.md) | [`paper.tex`](theorems/73-stockmeyer-approximate-counting/paper.tex) · [`paper.pdf`](theorems/73-stockmeyer-approximate-counting/paper.pdf) |
@@ -84,7 +84,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 76 | **BBBV $\Omega(\sqrt{N})$ Quantum Search Lower Bound** (BBBV 1997) | [`Theorem.lean`](theorems/76-bbbv-quantum-search-lower-bound/Theorem.lean) | [`proof.md`](theorems/76-bbbv-quantum-search-lower-bound/proof.md) | [`audit.md`](theorems/76-bbbv-quantum-search-lower-bound/audit.md) | [`paper.tex`](theorems/76-bbbv-quantum-search-lower-bound/paper.tex) · [`paper.pdf`](theorems/76-bbbv-quantum-search-lower-bound/paper.pdf) |
 | 77 | **Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$: Descriptive Complexity)** (Fagin 1974) | [`Theorem.lean`](theorems/77-fagins-theorem-np-so/Theorem.lean) | [`proof.md`](theorems/77-fagins-theorem-np-so/proof.md) | [`audit.md`](theorems/77-fagins-theorem-np-so/audit.md) | [`paper.tex`](theorems/77-fagins-theorem-np-so/paper.tex) · [`paper.pdf`](theorems/77-fagins-theorem-np-so/paper.pdf) |
 | 78 | **Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$** (Fraïssé 1954, Ehrenfeucht 1961) | [`Theorem.lean`](theorems/78-ehrenfeucht-fraisse-games/Theorem.lean) | [`proof.md`](theorems/78-ehrenfeucht-fraisse-games/proof.md) | [`audit.md`](theorems/78-ehrenfeucht-fraisse-games/audit.md) | [`paper.tex`](theorems/78-ehrenfeucht-fraisse-games/paper.tex) · [`paper.pdf`](theorems/78-ehrenfeucht-fraisse-games/paper.pdf) |
-| 79 | **Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$** (Razborov 1985, Alon–Boppana 1987) | [`Theorem.lean`](theorems/79-razborov-monotone-clique/Theorem.lean) | [`proof.md`](theorems/79-razborov-monotone-clique/proof.md) | [`audit.md`](theorems/79-razborov-monotone-clique/audit.md) | [`paper.tex`](theorems/79-razborov-monotone-clique/paper.tex) · [`paper.pdf`](theorems/79-razborov-monotone-clique/paper.pdf) |
+| 79 | **Razborov's Monotone Circuit Lower Bound for CLIQUE** (Razborov 1985, Alon–Boppana 1987) | [`Theorem.lean`](theorems/79-razborov-monotone-clique/Theorem.lean) | [`proof.md`](theorems/79-razborov-monotone-clique/proof.md) | [`audit.md`](theorems/79-razborov-monotone-clique/audit.md) | [`paper.tex`](theorems/79-razborov-monotone-clique/paper.tex) · [`paper.pdf`](theorems/79-razborov-monotone-clique/paper.pdf) |
 | 80 | **Immerman–Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)** (Immerman 1982/1986, Vardi 1982) | [`Theorem.lean`](theorems/80-immerman-vardi-p-lfp/Theorem.lean) | [`proof.md`](theorems/80-immerman-vardi-p-lfp/proof.md) | [`audit.md`](theorems/80-immerman-vardi-p-lfp/audit.md) | [`paper.tex`](theorems/80-immerman-vardi-p-lfp/paper.tex) · [`paper.pdf`](theorems/80-immerman-vardi-p-lfp/paper.pdf) |
 | 81 | **Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch** (Alon–Matias–Szegedy 1996/1999) | [`Theorem.lean`](theorems/81-ams-f2-streaming-sketch/Theorem.lean) | [`proof.md`](theorems/81-ams-f2-streaming-sketch/proof.md) | [`audit.md`](theorems/81-ams-f2-streaming-sketch/audit.md) | [`paper.tex`](theorems/81-ams-f2-streaming-sketch/paper.tex) · [`paper.pdf`](theorems/81-ams-f2-streaming-sketch/paper.pdf) |
 | 82 | **VSBR Algebraic Circuit Depth Reduction** (Valiant–Skyum–Berkowitz–Rackoff 1983) | [`Theorem.lean`](theorems/82-vsbr-depth-reduction/Theorem.lean) | [`proof.md`](theorems/82-vsbr-depth-reduction/proof.md) | [`audit.md`](theorems/82-vsbr-depth-reduction/audit.md) | [`paper.tex`](theorems/82-vsbr-depth-reduction/paper.tex) · [`paper.pdf`](theorems/82-vsbr-depth-reduction/paper.pdf) |
@@ -96,7 +96,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 88 | **Nayak's Quantum Random Access Code Lower Bound** (Nayak 1999) | [`Theorem.lean`](theorems/88-nayak-quantum-rac-bound/Theorem.lean) | [`proof.md`](theorems/88-nayak-quantum-rac-bound/proof.md) | [`audit.md`](theorems/88-nayak-quantum-rac-bound/audit.md) | [`paper.tex`](theorems/88-nayak-quantum-rac-bound/paper.tex) · [`paper.pdf`](theorems/88-nayak-quantum-rac-bound/paper.pdf) |
 | 89 | **Deutsch–Jozsa & Simon's Quantum Query Separations** (Deutsch–Jozsa 1992, Simon 1994) | [`Theorem.lean`](theorems/89-simon-deutsch-jozsa-separations/Theorem.lean) | [`proof.md`](theorems/89-simon-deutsch-jozsa-separations/proof.md) | [`audit.md`](theorems/89-simon-deutsch-jozsa-separations/audit.md) | [`paper.tex`](theorems/89-simon-deutsch-jozsa-separations/paper.tex) · [`paper.pdf`](theorems/89-simon-deutsch-jozsa-separations/paper.pdf) |
 | 90 | **Tseitin Resolution Width Lower Bound** (Tseitin 1968, Urquhart 1987, BSW 2001) | [`Theorem.lean`](theorems/90-tseitin-resolution-width/Theorem.lean) | [`proof.md`](theorems/90-tseitin-resolution-width/proof.md) | [`audit.md`](theorems/90-tseitin-resolution-width/audit.md) | [`paper.tex`](theorems/90-tseitin-resolution-width/paper.tex) · [`paper.pdf`](theorems/90-tseitin-resolution-width/paper.pdf) |
-| 91 | **Fortune's Theorem (Sparse $\mathbf{coNP}$-Hard Sets)** (Fortune 1979) | [`Theorem.lean`](theorems/91-fortunes-theorem-sparse-conp/Theorem.lean) | [`proof.md`](theorems/91-fortunes-theorem-sparse-conp/proof.md) | [`audit.md`](theorems/91-fortunes-theorem-sparse-conp/audit.md) | [`paper.tex`](theorems/91-fortunes-theorem-sparse-conp/paper.tex) · [`paper.pdf`](theorems/91-fortunes-theorem-sparse-conp/paper.pdf) |
+| 91 | **Fortune's Theorem (Sparse coNP-Hard Sets)** (Fortune 1979) | [`Theorem.lean`](theorems/91-fortunes-theorem-sparse-conp/Theorem.lean) | [`proof.md`](theorems/91-fortunes-theorem-sparse-conp/proof.md) | [`audit.md`](theorems/91-fortunes-theorem-sparse-conp/audit.md) | [`paper.tex`](theorems/91-fortunes-theorem-sparse-conp/paper.tex) · [`paper.pdf`](theorems/91-fortunes-theorem-sparse-conp/paper.pdf) |
 | 92 | **Schöning's Low Hierarchy Theorem** (Schöning 1983) | [`Theorem.lean`](theorems/92-schonings-low-hierarchy/Theorem.lean) | [`proof.md`](theorems/92-schonings-low-hierarchy/proof.md) | [`audit.md`](theorems/92-schonings-low-hierarchy/audit.md) | [`paper.tex`](theorems/92-schonings-low-hierarchy/paper.tex) · [`paper.pdf`](theorems/92-schonings-low-hierarchy/paper.pdf) |
 | 93 | **Grädel's Theorem ($\mathbf{NL} = \mathbf{SO}\text{-Krom}$)** (Grädel 1991/1992) | [`Theorem.lean`](theorems/93-gradels-theorem-nl-so-krom/Theorem.lean) | [`proof.md`](theorems/93-gradels-theorem-nl-so-krom/proof.md) | [`audit.md`](theorems/93-gradels-theorem-nl-so-krom/audit.md) | [`paper.tex`](theorems/93-gradels-theorem-nl-so-krom/paper.tex) · [`paper.pdf`](theorems/93-gradels-theorem-nl-so-krom/paper.pdf) |
 | 94 | **The First-Order 0–1 Law on Random Graphs** (Glebskii et al. 1969, Fagin 1976) | [`Theorem.lean`](theorems/94-fo-zero-one-law-random-graphs/Theorem.lean) | [`proof.md`](theorems/94-fo-zero-one-law-random-graphs/proof.md) | [`audit.md`](theorems/94-fo-zero-one-law-random-graphs/audit.md) | [`paper.tex`](theorems/94-fo-zero-one-law-random-graphs/paper.tex) · [`paper.pdf`](theorems/94-fo-zero-one-law-random-graphs/paper.pdf) |
@@ -104,7 +104,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 96 | **The CYK Algorithm and Parikh's Theorem** (Cocke–Younger–Kasami 1967, Parikh 1966) | [`Theorem.lean`](theorems/96-cyk-and-parikhs-theorem/Theorem.lean) | [`proof.md`](theorems/96-cyk-and-parikhs-theorem/proof.md) | [`audit.md`](theorems/96-cyk-and-parikhs-theorem/audit.md) | [`paper.tex`](theorems/96-cyk-and-parikhs-theorem/paper.tex) · [`paper.pdf`](theorems/96-cyk-and-parikhs-theorem/paper.pdf) |
 | 97 | **Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$** (Karp 1972, GJS 1976) | [`Theorem.lean`](theorems/97-karp-3sat-3col-hamcycle/Theorem.lean) | [`proof.md`](theorems/97-karp-3sat-3col-hamcycle/proof.md) | [`audit.md`](theorems/97-karp-3sat-3col-hamcycle/audit.md) | [`paper.tex`](theorems/97-karp-3sat-3col-hamcycle/paper.tex) · [`paper.pdf`](theorems/97-karp-3sat-3col-hamcycle/paper.pdf) |
 | 98 | **Black–White Pebbling Games and Time–Space Tradeoffs** (Cook 1974, PTC 1977, GLT 1980) | [`Theorem.lean`](theorems/98-black-white-pebbling-tradeoffs/Theorem.lean) | [`proof.md`](theorems/98-black-white-pebbling-tradeoffs/proof.md) | [`audit.md`](theorems/98-black-white-pebbling-tradeoffs/audit.md) | [`paper.tex`](theorems/98-black-white-pebbling-tradeoffs/paper.tex) · [`paper.pdf`](theorems/98-black-white-pebbling-tradeoffs/paper.pdf) |
-| 99 | **Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification** (Chor–Goldreich 1989, Cohen–Wigderson 1989) | [`Theorem.lean`](theorems/99-pairwise-hitting-chebyshev/Theorem.lean) | [`proof.md`](theorems/99-pairwise-hitting-chebyshev/proof.md) | [`audit.md`](theorems/99-pairwise-hitting-chebyshev/audit.md) | [`paper.tex`](theorems/99-pairwise-hitting-chebyshev/paper.tex) · [`paper.pdf`](theorems/99-pairwise-hitting-chebyshev/paper.pdf) |
+| 99 | **Pairwise-Independent Hitting Sets, Chebyshev & RP Amplification** (Chor–Goldreich 1989, Cohen–Wigderson 1989) | [`Theorem.lean`](theorems/99-pairwise-hitting-chebyshev/Theorem.lean) | [`proof.md`](theorems/99-pairwise-hitting-chebyshev/proof.md) | [`audit.md`](theorems/99-pairwise-hitting-chebyshev/audit.md) | [`paper.tex`](theorems/99-pairwise-hitting-chebyshev/paper.tex) · [`paper.pdf`](theorems/99-pairwise-hitting-chebyshev/paper.pdf) |
 | 100 | **Gödel's Speedup Theorem** (Gödel 1936) | [`Theorem.lean`](theorems/100-godels-speedup-theorem/Theorem.lean) | [`proof.md`](theorems/100-godels-speedup-theorem/proof.md) | [`audit.md`](theorems/100-godels-speedup-theorem/audit.md) | [`paper.tex`](theorems/100-godels-speedup-theorem/paper.tex) · [`paper.pdf`](theorems/100-godels-speedup-theorem/paper.pdf) |
 | 101 | **Schaefer's Dichotomy Theorem** (Schaefer 1978) | [`Theorem.lean`](theorems/101-schaefers-dichotomy-theorem/Theorem.lean) | [`proof.md`](theorems/101-schaefers-dichotomy-theorem/proof.md) | [`audit.md`](theorems/101-schaefers-dichotomy-theorem/audit.md) | [`paper.tex`](theorems/101-schaefers-dichotomy-theorem/paper.tex) · [`paper.pdf`](theorems/101-schaefers-dichotomy-theorem/paper.pdf) |
 | 102 | **Berman–Hartmanis Padding Lemma & Isomorphism Theorem** (Berman–Hartmanis 1977) | [`Theorem.lean`](theorems/102-berman-hartmanis-isomorphism/Theorem.lean) | [`proof.md`](theorems/102-berman-hartmanis-isomorphism/proof.md) | [`audit.md`](theorems/102-berman-hartmanis-isomorphism/audit.md) | [`paper.tex`](theorems/102-berman-hartmanis-isomorphism/paper.tex) · [`paper.pdf`](theorems/102-berman-hartmanis-isomorphism/paper.pdf) |
@@ -124,7 +124,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 116 | **Polynomial Calculus Degree Lower Bound Framework** (CEI 1996, Razborov 1998) | [`Theorem.lean`](theorems/116-polynomial-calculus-degree-lower-bound/Theorem.lean) | [`proof.md`](theorems/116-polynomial-calculus-degree-lower-bound/proof.md) | [`audit.md`](theorems/116-polynomial-calculus-degree-lower-bound/audit.md) | [`paper.tex`](theorems/116-polynomial-calculus-degree-lower-bound/paper.tex) · [`paper.pdf`](theorems/116-polynomial-calculus-degree-lower-bound/paper.pdf) |
 | 117 | **The Cook–Reckhow Theorem (Propositional Proof Systems & $\mathbf{NP} = \mathbf{coNP}$)** (Cook–Reckhow 1979) | [`Theorem.lean`](theorems/117-cook-reckhow-theorem/Theorem.lean) | [`proof.md`](theorems/117-cook-reckhow-theorem/proof.md) | [`audit.md`](theorems/117-cook-reckhow-theorem/audit.md) | [`paper.tex`](theorems/117-cook-reckhow-theorem/paper.tex) · [`paper.pdf`](theorems/117-cook-reckhow-theorem/paper.pdf) |
 | 118 | **The Baur–Strassen Theorem (Reverse-Mode AD & Partial Derivatives)** (Baur–Strassen 1983) | [`Theorem.lean`](theorems/118-baur-strassen-theorem/Theorem.lean) | [`proof.md`](theorems/118-baur-strassen-theorem/proof.md) | [`audit.md`](theorems/118-baur-strassen-theorem/audit.md) | [`paper.tex`](theorems/118-baur-strassen-theorem/paper.tex) · [`paper.pdf`](theorems/118-baur-strassen-theorem/paper.pdf) |
-| 119 | **The Leftover Hash Lemma (Universal Hashing & $L_2$ Extraction)** (ILL 1989, HÅSTAD et al. 1999) | [`Theorem.lean`](theorems/119-leftover-hash-lemma/Theorem.lean) | [`proof.md`](theorems/119-leftover-hash-lemma/proof.md) | [`audit.md`](theorems/119-leftover-hash-lemma/audit.md) | [`paper.tex`](theorems/119-leftover-hash-lemma/paper.tex) · [`paper.pdf`](theorems/119-leftover-hash-lemma/paper.pdf) |
+| 119 | **The Leftover Hash Lemma (Universal Hashing & $L_2$ Extraction)** (ILL 1989, Håstad et al. 1999) | [`Theorem.lean`](theorems/119-leftover-hash-lemma/Theorem.lean) | [`proof.md`](theorems/119-leftover-hash-lemma/proof.md) | [`audit.md`](theorems/119-leftover-hash-lemma/audit.md) | [`paper.tex`](theorems/119-leftover-hash-lemma/paper.tex) · [`paper.pdf`](theorems/119-leftover-hash-lemma/paper.pdf) |
 | 120 | **Yao's Next-Bit Test Theorem** (Yao 1982) | [`Theorem.lean`](theorems/120-yaos-next-bit-test/Theorem.lean) | [`proof.md`](theorems/120-yaos-next-bit-test/proof.md) | [`audit.md`](theorems/120-yaos-next-bit-test/audit.md) | [`paper.tex`](theorems/120-yaos-next-bit-test/paper.tex) · [`paper.pdf`](theorems/120-yaos-next-bit-test/paper.pdf) |
 | 121 | **Goldreich–Goldwasser–Micali (GGM) PRF Construction** (GGM 1986) | [`Theorem.lean`](theorems/121-ggm-prf-construction/Theorem.lean) | [`proof.md`](theorems/121-ggm-prf-construction/proof.md) | [`audit.md`](theorems/121-ggm-prf-construction/audit.md) | [`paper.tex`](theorems/121-ggm-prf-construction/paper.tex) · [`paper.pdf`](theorems/121-ggm-prf-construction/paper.pdf) |
 | 122 | **PPAD End-of-the-Line & Sperner's Lemma Core** (Sperner 1928, Papadimitriou 1994) | [`Theorem.lean`](theorems/122-sperner-lemma-ppad/Theorem.lean) | [`proof.md`](theorems/122-sperner-lemma-ppad/proof.md) | [`audit.md`](theorems/122-sperner-lemma-ppad/audit.md) | [`paper.tex`](theorems/122-sperner-lemma-ppad/paper.tex) · [`paper.pdf`](theorems/122-sperner-lemma-ppad/paper.pdf) |
@@ -142,27 +142,27 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Formalized Statements:**
   - `cantor_no_surjection`: No function $f : \alpha \to (\alpha \to \mathrm{Bool})$ is surjective.
   - `halting_undecidable`: In any computability model with injective pairing $\lfloor \alpha, x \rfloor$, universal evaluation, and an effective diagonalizer, $\mathrm{HALT} = \{\lfloor \alpha, x \rfloor : M_\alpha(x) \text{ halts}\}$ is undecidable.
-  - `decidable_iff_recognizable_and_co_recognizable`: $L$ is decidable if and only if both $L$ and $\overline{L}$ are Turing-recognizable.
-  - `halt_compl_not_recognizable`: Assuming $\mathrm{HALT}$ is Turing-recognizable, $\overline{\mathrm{HALT}}$ is not Turing-recognizable.
-- **Proof Architecture & Axioms:** Constructs the anti-diagonal machine $D = M_\beta$ that runs a hypothetical decider $H$ on $\lfloor \alpha, \alpha \rfloor$ and flips its halting behavior; evaluating $M_\beta(\beta)$ yields an immediate contradiction. Notably, `halting_undecidable` is completely constructive and depends on **zero Lean axioms**; Post's theorem uses only `[propext, Classical.choice, Quot.sound]`.
+  - `decidable_iff_recognizable_and_co_recognizable`: *L* is decidable if and only if both *L* and $\overline{L}$ are Turing-recognizable.
+  - `halt_compl_not_recognizable`: Assuming HALT is Turing-recognizable, $\overline{\mathrm{HALT}}$ is not Turing-recognizable.
+- **Proof Architecture & Axioms:** Constructs the anti-diagonal machine $D = M_\beta$ that runs a hypothetical decider *H* on $\lfloor \alpha, \alpha \rfloor$ and flips its halting behavior; evaluating $M_\beta(\beta)$ yields an immediate contradiction. Notably, `halting_undecidable` is completely constructive and depends on **zero Lean axioms**; Post's theorem uses only `[propext, Classical.choice, Quot.sound]`.
 
 ### 02. Implication Graph Characterization of 2-SAT
 - **Directory:** [`theorems/02-2sat-implication-graph/`](theorems/02-2sat-implication-graph/)
-- **Historical Context:** Whereas 3-SAT is $\mathbf{NP}$-complete (Cook 1971, Levin 1973), 2-SAT is solvable in linear time and is $\mathbf{NL}$-complete. Following Krom (1967) and Even–Itai–Shamir (1976), Aspvall, Plass, and Tarjan (1979) gave the canonical implication-graph characterization: a 2-CNF formula $\varphi$ is satisfiable iff no variable $x_i$ and its negation $\neg x_i$ are mutually reachable in $G_\varphi$.
+- **Historical Context:** Whereas 3-SAT is **NP**-complete (Cook 1971, Levin 1973), 2-SAT is solvable in linear time and is **NL**-complete. Following Krom (1967) and Even–Itai–Shamir (1976), Aspvall, Plass, and Tarjan (1979) gave the canonical implication-graph characterization: a 2-CNF formula $\varphi$ is satisfiable iff no variable $x_i$ and its negation $\neg x_i$ are mutually reachable in $G_\varphi$.
 - **Formalized Statements:**
   - `reach_contrapositive`: $u \leadsto v \implies \neg v \leadsto \neg u$ in $G_\varphi$.
   - `cycle_implies_unsat`: If $\exists i,\; x_i \leadsto \neg x_i \land \neg x_i \leadsto x_i$, then $\varphi$ is unsatisfiable.
   - `no_cycle_implies_sat`: If no variable lies in a contradictory cycle, then $\varphi$ is satisfiable.
   - `two_sat_iff_no_contradictory_cycle`: Full bidirectional equivalence over `Fin n`.
-- **Proof Architecture & Axioms:** For the converse, formalizes the iterative greedy partial-assignment closure (`extendPartial`), proving that picking an unassigned variable $x$ and a literal $\ell \in \{x, \neg x\}$ with $\neg(\ell \leadsto \neg \ell)$ and closing under reachability preserves consistency (`Closed φ P`) via two applications of contrapositive symmetry, terminating by strong induction on the unassigned variable count `countNone P`. Axioms: `[propext, Classical.choice, Quot.sound]` (`reach_contrapositive` uses zero axioms).
+- **Proof Architecture & Axioms:** For the converse, formalizes the iterative greedy partial-assignment closure (`extendPartial`), proving that picking an unassigned variable *x* and a literal $\ell \in \{x, \neg x\}$ with $\neg(\ell \leadsto \neg \ell)$ and closing under reachability preserves consistency (`Closed φ P`) via two applications of contrapositive symmetry, terminating by strong induction on the unassigned variable count `countNone P`. Axioms: `[propext, Classical.choice, Quot.sound]` (`reach_contrapositive` uses zero axioms).
 
-### 03. Vertex Cover–Independent Set Duality & Karp's Reductions from $\mathrm{SAT}$
+### 03. Vertex Cover–Independent Set Duality & Karp's Reductions from SAT
 - **Directory:** [`theorems/03-sat-indset-vertexcover-reductions/`](theorems/03-sat-indset-vertexcover-reductions/)
-- **Historical Context:** One year after Cook's 1971 theorem, Richard Karp (1972) showed that 21 foundational combinatorial problems are $\mathbf{NP}$-complete via polynomial-time many-one reductions, establishing gadget-based reductions from $\mathrm{SAT}$ to Independent Set ($\mathrm{INDSET}$) and Vertex Cover ($\mathrm{VERTEXCOVER}$).
+- **Historical Context:** One year after Cook's 1971 theorem, Richard Karp (1972) showed that 21 foundational combinatorial problems are **NP**-complete via polynomial-time many-one reductions, establishing gadget-based reductions from SAT to Independent Set (INDSET) and Vertex Cover (VERTEXCOVER).
 - **Formalized Statements:**
-  - `isVertexCover_iff_compl_isIndependentSet`: $S \subseteq V$ is a vertex cover of $G$ iff $V \setminus S$ is an independent set.
-  - `vertexCover_le_iff_independentSet_ge`: For $k \le N$, $G$ has a vertex cover of size $\le k$ iff $G$ has an independent set of size $\ge N - k$.
-  - `sat_iff_indset`: A CNF formula $\varphi$ with $m$ clauses is satisfiable iff its conflict graph $G_\varphi$ (clause cliques + complementary-literal conflict edges) has an independent set of size $\ge m$.
+  - `isVertexCover_iff_compl_isIndependentSet`: $S \subseteq V$ is a vertex cover of *G* iff $V \setminus S$ is an independent set.
+  - `vertexCover_le_iff_independentSet_ge`: For $k \le N$, *G* has a vertex cover of size $\le k$ iff *G* has an independent set of size $\ge N - k$.
+  - `sat_iff_indset`: A CNF formula $\varphi$ with *m* clauses is satisfiable iff its conflict graph $G_\varphi$ (clause cliques + complementary-literal conflict edges) has an independent set of size $\ge m$.
   - `sat_iff_vertexCover`: For $m \le N$, $\varphi$ is satisfiable iff $G_\varphi$ has a vertex cover of size $\le N - m$.
 - **Proof Architecture & Axioms:** Builds finite subset cardinality (`card`), complement summation (`card S + card (compl S) = N`), and fiber double-counting (`card_eq_sum_fibers`) from first principles to prove that any independent set of size $\ge m$ picks exactly one literal occurrence per clause, inducing a consistent satisfying assignment. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
@@ -172,7 +172,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Formalized Statements:**
   - `reachPow_zero_iff`: $\mathrm{Reach}(u, v, 0) \iff u = v \lor (u, v) \in E$.
   - `reachPow_succ_iff`: $\mathrm{Reach}(u, v, i + 1) \iff \exists w,\; \mathrm{Reach}(u, w, i) \land \mathrm{Reach}(w, v, i)$.
-  - `reachable_iff_reachWithin_pred` & `reachable_iff_reachPow`: In any $n$-vertex digraph, reachability is equivalent to reachability within $n - 1$ steps, and hence to $\mathrm{Reach}(s, t, i)$ whenever $n \le 2^i$.
+  - `reachable_iff_reachWithin_pred` & `reachable_iff_reachPow`: In any *n*-vertex digraph, reachability is equivalent to reachability within $n - 1$ steps, and hence to $\mathrm{Reach}(s, t, i)$ whenever $n \le 2^i$.
   - `savitchRec_iff_reachPow`: Full correctness of the executable recursive Boolean procedure `savitchRec adj u v i`.
   - `pspace_eq_npspace`: $\mathbf{PSPACE} = \mathbf{NPSPACE}$ derived from Savitch's inclusion and $\log_2 n \le n^c$.
 - **Proof Architecture & Axioms:** Proves the finite pigeonhole principle (`pigeonhole`) and explicit loop-excision walk shortening (`shorten_walk`) from scratch over `Fin n`. Axioms: `[propext, Classical.choice, Quot.sound]` (`pspace_eq_npspace` uses only `[propext, Quot.sound]`).
@@ -181,18 +181,18 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/05-schwartz-zippel-lemma/`](theorems/05-schwartz-zippel-lemma/)
 - **Historical Context:** Independently discovered by DeMillo and Lipton (1978), Zippel (1979), and Schwartz (1980), the Schwartz–Zippel Lemma is the foundation of randomized Polynomial Identity Testing ($\mathrm{PIT} \in \mathbf{coRP}$), algebraic interactive proofs ($\mathbf{IP} = \mathbf{PSPACE}$), and derandomization-to-lower-bound connections (Kabanets–Impagliazzo 2004).
 - **Formalized Statements:**
-  - `univariate_root_bound`: Any nonzero univariate integer polynomial of degree $\le d$ has at most $d$ roots in any duplicate-free finite list $S \subseteq \mathbb{Z}$.
-  - `schwartz_zippel`: For $n \ge 1$, any nonzero $n$-variable integer polynomial $P$ of total degree $\le d$ vanishes on at most $d \cdot |S|^{n - 1}$ points of the grid $S^n$ (equivalently $\Pr_{r \sim S^n}[P(r) = 0] \le d / |S|$).
-- **Proof Architecture & Axioms:** Implements constructive Ruffini synthetic division (`ruffini`) over `Int` to factor $(x - r)$ out of univariate polynomials and prove the base case via the integral domain property `Int.mul_eq_zero`. Models $n$-variable polynomials recursively (`MPoly 0 = Int`, `MPoly (n + 1) = List (MPoly n)`), extracts the highest nonzero $x_0$-coefficient $P_t$ (`leading_term`), and splits the grid sum over $P_t(r') = 0$ vs. $P_t(r') \neq 0$ by induction on $n$. Axioms: `[propext, Classical.choice, Quot.sound]`.
+  - `univariate_root_bound`: Any nonzero univariate integer polynomial of degree $\le d$ has at most *d* roots in any duplicate-free finite list $S \subseteq \mathbb{Z}$.
+  - `schwartz_zippel`: For $n \ge 1$, any nonzero *n*-variable integer polynomial *P* of total degree $\le d$ vanishes on at most $d \cdot |S|^{n - 1}$ points of the grid $S^n$ (equivalently $\Pr_{r \sim S^n}[P(r) = 0] \le d / |S|$).
+- **Proof Architecture & Axioms:** Implements constructive Ruffini synthetic division (`ruffini`) over `Int` to factor $(x - r)$ out of univariate polynomials and prove the base case via the integral domain property `Int.mul_eq_zero`. Models *n*-variable polynomials recursively (`MPoly 0 = Int`, `MPoly (n + 1) = List (MPoly n)`), extracts the highest nonzero $x_0$-coefficient $P_t$ (`leading_term`), and splits the grid sum over $P_t(r') = 0$ vs. $P_t(r') \neq 0$ by induction on *n*. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 06. Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$
 - **Directory:** [`theorems/06-communication-complexity-fooling-sets/`](theorems/06-communication-complexity-fooling-sets/)
-- **Historical Context:** Founded by Andrew Yao (1979), two-party communication complexity isolates the information-transfer bottleneck between Alice (holding $x$) and Bob (holding $y$), powering lower bounds for VLSI circuits, streaming algorithms, data structures, single-tape Turing machines, and circuit depth (Karchmer–Wigderson 1988).
+- **Historical Context:** Founded by Andrew Yao (1979), two-party communication complexity isolates the information-transfer bottleneck between Alice (holding *x*) and Bob (holding *y*), powering lower bounds for VLSI circuits, streaming algorithms, data structures, single-tape Turing machines, and circuit depth (Karchmer–Wigderson 1988).
 - **Formalized Statements:**
   - `Protocol.leaves_le_two_pow_depth`: Every protocol tree satisfies $\mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$.
   - `Protocol.transcript_rectangle` & `Protocol.transcript_monochromatic`: Every transcript induces a monochromatic combinatorial rectangle $A \times B \subseteq X \times Y$.
-  - `fooling_set_leaves_bound` & `fooling_set_depth_bound`: Any $b$-fooling set $S$ for $f$ forces $|S| \le \mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$ for every deterministic protocol $P$ computing $f$.
-  - `eq_comm_lower_bound`: Every deterministic protocol computing $\mathrm{EQ}_n$ on $n$-bit inputs has depth $\ge n$.
+  - `fooling_set_leaves_bound` & `fooling_set_depth_bound`: Any *b*-fooling set *S* for *f* forces $|S| \le \mathrm{leaves}(P) \le 2^{\mathrm{depth}(P)}$ for every deterministic protocol *P* computing *f*.
+  - `eq_comm_lower_bound`: Every deterministic protocol computing $\mathrm{EQ}_n$ on *n*-bit inputs has depth $\ge n$.
 - **Proof Architecture & Axioms:** Models deterministic protocols as inductive binary trees (`Protocol X Y`), proves rectangle closure by structural induction on transcripts, establishes injectivity of transcripts on fooling sets, and applies the bound to the diagonal fooling set of size $2^n$ for $\mathrm{EQ}_n$. Axioms: `[propext, Classical.choice, Quot.sound]` (`transcript_rectangle` uses only `[propext]`).
 
 ### 07. The Deterministic Time Hierarchy Theorem & $\mathbf{P} \subsetneq \mathbf{EXP}$
@@ -200,25 +200,25 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Hartmanis and Stearns (1965) established the first Time Hierarchy Theorem by replacing the halting oracle in Turing's diagonalization with a clocked universal simulator; Hennie and Stearns (1966) tightened the universal simulation overhead to $O(T \log T)$, yielding $f(n)\log f(n) = o(g(n)) \implies \mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$ and the unconditional separation $\mathbf{P} \subsetneq \mathbf{EXP}$.
 - **Formalized Statements:**
   - `pow_le_two_pow`, `poly_log_littleO`, `exp_log_littleO`: First-principles proofs over `Nat` that $n^c \le 2^n$ eventually, $n^a(\log_2 n^a + 1) = o(n^b)$ ($a < b$), and $2^n(\log_2 2^n + 1) = o(2^{2n})$.
-  - `time_hierarchy`: If $g$ is time-constructible and $f(n)(\log_2 f(n) + 1) = o(g(n))$, then $\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$.
+  - `time_hierarchy`: If *g* is time-constructible and $f(n)(\log_2 f(n) + 1) = o(g(n))$, then $\mathbf{DTIME}(f) \subsetneq \mathbf{DTIME}(g)$.
   - `dtime_poly_hierarchy` & `p_strict_subset_exp`: $\mathbf{DTIME}(n^a) \subsetneq \mathbf{DTIME}(n^b)$ ($a < b$) and $\mathbf{P} \subsetneq \mathbf{EXP}$.
 - **Proof Architecture & Axioms:** Combines elementary `Nat.log2` and `two_pow_ge_sq` ($m^2 \le 2^m$ for $m \ge 4$) growth bounds with padded machine descriptions (`padDesc`) and clocked diagonalization. Entirely constructive: depends only on `[propext, Quot.sound]` (zero `Classical.choice`).
 
 ### 08. The Space Hierarchy Theorem & $\mathbf{L} \subsetneq \mathbf{PSPACE}$
 - **Directory:** [`theorems/08-space-hierarchy-theorem/`](theorems/08-space-hierarchy-theorem/)
-- **Historical Context:** Stearns, Hartmanis, and Lewis (1965) proved that deterministic space exhibits an even sharper hierarchy than time: because a fixed universal machine simulates any $k$-tape machine with only a constant-factor space overhead (using an $O(g(n))$-bit step counter to detect loops), $f(n) = o(g(n))$ alone suffices to separate $\mathbf{DSPACE}(f)$ from $\mathbf{DSPACE}(g)$.
+- **Historical Context:** Stearns, Hartmanis, and Lewis (1965) proved that deterministic space exhibits an even sharper hierarchy than time: because a fixed universal machine simulates any *k*-tape machine with only a constant-factor space overhead (using an $O(g(n))$-bit step counter to detect loops), $f(n) = o(g(n))$ alone suffices to separate $\mathbf{DSPACE}(f)$ from $\mathbf{DSPACE}(g)$.
 - **Formalized Statements:**
   - `log2_succ_littleO_id` & `pow_littleO_pow`: $\log_2 n + 1 = o(n)$ and $n^a = o(n^b)$ ($a < b$).
-  - `space_hierarchy`: If $g$ is space-constructible and $f(n) = o(g(n))$, then $\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$.
+  - `space_hierarchy`: If *g* is space-constructible and $f(n) = o(g(n))$, then $\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$.
   - `dspace_poly_hierarchy` & `l_strict_subset_pspace`: $\mathbf{DSPACE}(n^a) \subsetneq \mathbf{DSPACE}(n^b)$ ($a < b$) and $\mathbf{L} \subsetneq \mathbf{PSPACE}$.
 - **Proof Architecture & Axioms:** Formalizes constant-factor space simulation diagonalization with padded descriptions and proves $\mathbf{L} \subsetneq \mathbf{DSPACE}(n) \subseteq \mathbf{PSPACE}$. Entirely constructive: depends only on `[propext, Quot.sound]`.
 
-### 09. Ladner's Theorem (Existence of $\mathbf{NP}$-Intermediate Languages)
+### 09. Ladner's Theorem (Existence of **NP**-Intermediate Languages)
 - **Directory:** [`theorems/09-ladners-theorem/`](theorems/09-ladners-theorem/)
-- **Historical Context:** In 1975, Richard E. Ladner proved that if $\mathbf{P} \neq \mathbf{NP}$, then $\mathbf{NP}$ does not split into just $\mathbf{P}$ and $\mathbf{NPC}$: there exist $\mathbf{NP}$-intermediate languages neither in $\mathbf{P}$ nor $\mathbf{NP}$-complete. His proof introduced *delayed diagonalization*, adaptively alternating between defeating polynomial-time deciders and polynomial-time reductions from $\mathrm{SAT}$.
+- **Historical Context:** In 1975, Richard E. Ladner proved that if $\mathbf{P} \neq \mathbf{NP}$, then **NP** does not split into just **P** and **NPC**: there exist **NP**-intermediate languages neither in **P** nor **NP**-complete. His proof introduced *delayed diagonalization*, adaptively alternating between defeating polynomial-time deciders and polynomial-time reductions from SAT.
 - **Formalized Statements:**
   - `step_fn_unbounded_or_eventually_const` & `step_fn_crosses`: Every step function $f : \mathbb{N} \to \mathbb{N}$ ($f(0) = 0$, $f(n+1) \in \{f(n), f(n)+1\}$) either tends to $\infty$ (crossing every integer $j \mapsto j+1$) or is eventually constant.
-  - `no_even_sticking_point` & `no_odd_sticking_point`: Under $\mathbf{P} \neq \mathbf{NP}$, the progress function $f$ cannot stick at any $2i$ (forcing $L_f \in \mathbf{P}$ and $L_f =^{\text{ae}} \mathrm{SAT}$) or any $2i+1$ (forcing $\mathrm{SAT} \le_p L_f$ with $L_f$ finite).
+  - `no_even_sticking_point` & `no_odd_sticking_point`: Under $\mathbf{P} \neq \mathbf{NP}$, the progress function *f* cannot stick at any $2i$ (forcing $L_f \in \mathbf{P}$ and $L_f =^{\text{ae}} \mathrm{SAT}$) or any $2i+1$ (forcing $\mathrm{SAT} \le_p L_f$ with $L_f$ finite).
   - `f_tends_to_infty`, `ladners_theorem`, & `np_ne_p_union_npc`: Under $\mathbf{P} \neq \mathbf{NP}$, $L_f = \{x : x \in \mathrm{SAT} \land f(|x|) \text{ is even}\} \in \mathbf{NP} \setminus (\mathbf{P} \cup \mathbf{NPC})$.
 - **Proof Architecture & Axioms:** Proves the discrete dichotomy and intermediate-value lemmas from first principles over `Nat`, then derives both sticking-point contradictions cleanly from the exhaustiveness-in-the-limit specification. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
@@ -228,43 +228,43 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Formalized Statements:**
   - `reachCount_zero`: $c_0 = |R_0(s)| = 1$.
   - `nodup_subset_eq_length_implies_mem`: Any duplicate-free list $L_1 \subseteq L_2$ with $|L_1| = |L_2|$ contains every element of $L_2$.
-  - `not_reachWithin_succ_iff_cert`: $v \notin R_{k+1}(s)$ iff there exists a duplicate-free list $L$ of $c_k$ vertices in $R_k(s)$ none of which equals $v$ or has an edge to $v$.
+  - `not_reachWithin_succ_iff_cert`: $v \notin R_{k+1}(s)$ iff there exists a duplicate-free list *L* of $c_k$ vertices in $R_k(s)$ none of which equals *v* or has an edge to *v*.
   - `reachCount_succ_iff_cert`: Exact unique certification of $c_{k+1}$ from $c_k$ via a cover $(Y, N)$ of $\mathrm{Fin}\,n$.
   - `not_reachable_iff_cert` & `nl_eq_conl`: Exact non-reachability certification for $\overline{\mathrm{STCON}}$ and the resulting closure $\mathbf{NL} = \mathbf{coNL}$.
-- **Proof Architecture & Axioms:** Proves the exhaustive-witness pigeonhole lemma and both directions of the inductive counting certificates directly on finite digraphs over `Fin n`, then deduces $\mathbf{NL} = \mathbf{coNL}$ from $\mathbf{NL}$-completeness of $\mathrm{STCON}$. Axioms: `[propext, Classical.choice, Quot.sound]`.
+- **Proof Architecture & Axioms:** Proves the exhaustive-witness pigeonhole lemma and both directions of the inductive counting certificates directly on finite digraphs over `Fin n`, then deduces $\mathbf{NL} = \mathbf{coNL}$ from **NL**-completeness of STCON. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 11. Shannon's Counting Lower Bound & Circuit Prefix Embedding
 - **Directory:** [`theorems/11-shannon-counting-circuit-hierarchy/`](theorems/11-shannon-counting-circuit-hierarchy/)
-- **Historical Context:** In 1949, Claude Shannon proved the first exponential circuit lower bound: almost every Boolean function on $n$ variables requires circuit size $\Omega(2^n / n)$, establishing the stark contrast between counting-based existence proofs and explicit $\mathbf{NP}$ lower bounds.
+- **Historical Context:** In 1949, Claude Shannon proved the first exponential circuit lower bound: almost every Boolean function on *n* variables requires circuit size $\Omega(2^n / n)$, establishing the stark contrast between counting-based existence proofs and explicit **NP** lower bounds.
 - **Formalized Statements:**
-  - `prefix_circuit_size_iff`: For $k \le n$, $g(x_1,\dots,x_n) = f(x_1,\dots,x_k)$ has a fan-in-2 Boolean circuit of size $\le s$ iff $f$ has a circuit of size $\le s$.
+  - `prefix_circuit_size_iff`: For $k \le n$, $g(x_1,\dots,x_n) = f(x_1,\dots,x_k)$ has a fan-in-2 Boolean circuit of size $\le s$ iff *f* has a circuit of size $\le s$.
   - `shannon_arithmetic` & `shannon_counting`: For every $n \ge 4$, the total number of fan-in-2 Boolean circuits of size $\le \lfloor 2^n / (8n) \rfloor$ is strictly less than $2^{2^n}$, so some Boolean function $f : (\mathrm{Fin}\,n \to \mathrm{Bool}) \to \mathrm{Bool}$ has no circuit of size $\le \lfloor 2^n / (8n) \rfloor$.
 - **Proof Architecture & Axioms:** Formalizes acyclic fan-in-2 circuit DAGs (`Circuit n s`), lifting/restriction maps, complete enumerations of circuits (`allCircuits`) and truth tables (`allBoolLists`), and pure integer-power counting bounds. Axioms: `[propext, Classical.choice, Quot.sound]` (`prefix_circuit_size_iff` uses only `[propext, Quot.sound]`).
 
-### 12. Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for $\mathrm{SAT}$)
+### 12. Weak Karp–Lipton Theorem (Decision-to-Search Self-Reduction for SAT)
 - **Directory:** [`theorems/12-weak-karp-lipton/`](theorems/12-weak-karp-lipton/)
-- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that $\mathbf{NP} \subseteq \mathbf{P/poly}$ collapses $\mathbf{PH}$ to $\mathbf{\Sigma_2^p}$. The crucial first step is turning a non-uniform decision circuit family $\{C_n\}$ for $\mathrm{SAT}$ into a polynomial-size search circuit family $\{D_n\}$ via downward self-reducibility.
+- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that $\mathbf{NP} \subseteq \mathbf{P/poly}$ collapses **PH** to $\mathbf{\Sigma_2^p}$. The crucial first step is turning a non-uniform decision circuit family $\{C_n\}$ for SAT into a polynomial-size search circuit family $\{D_n\}$ via downward self-reducibility.
 - **Formalized Statements:**
   - `Formula.eval_subst`: $(\varphi[x_i := b])(\alpha) = \varphi(\mathrm{update}\,\alpha\,i\,b)$.
-  - `weak_karp_lipton_correct`: Given any sound and complete decision oracle `decideSAT`, the $n$-query greedy self-reduction `findAssignment decideSAT φ` outputs a satisfying assignment for every satisfiable formula $\varphi$.
+  - `weak_karp_lipton_correct`: Given any sound and complete decision oracle `decideSAT`, the *n*-query greedy self-reduction `findAssignment decideSAT φ` outputs a satisfying assignment for every satisfiable formula $\varphi$.
   - `weak_karp_lipton_lex_min`: `findAssignment decideSAT φ` outputs the **lexicographically smallest** satisfying assignment of $\varphi$.
 - **Proof Architecture & Axioms:** Proves the loop invariant (`selfReduceAux_inv`) across stages $k = 0, \dots, n$ constructively. Entirely free of `Classical.choice`: depends only on `[propext, Quot.sound]`.
 
 ### 13. Karchmer–Wigderson Games (Formula Depth Equals Communication Complexity)
 - **Directory:** [`theorems/13-karchmer-wigderson-games/`](theorems/13-karchmer-wigderson-games/)
-- **Historical Context:** In 1988, Mauricio Karchmer and Avi Wigderson proved that the minimum depth of a fan-in-2 De Morgan formula computing any non-constant Boolean function $f$ is *identically equal* to the deterministic communication complexity of the search relation $\mathrm{KW}_f$ (given $x \in f^{-1}(1)$ and $y \in f^{-1}(0)$, find $i$ with $x_i \neq y_i$).
+- **Historical Context:** In 1988, Mauricio Karchmer and Avi Wigderson proved that the minimum depth of a fan-in-2 De Morgan formula computing any non-constant Boolean function *f* is *identically equal* to the deterministic communication complexity of the search relation $\mathrm{KW}_f$ (given $x \in f^{-1}(1)$ and $y \in f^{-1}(0)$, find *i* with $x_i \neq y_i$).
 - **Formalized Statements:**
-  - `formula_to_kwProtocol`: Every De Morgan formula $F$ computing $f$ yields a KW protocol $P$ solving $\mathrm{KW}_f$ with $P.\mathrm{depth} \le F.\mathrm{depth}$.
-  - `kwProtocol_to_formula`: Every KW protocol $P$ solving $\mathrm{KW}_f$ yields a De Morgan formula $F$ computing $f$ with $F.\mathrm{depth} \le P.\mathrm{depth}$.
+  - `formula_to_kwProtocol`: Every De Morgan formula *F* computing *f* yields a KW protocol *P* solving $\mathrm{KW}_f$ with $P.\mathrm{depth} \le F.\mathrm{depth}$.
+  - `kwProtocol_to_formula`: Every KW protocol *P* solving $\mathrm{KW}_f$ yields a De Morgan formula *F* computing *f* with $F.\mathrm{depth} \le P.\mathrm{depth}$.
   - `karchmer_wigderson_theorem`: Exact bidirectional depth equivalence for all $d \in \mathbb{N}$.
 - **Proof Architecture & Axioms:** Direct structural induction on `DMFormula n` and `KWProtocol n` (with empty-branch bypass preserving exact depth). Axioms: `[propext, Classical.choice, Quot.sound]` (`formula_to_kwProtocol` uses only `[propext]`).
 
-### 14. The Baker–Gill–Solovay Theorem (Relativization of $\mathbf{P}$ vs. $\mathbf{NP}$)
+### 14. The Baker–Gill–Solovay Theorem (Relativization of **P** vs. **NP**)
 - **Directory:** [`theorems/14-baker-gill-solovay-oracles/`](theorems/14-baker-gill-solovay-oracles/)
-- **Historical Context:** In 1975, Theodore Baker, John Gill, and Robert Solovay established the *relativization barrier*: there exist oracles $A$ with $\mathbf{P}^A = \mathbf{NP}^A$ and oracles $B$ with $\mathbf{P}^B \neq \mathbf{NP}^B$, proving that no purely black-box diagonalization technique can settle $\mathbf{P}$ vs. $\mathbf{NP}$.
+- **Historical Context:** In 1975, Theodore Baker, John Gill, and Robert Solovay established the *relativization barrier*: there exist oracles *A* with $\mathbf{P}^A = \mathbf{NP}^A$ and oracles *B* with $\mathbf{P}^B \neq \mathbf{NP}^B$, proving that no purely black-box diagonalization technique can settle **P** vs. **NP**.
 - **Formalized Statements:**
-  - `exists_oracle_P_eq_NP`: Relative to any $\mathbf{PSPACE}$-complete oracle $A$, $\mathbf{P}^A = \mathbf{NP}^A = \mathbf{PSPACE}$.
-  - `exists_unqueried_string` & `exists_len_exceeding_poly`: Any query list of size $< 2^n$ misses some $w \in \{0, 1\}^n$, and $n^d + d < 2^n$ for arbitrarily large $n$.
+  - `exists_oracle_P_eq_NP`: Relative to any **PSPACE**-complete oracle *A*, $\mathbf{P}^A = \mathbf{NP}^A = \mathbf{PSPACE}$.
+  - `exists_unqueried_string` & `exists_len_exceeding_poly`: Any query list of size $< 2^n$ misses some $w \in \{0, 1\}^n$, and $n^d + d < 2^n$ for arbitrarily large *n*.
   - `exists_oracle_P_ne_NP`: For any enumeration of deterministic polynomial-time oracle machines, the stage-diagonalized oracle $B := \mathrm{bgsOracle}(\mathrm{enum})$ defeats every machine on $L_B = \{1^n : \exists w \in \{0, 1\}^n,\; B(w) = \mathrm{true}\} \in \mathbf{NP}^B$.
 - **Proof Architecture & Axioms:** Explicit stage-by-stage oracle construction (`bgsStage`) with frozen-prefix stability and limit oracle `bgsOracle`. `exists_oracle_P_eq_NP` uses **zero axioms**; `exists_oracle_P_ne_NP` uses `[propext, Classical.choice, Quot.sound]`.
 
@@ -273,7 +273,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Because $\mathrm{PARITY}_n$ is maximally sensitive (flipping any input bit flips the output), it serves as the canonical benchmark for restricted circuit classes. Its $2^{n-1}$ depth-2 (DNF/CNF) lower bound forms the base case of the bounded-depth hierarchy, while Valery Khrapchenko (1971) established the tight quadratic lower bound $L(F) \ge n^2$ for fan-in-2 De Morgan formulas.
 - **Formalized Statements:**
   - `parity_dnf_size_lower_bound` & `parity_cnf_size_lower_bound`: For every $n \ge 1$, every DNF (resp. CNF) computing $\mathrm{PARITY}_n$ has at least $2^{n-1}$ terms (resp. clauses).
-  - `khrapchenko_bound`: For every De Morgan formula $F$ and duplicate-free $A \subseteq F^{-1}(1)$, $B \subseteq F^{-1}(0)$, $|E(A, B)|^2 \le L(F) \cdot |A| \cdot |B|$.
+  - `khrapchenko_bound`: For every De Morgan formula *F* and duplicate-free $A \subseteq F^{-1}(1)$, $B \subseteq F^{-1}(0)$, $|E(A, B)|^2 \le L(F) \cdot |A| \cdot |B|$.
   - `parity_formula_size_lower_bound`: Every De Morgan formula computing $\mathrm{PARITY}_n$ ($n \ge 1$) has at least $n^2$ leaves.
 - **Proof Architecture & Axioms:** Proves single-bit sensitivity (`parity_flip`), full-variable coverage of satisfiable DNF terms, De Morgan CNF-to-DNF duality, and Khrapchenko's structural induction using a purely integer AM-GM / Cauchy–Schwarz step (`khrapchenko_step`) over `Nat`. Axioms: `[propext, Classical.choice, Quot.sound]` (`parity_flip` uses only `[propext, Quot.sound]`).
 
@@ -281,26 +281,26 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/16-p-poly-eq-p-sparse/`](theorems/16-p-poly-eq-p-sparse/)
 - **Historical Context:** Attributed to Albert Meyer (and recorded by Berman and Hartmanis, 1977), the equality $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$ bridges non-uniform circuit complexity and uniform oracle computation: polynomial-size advice is equivalent to polynomial-time Turing reducibility to a sparse oracle ($|S \cap \{0, 1\}^n| \le n^c + c$).
 - **Formalized Statements:**
-  - `adviceOracle_isSparse` & `reconstructAdvice_eq`: Every advice sequence encodes into a linearly sparse oracle ($\le 2m$ strings of length $m$) from which $a_n$ is reconstructed bit-for-bit.
+  - `adviceOracle_isSparse` & `reconstructAdvice_eq`: Every advice sequence encodes into a linearly sparse oracle ($\le 2m$ strings of length *m*) from which $a_n$ is reconstructed bit-for-bit.
   - `mem_sparseTable_iff`, `sparseTable_length_le`, `decodeTable_encodeTable`, & `encodeTable_sparseTable_poly_bound`: Compressing $S^{\le n^d + d}$ via a prefix-free binary code yields a decodable advice bitstring of polynomial length $\le n^e + e$.
   - `eval_eq_eval_sparseTable` & `p_poly_iff_p_sparse`: Exact oracle-tree simulation and full class equivalence $\mathbf{P/poly} = \mathbf{P}^{\mathrm{SPARSE}}$.
 - **Proof Architecture & Axioms:** Concrete `List Bool` encodings (`encodePair`/`decodePair`, `encodeEntry`/`decodeTable`), explicit slice-cardinality sparsity bounds, and first-principles polynomial closure over `Nat`. Axioms: `[propext, Classical.choice, Quot.sound]` (`reconstructAdvice_eq` and `sparseTable_length_le` use only `[propext, Quot.sound]`).
 
 ### 17. The Sipser–Gács–Lautemann Theorem ($\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$)
 - **Directory:** [`theorems/17-sipser-gacs-lautemann/`](theorems/17-sipser-gacs-lautemann/)
-- **Historical Context:** Following Sipser (1983) and Gács (1983), Clemens Lautemann (1983) gave an elementary probabilistic covering proof placing $\mathbf{BPP}$ inside the second level of the polynomial hierarchy: a dense acceptance set $A \subseteq \{0, 1\}^m$ admits $m$ XOR-translates covering the hypercube, whereas a sparse set admits none.
+- **Historical Context:** Following Sipser (1983) and Gács (1983), Clemens Lautemann (1983) gave an elementary probabilistic covering proof placing **BPP** inside the second level of the polynomial hierarchy: a dense acceptance set $A \subseteq \{0, 1\}^m$ admits *m* XOR-translates covering the hypercube, whereas a sparse set admits none.
 - **Formalized Statements:**
-  - `count_vxor_eq` & `count_allTuples_pred`: Exact XOR-translation cardinality invariance and product counting over shift $k$-tuples.
-  - `small_set_no_cover` & `large_set_exists_cover`: Lautemann's Covering Lemma ($k \cdot |A| < 2^m \implies$ no $k$-cover; $2^m \cdot |A^c|^k < (2^m)^k \implies$ a $k$-cover exists).
+  - `count_vxor_eq` & `count_allTuples_pred`: Exact XOR-translation cardinality invariance and product counting over shift *k*-tuples.
+  - `small_set_no_cover` & `large_set_exists_cover`: Lautemann's Covering Lemma ($k \cdot |A| < 2^m \implies$ no *k*-cover; $2^m \cdot |A^c|^k < (2^m)^k \implies$ a *k*-cover exists).
   - `lautemann_bpp_characterization` & `bpp_subset_sigma2_inter_pi2`: Concrete $m \ge 2$ parameter instantiation and $\mathbf{BPP} \subseteq \mathbf{\Sigma_2^p} \cap \mathbf{\Pi_2^p}$.
 - **Proof Architecture & Axioms:** Pure `Nat` counting over `allVecs m` and `allTuples m k` using XOR involutions and finite union bounds. Axioms: `[propext, Classical.choice, Quot.sound]` (`count_vxor_eq` uses only `[propext, Quot.sound]`).
 
 ### 18. The Valiant–Vazirani Isolation Lemma
 - **Directory:** [`theorems/18-valiant-vazirani-isolation/`](theorems/18-valiant-vazirani-isolation/)
-- **Historical Context:** In 1986, Leslie Valiant and Vijay Vazirani proved that $\mathbf{NP}$ reduces via randomized polynomial-time reductions to Unique-SAT ($\mathrm{USAT}$): intersecting any nonempty solution set $S \subseteq \mathbb{F}_2^n$ with the kernel of a random affine map $H_{A, b}(x) = A x \oplus b : \mathbb{F}_2^n \to \mathbb{F}_2^k$ isolates a unique survivor with probability at least $1/8$ when $k \approx \log_2 |S| + 2$.
+- **Historical Context:** In 1986, Leslie Valiant and Vijay Vazirani proved that **NP** reduces via randomized polynomial-time reductions to Unique-SAT (USAT): intersecting any nonempty solution set $S \subseteq \mathbb{F}_2^n$ with the kernel of a random affine map $H_{A, b}(x) = A x \oplus b : \mathbb{F}_2^n \to \mathbb{F}_2^k$ isolates a unique survivor with probability at least 1/8 when $k \approx \log_2 |S| + 2$.
 - **Formalized Statements:**
   - `dot_zero_count`: For every nonzero $v \in \mathbb{F}_2^n$, exactly $2^{n-1}$ vectors satisfy $\langle a, v \rangle = 0$.
-  - `hash_zero_count` & `hash_pair_zero_count`: Exact uniformity ($(2^n)^k$) and pairwise independence ($(2^{n-1})^k$) of $k$-row affine hashing.
+  - `hash_zero_count` & `hash_pair_zero_count`: Exact uniformity ($(2^n)^k$) and pairwise independence ($(2^{n-1})^k$) of *k*-row affine hashing.
   - `isolates_count_lower_bound` & `valiant_vazirani_isolation`: Bonferroni lower bound and exact integer isolation bound: for every nonempty $S \subseteq \mathbb{F}_2^n$, $\exists k \le n + 1$ with $|\mathrm{AllHashes}| \le 8 \cdot |\{H : |S \cap H^{-1}(0^k)| = 1\}|$.
 - **Proof Architecture & Axioms:** Exact integer counting over $\mathbb{F}_2$ inner products, single- and multi-row hash families, and disjoint unique-hit events. Axioms: `[propext, Classical.choice, Quot.sound]` (`dot_xor_right` uses `[propext]`; `dot_zero_count` and `row_zero_count` use `[propext, Quot.sound]`).
 
@@ -308,7 +308,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/19-blr-linearity-testing/`](theorems/19-blr-linearity-testing/)
 - **Historical Context:** Introduced by Blum, Luby, and Rubinfeld (1990), the 3-query linearity test ($f(x) \oplus f(y) = f(x \oplus y)$) launched property testing and underpins the Hadamard PCP. Bellare, Coppersmith, Håstad, Kiwi, and Sudan (1996) gave the sharp discrete Fourier-analytic proof establishing $\min_S \Pr_x[f(x) \neq \langle S, x \rangle] \le \Pr_{x, y}[f(x) \oplus f(y) \neq f(x \oplus y)]$.
 - **Formalized Statements:**
-  - `char_orthogonality_zero` & `char_orthogonality_ne_zero`: $\sum_{S \in \mathbb{F}_2^n} \chi_S(v) = 2^n$ if $v = 0$ and $0$ otherwise.
+  - `char_orthogonality_zero` & `char_orthogonality_ne_zero`: $\sum_{S \in \mathbb{F}_2^n} \chi_S(v) = 2^n$ if $v = 0$ and 0 otherwise.
   - `parseval` & `blr_third_moment`: Integer forms of Parseval ($\sum_S \widehat{F}(S)^2 = 4^n$) and the third-moment BLR identity ($\sum_S \widehat{F}(S)^3 = 2^n(4^n - 2\,\mathrm{blrFailCount}(f))$).
   - `blr_completeness` & `blr_soundness`: Linear functions have zero failures, and every $f : \mathbb{F}_2^n \to \mathbb{F}_2$ satisfies $2^n \cdot \mathrm{linearDist}(f, S^*) \le \mathrm{blrFailCount}(f)$ for some $S^* \in \mathbb{F}_2^n$.
 - **Proof Architecture & Axioms:** Pure `Int` discrete Fourier analysis with zero floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`char_orthogonality_zero` uses `[propext, Quot.sound]`).
@@ -318,21 +318,21 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** In 1989, David A. Mix Barrington proved that width-5 polynomial-length permutation branching programs characterize $\mathbf{NC}^1$, exploiting the non-solvability of the symmetric group $S_5$ to represent Boolean conjunctions as commutators of 5-cycles.
 - **Formalized Statements:**
   - `is5Cycle_ne_id` & `five_cycle_commutator`: Every 5-cycle $\sigma \in S_5$ is non-identity and equals a commutator $a b a^{-1} b^{-1}$ of two 5-cycles $a, b \in S_5$.
-  - `barringtons_theorem`: Every fan-in-2 Boolean formula $F$ (`var`, `not`, `and`, `or`) of depth $d$ is $\sigma$-computed by a nonempty width-5 permutation branching program of length $\le 4^d$.
+  - `barringtons_theorem`: Every fan-in-2 Boolean formula *F* (`var`, `not`, `and`, `or`) of depth *d* is $\sigma$-computed by a nonempty width-5 permutation branching program of length $\le 4^d$.
 - **Proof Architecture & Axioms:** Concrete group $S_5$ (`Perm5`) with pure kernel `rfl` verification of `[cycle0, cycleB] = (0 4 1 3 2)`, zero-overhead negation via `postMul`, and De Morgan disjunctions. Completely constructive: depends only on `[propext, Quot.sound]` (zero `Classical.choice`).
 
 ### 21. Random Self-Reducibility of the Permanent (Lipton's Theorem)
 - **Directory:** [`theorems/21-permanent-random-self-reducibility/`](theorems/21-permanent-random-self-reducibility/)
-- **Historical Context:** Following Valiant's 1979 proof of $\sharp\mathbf{P}$-completeness of the permanent, Richard Lipton (1991) proved that computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix, via univariate interpolation along a random affine line $A + t R$.
+- **Historical Context:** Following Valiant's 1979 proof of **#P**-completeness of the permanent, Richard Lipton (1991) proved that computing the permanent on a random matrix over a finite field $\mathbb{F}_q$ ($q \ge n + 2$) is as hard as computing it on every worst-case matrix, via univariate interpolation along a random affine line $A + t R$.
 - **Formalized Statements:**
   - `poly_eval_zero_of_many_roots` & `lagrange_interp_zero`: Ruffini root bound and exact Lagrange interpolation at $t = 0$ over any `FinField F`.
   - `perm_line_poly`: $t \mapsto \mathrm{perm}(A + t R)$ is a degree-$\le n$ univariate polynomial with value $\mathrm{perm}(A)$ at $t = 0$.
-  - `lipton_random_self_reducibility`: For any $n + 1$ distinct nonzero points `ts` and any oracle $O$, $|\{R : \mathrm{liptonEval}(O, ts, A, R) \neq \mathrm{perm}(A)\}| \le (n + 1) \cdot |\{M : O(M) \neq \mathrm{perm}(M)\}|$.
+  - `lipton_random_self_reducibility`: For any $n + 1$ distinct nonzero points `ts` and any oracle *O*, $|\{R : \mathrm{liptonEval}(O, ts, A, R) \neq \mathrm{perm}(A)\}| \le (n + 1) \cdot |\{M : O(M) \neq \mathrm{perm}(M)\}|$.
 - **Proof Architecture & Axioms:** Constructive polynomial algebra and Lagrange interpolation over `FinField F`, Laplace-expansion permanent, bijectivity of $R \mapsto A + t R$ ($t \neq 0$), and exact union bound over `allMatrices n`. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 22. The Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)
 - **Directory:** [`theorems/22-full-karp-lipton/`](theorems/22-full-karp-lipton/)
-- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that if $\mathbf{NP}$ has polynomial-size circuits, then the entire Polynomial Hierarchy collapses to $\mathbf{\Sigma_2^p}$. The key trick is existential guessing of a SAT circuit combined with downward self-reducibility so every witness is directly certified by evaluating the formula.
+- **Historical Context:** In 1980, Richard Karp and Richard Lipton proved that if **NP** has polynomial-size circuits, then the entire Polynomial Hierarchy collapses to $\mathbf{\Sigma_2^p}$. The key trick is existential guessing of a SAT circuit combined with downward self-reducibility so every witness is directly certified by evaluating the formula.
 - **Formalized Statements:**
   - `searchSAT_complete` & `karp_lipton_quantifier_swap`: Constructive self-certifying quantifier swap turning $(\forall y,\; \mathrm{IsSat}(\Phi(y)))$ into $(\exists C \in \mathcal{C},\; \forall y,\; \Phi(y)(\mathrm{searchSAT}\,C\,n\,(\Phi(y))) = \mathrm{true})$.
   - `ph_collapse_of_pi2_subset_sigma2` & `karp_lipton_theorem`: $\mathbf{\Pi_2^p} \subseteq \mathbf{\Sigma_2^p}$ collapses $\mathbf{\Sigma_k^p} = \mathbf{\Pi_k^p} = \mathbf{\Sigma_2^p}$ for all $k \ge 2$, yielding $\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$.
@@ -347,63 +347,63 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `lexFirstHard_exists_unique` & `kannans_theorem`: Unique lexicographically smallest hard truth table and $\forall k,\; \exists L \in \mathbf{\Sigma_2^p} \setminus \mathbf{SIZE}(n^k)$.
 - **Proof Architecture & Axioms:** `locallyConsistent_iff_eq_iterStep`, `tableau_circuit_iff_accepts`, and `meyers_theorem` use only `[propext, Quot.sound]` (zero `Classical.choice`); `lexFirstHard_exists_unique` and `kannans_theorem` use `[propext, Classical.choice, Quot.sound]`.
 
-### 24. Mahaney's Theorem (Sparse $\mathbf{NP}$-Hard Sets Imply $\mathbf{P} = \mathbf{NP}$)
+### 24. Mahaney's Theorem (Sparse **NP**-Hard Sets Imply $\mathbf{P} = \mathbf{NP}$)
 - **Directory:** [`theorems/24-mahaneys-theorem/`](theorems/24-mahaneys-theorem/)
-- **Historical Context:** In 1982, Stephen R. Mahaney resolved the Berman–Hartmanis conjecture for sparse sets: if any sparse set is $\mathbf{NP}$-hard under polynomial-time many-one reductions ($\le_m^p$), then $\mathbf{P} = \mathbf{NP}$.
+- **Historical Context:** In 1982, Stephen R. Mahaney resolved the Berman–Hartmanis conjecture for sparse sets: if any sparse set is **NP**-hard under polynomial-time many-one reductions ($\le_m^p$), then $\mathbf{P} = \mathbf{NP}$.
 - **Formalized Statements:**
-  - `exists_max_witness` & `pruneOne_spec`: Largest-witness characterization and exact soundness of collision-or-sparsity interval pruning without querying $S$.
-  - `mahaney_search_correct` & `mahaneys_theorem`: $n$ rounds of `pruneToK ∘ splitAll` isolate the maximal witness into $\le K$ singletons in deterministic polynomial time, yielding $\mathbf{P} = \mathbf{NP}$.
+  - `exists_max_witness` & `pruneOne_spec`: Largest-witness characterization and exact soundness of collision-or-sparsity interval pruning without querying *S*.
+  - `mahaney_search_correct` & `mahaneys_theorem`: *n* rounds of `pruneToK ∘ splitAll` isolate the maximal witness into $\le K$ singletons in deterministic polynomial time, yielding $\mathbf{P} = \mathbf{NP}$.
 - **Proof Architecture & Axioms:** Concrete interval-pruning algorithm (`mahaneySearch`) over half-open `Nat` intervals `[lo, hi)`. Axioms: `[propext, Classical.choice, Quot.sound]` (`exists_max_witness` uses `[propext, Quot.sound]`).
 
 ### 25. Deterministic Communication Complexity: The Log-Rank Lower Bound
 - **Directory:** [`theorems/25-communication-log-rank/`](theorems/25-communication-log-rank/)
-- **Historical Context:** Kurt Mehlhorn and Erik M. Schmidt (1982) proved $D(f) \ge \lceil \log_2 \mathrm{rank}_F(M_f) \rceil$ over every field $F$, launching algebraic communication complexity and inspiring the Log-Rank Conjecture (Lovász–Saks 1988).
+- **Historical Context:** Kurt Mehlhorn and Erik M. Schmidt (1982) proved $D(f) \ge \lceil \log_2 \mathrm{rank}_F(M_f) \rceil$ over every field *F*, launching algebraic communication complexity and inspiring the Log-Rank Conjecture (Lovász–Saks 1988).
 - **Formalized Statements:**
-  - `protocol_hasRankLe_oneLeaves` & `log_rank_lower_bound`: Every deterministic protocol $P$ induces a rank-$\mathrm{oneLeaves}(P)$ factorization of $M_f$, forcing $R \le 2^{\mathrm{depth}(P)}$.
-  - `identity_not_rank_lt` & `eq_log_rank_lower_bound`: Gaussian-elimination Schur-complement proof that $\mathrm{rank}_F(I_N) = N$ over any field $F$, giving $D(\mathrm{EQ}_n) \ge n$ via $\mathbb{F}_2$.
+  - `protocol_hasRankLe_oneLeaves` & `log_rank_lower_bound`: Every deterministic protocol *P* induces a rank-$\mathrm{oneLeaves}(P)$ factorization of $M_f$, forcing $R \le 2^{\mathrm{depth}(P)}$.
+  - `identity_not_rank_lt` & `eq_log_rank_lower_bound`: Gaussian-elimination Schur-complement proof that $\mathrm{rank}_F(I_N) = N$ over any field *F*, giving $D(\mathrm{EQ}_n) \ge n$ via $\mathbb{F}_2$.
 - **Proof Architecture & Axioms:** `protocol_hasRankLe_oneLeaves` uses only `[propext, Quot.sound]` (zero `Classical.choice`); `log_rank_lower_bound`, `identity_not_rank_lt`, and `eq_log_rank_lower_bound` use `[propext, Classical.choice, Quot.sound]`.
 
 ### 26. Randomized Communication Complexity: Equality & Newman's Theorem
 - **Directory:** [`theorems/26-randomized-comm-newman/`](theorems/26-randomized-comm-newman/)
-- **Historical Context:** Public-coin inner-product hashing reduces Equality $\mathrm{EQ}_n$ from $n$ deterministic bits to $O(1)$ randomized bits; Ilan Newman (1991) proved that public coins can always be converted to private coins at an additive cost of only $O(\log n)$ communication bits.
+- **Historical Context:** Public-coin inner-product hashing reduces Equality $\mathrm{EQ}_n$ from *n* deterministic bits to $O(1)$ randomized bits; Ilan Newman (1991) proved that public coins can always be converted to private coins at an additive cost of only $O(\log n)$ communication bits.
 - **Formalized Statements:**
-  - `eq_pub_completeness`, `eq_pub_soundness`, & `eq_pub_amplified`: 1-bit public-coin $\mathrm{EQ}_n$ has error $0$ on equal inputs and exact error $1/2$ on unequal inputs ($2^{-k}$ with $k$ bits).
+  - `eq_pub_completeness`, `eq_pub_soundness`, & `eq_pub_amplified`: 1-bit public-coin $\mathrm{EQ}_n$ has error 0 on equal inputs and exact error 1/2 on unequal inputs ($2^{-k}$ with *k* bits).
   - `sum_weight_allTuples` & `chernoff_one_twelfth`: Exact integer MGF identity and pure-`Nat` exponential Chernoff bound using weight $4^{\mathrm{err}(T)}$ and $2 \cdot 125 < 256$.
-  - `newmans_theorem` & `newmans_theorem_nbit`: Any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ reduces to a fixed table $T$ of $6n + 3$ strings ($O(\log n)$ private random bits) with error $< 1/3$ on every input.
+  - `newmans_theorem` & `newmans_theorem_nbit`: Any public-coin protocol on $\{0, 1\}^n \times \{0, 1\}^n$ with error $\le 1/12$ reduces to a fixed table *T* of $6n + 3$ strings ($O(\log n)$ private random bits) with error $< 1/3$ on every input.
 - **Proof Architecture & Axioms:** Pure `Nat` probabilistic method with zero real analysis or floating point. Axioms: `[propext, Classical.choice, Quot.sound]` (`eq_pub_completeness` and `sum_weight_allTuples` use `[propext, Quot.sound]`).
 
-### 27. The Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-Complete)
+### 27. The Cook–Levin Theorem (SAT and 3SAT are **NP**-Complete)
 - **Directory:** [`theorems/27-cook-levin-theorem/`](theorems/27-cook-levin-theorem/)
-- **Historical Context:** Independently proved by Stephen Cook (1971) and Leonid Levin (1973), the Cook–Levin Theorem established $\mathrm{SAT}$ and $\mathrm{3SAT}$ as the first $\mathbf{NP}$-complete problems, launching modern structural complexity theory.
+- **Historical Context:** Independently proved by Stephen Cook (1971) and Leonid Levin (1973), the Cook–Levin Theorem established SAT and 3SAT as the first **NP**-complete problems, launching modern structural complexity theory.
 - **Formalized Statements:**
   - `cnfTo3CNF_is3CNF`, `cnfTo3CNF_clause_bound`, & `cnfTo3CNF_equisatisfiable`: Linear-blowup Tseitin clause-splitting reduction from arbitrary CNF to equisatisfiable 3-CNF.
   - `tableauToCNF_size_poly`, `cook_levin_sat`, & `cook_levin_3sat`: Polynomial-size CNF and 3-CNF encodings of any nondeterministic local-window computation tableau `LocalTableauSpec A T W`, proving exact equisatisfiability.
 - **Proof Architecture & Axioms:** Concrete `CNF`/`Clause`/`Lit` evaluators, injective cell variable indexing, and five explicit clause families. Axioms: `[propext, Classical.choice, Quot.sound]` (`cnfTo3CNF_is3CNF` uses `[propext, Quot.sound]`).
 
-### 28. $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-Complete & Tree Evaluation Space Recursion
+### 28. TQBF is **PSPACE**-Complete & Tree Evaluation Space Recursion
 - **Directory:** [`theorems/28-tqbf-pspace-complete/`](theorems/28-tqbf-pspace-complete/)
-- **Historical Context:** Larry Stockmeyer and Albert Meyer (1973) proved $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete by combining Savitch's midpoint recursion with universal quantification over fresh configuration pairs to prevent exponential formula blowup.
+- **Historical Context:** Larry Stockmeyer and Albert Meyer (1973) proved TQBF is **PSPACE**-complete by combining Savitch's midpoint recursion with universal quantification over fresh configuration pairs to prevent exponential formula blowup.
 - **Formalized Statements:**
   - `evalSpace_le_size`: Recursive DFS evaluation of any QBF uses stack space $\le |\varphi|$ ($\mathrm{TQBF} \in \mathbf{PSPACE}$).
-  - `reachQBF_size_linear`, `reachQBF_sound_complete`, & `tqbf_pspace_hard`: Universal-quantifier reuse encodes $2^k$-step reachability over $n$-bit configurations in a QBF of size linear in $k$, deciding start-to-target reachability.
+  - `reachQBF_size_linear`, `reachQBF_sound_complete`, & `tqbf_pspace_hard`: Universal-quantifier reuse encodes $2^k$-step reachability over *n*-bit configurations in a QBF of size linear in *k*, deciding start-to-target reachability.
 - **Proof Architecture & Axioms:** Bit-vector block quantifiers (`forallVec`, `existsVec`, `eqVec`) and disjoint environment writes. `evalSpace_le_size` and `reachQBF_size_linear` use `[propext, Quot.sound]`; `reachQBF_sound_complete` and `tqbf_pspace_hard` use `[propext, Classical.choice, Quot.sound]`.
 
-### 29. $\mathrm{CVP}$ is $\mathbf{P}$-Complete & the Class $\mathbf{NC}$
+### 29. CVP is **P**-Complete & the Class **NC**
 - **Directory:** [`theorems/29-cvp-p-complete-and-nc/`](theorems/29-cvp-p-complete-and-nc/)
-- **Historical Context:** Richard Ladner (1975) proved the Circuit Value Problem ($\mathrm{CVP}$) is $\mathbf{P}$-complete; Allan Borodin (1977) related circuit depth to deterministic space ($\mathbf{NC}^k \subseteq \mathbf{DSPACE}(O(\log^k n))$); Nicholas Pippenger (1979) introduced the parallel hierarchy $\mathbf{NC}$.
+- **Historical Context:** Richard Ladner (1975) proved the Circuit Value Problem (CVP) is **P**-complete; Allan Borodin (1977) related circuit depth to deterministic space ($\mathbf{NC}^k \subseteq \mathbf{DSPACE}(O(\log^k n))$); Nicholas Pippenger (1979) introduced the parallel hierarchy **NC**.
 - **Formalized Statements:**
-  - `tableauCircuit_size_le` & `cvp_p_hard`: Explicit $1 + W + 32WT$-gate acyclic circuit simulating $T$ steps of any width-$W$ deterministic local-window transition.
+  - `tableauCircuit_size_le` & `cvp_p_hard`: Explicit $1 + W + 32WT$-gate acyclic circuit simulating *T* steps of any width-*W* deterministic local-window transition.
   - `borodin_depth_to_space`: Every fan-in-2 tree circuit satisfies `C.evalSpace = C.depth + 1`.
   - `balancedOr_depth`, `balancedOr_correct`, `balancedParity_depth`, & `balancedParity_correct`: Explicit $\mathbf{NC}^1$ balanced binary-tree circuits of depth $k = \log_2 N$ (OR) and $3k$ (PARITY).
 - **Proof Architecture & Axioms:** Modular 4-gate mux, 14-gate 2-input, and 32-gate 3-input lookup gadgets. `borodin_depth_to_space` uses only `[propext]`; all $\mathbf{NC}^1$ theorems use `[propext, Quot.sound]`; `cvp_p_hard` uses `[propext, Classical.choice, Quot.sound]`.
 
-### 30. Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination
+### 30. Average-Case Complexity: Levin's Average-**P**, **DistNP** & Domination
 - **Directory:** [`theorems/30-average-case-levin-distnp/`](theorems/30-average-case-levin-distnp/)
-- **Historical Context:** Leonid Levin (1986) founded structural average-case complexity by showing that naive expected polynomial time fails under quadratic slowdown, introducing polynomial-on-average time, distributional problems ($\mathbf{DistNP}$), and dominated average-case reductions (further developed by Ben-David–Chor–Goldreich–Luby 1992 and Impagliazzo 1995).
+- **Historical Context:** Leonid Levin (1986) founded structural average-case complexity by showing that naive expected polynomial time fails under quadratic slowdown, introducing polynomial-on-average time, distributional problems (**DistNP**), and dominated average-case reductions (further developed by Ben-David–Chor–Goldreich–Luby 1992 and Impagliazzo 1995).
 - **Formalized Statements:**
   - `naive_exp_not_closed_under_squaring`: Concrete distribution and runtime with $\mathbb{E}[T] < 2$ yet $\mathbb{E}[T^2] > 2^n$.
-  - `levin_closed_under_power`, `levin_closed_under_add`, & `levin_closed_under_mul`: Exact integer formulation of Levin's $\mathbf{AvgP}$ is closed under polynomial powers, sums, and products.
-  - `dominated_expectation_transfer`, `avgReduction_preserves_levinAvgPoly`, `domination_trans`, & `avgReduction_trans`: Fiber-partition expectation transfer under $K$-domination, preservation of $\mathbf{AvgP}$ under average-case reductions, and transitivity of domination and reductions.
+  - `levin_closed_under_power`, `levin_closed_under_add`, & `levin_closed_under_mul`: Exact integer formulation of Levin's **AvgP** is closed under polynomial powers, sums, and products.
+  - `dominated_expectation_transfer`, `avgReduction_preserves_levinAvgPoly`, `domination_trans`, & `avgReduction_trans`: Fiber-partition expectation transfer under *K*-domination, preservation of **AvgP** under average-case reductions, and transitivity of domination and reductions.
 - **Proof Architecture & Axioms:** Pure `Nat` weighted distributions with zero floating point. **100% constructive**: zero `Classical.choice` across all 8 theorems (`[propext, Quot.sound]`; `levin_closed_under_power` uses only `[propext]`).
 
 ### 31. $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$)
@@ -411,15 +411,15 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Following Ajtai (1983), Furst–Saxe–Sipser (1984), and Håstad's Switching Lemma (1986), Alexander Razborov (1987) and Roman Smolensky (1987) introduced the algebraic polynomial method over $\mathbb{F}_3$ to prove exponential size lower bounds for $\mathbf{AC}^0$ (and $\mathbf{AC}^0[3]$) computing $\mathrm{PARITY}_n$.
 - **Formalized Statements:**
   - `monom_eq_parity_mul_compl` & `every_fn_is_poly`: Sign-hypercube complement identity $y_I(x) = \mathrm{PARITY}_n(x) \cdot y_{\overline{I}}(x)$ and exact multilinear interpolation of every $f : \{0, 1\}^n \to \mathbb{F}_3$.
-  - `smolensky_degree_reduction` & `smolensky_agreement_bound`: Any degree-$\le d$ $\mathbb{F}_3$-polynomial agreeing with $\mathrm{PARITY}_n$ on $S$ collapses all functions on $S$ to degree $\le \lfloor n/2 \rfloor + d$, forcing $|S| \le \sum_{k \le \lfloor n/2 \rfloor + d} \binom{n}{k}$.
+  - `smolensky_degree_reduction` & `smolensky_agreement_bound`: Any degree-$\le d$ $\mathbb{F}_3$-polynomial agreeing with $\mathrm{PARITY}_n$ on *S* collapses all functions on *S* to degree $\le \lfloor n/2 \rfloor + d$, forcing $|S| \le \sum_{k \le \lfloor n/2 \rfloor + d} \binom{n}{k}$.
   - `parity_not_in_ac0`: Probabilistic-polynomial averaging extracts a fixed low-degree polynomial exceeding Smolensky's agreement bound, excluding $\mathrm{PARITY}_n$ from $\mathbf{AC}^0$.
 - **Proof Architecture & Axioms:** Pure `Z3 := Fin 3` multilinear algebra, constructive indicator interpolation, and finite surjection pigeonhole counting. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 32. Interactive Proofs: $\mathrm{GNI} \in \mathbf{IP}$, $\mathbf{IP} \subseteq \mathbf{PSPACE}$ & $\mathbf{MIP} \subseteq \mathbf{NEXP}$
 - **Directory:** [`theorems/32-ip-gni-pspace-mip/`](theorems/32-ip-gni-pspace-mip/)
-- **Historical Context:** Introduced by Goldwasser–Micali–Rackoff (1985), Babai (1985), Goldreich–Micali–Wigderson (1986), and Ben-Or–Goldwasser–Kilian–Wigderson (1988), interactive and multi-prover proofs revealed that randomness and interaction capture $\mathbf{PSPACE}$ (Shamir 1992) and $\mathbf{NEXP}$ (Babai–Fortnow–Lund 1991).
+- **Historical Context:** Introduced by Goldwasser–Micali–Rackoff (1985), Babai (1985), Goldreich–Micali–Wigderson (1986), and Ben-Or–Goldwasser–Kilian–Wigderson (1988), interactive and multi-prover proofs revealed that randomness and interaction capture **PSPACE** (Shamir 1992) and **NEXP** (Babai–Fortnow–Lund 1991).
 - **Formalized Statements:**
-  - `gni_ip_completeness` & `gni_ip_soundness`: Private-coin GNI protocol has completeness $1$ when $G_0 \not\cong G_1$ and exact soundness $1/2$ when $G_0 \cong G_1$.
+  - `gni_ip_completeness` & `gni_ip_soundness`: Private-coin GNI protocol has completeness 1 when $G_0 \not\cong G_1$ and exact soundness 1/2 when $G_0 \cong G_1$.
   - `evalWithProver_le_opt`, `optAcceptCount_achieved`, & `ip_evalSpace_eq_depth`: Alternating game-tree optimal acceptance count equals the maximum over all prover strategies and is evaluated in stack space equal to interaction depth ($\mathbf{IP} \subseteq \mathbf{PSPACE}$).
   - `mip_in_nexp_witness`: Exact characterization of two-prover MIP acceptance via exponential-size deterministic strategy tables ($\mathbf{MIP} \subseteq \mathbf{NEXP}$).
 - **Proof Architecture & Axioms:** Explicit permutation involution for GNI soundness and inductive game-tree DFS evaluation. `ip_evalSpace_eq_depth` uses only `[propext]`; `evalWithProver_le_opt`, `optAcceptCount_achieved`, and `mip_in_nexp_witness` use `[propext, Quot.sound]`; GNI theorems use `[propext, Classical.choice, Quot.sound]`.
@@ -429,24 +429,24 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Shafi Goldwasser and Michael Sipser (1986) proved that public coins match private coins ($\mathbf{IP}[k] \subseteq \mathbf{AM}[k+2]$) via the pairwise-independent hashing Set Lower-Bound Protocol, placing $\mathrm{GNI} \in \mathbf{AM}$ in two public-coin messages.
 - **Formalized Statements:**
   - `gs_small_set_soundness` & `gs_large_set_completeness`: Cleared-denominator union-bound soundness ($\Pr \le |S|/M$) and Bonferroni inclusion–exclusion completeness ($\Pr \ge |S|/M - |S|(|S|-1)/(2M^2)$) for any pairwise-independent hash family.
-  - `gs_protocol_gap`: At $M = 2K$, sets of size $K$ hit with probability $\ge 3/8$ while sets of size $\le K/2$ hit with probability $\le 1/4$.
-  - `gni_orbit_dichotomy`: Deduplicated union of isomorphism orbits $O_0 \cup O_1$ has size $2P$ when $G_0 \not\cong G_1$ vs. $P$ when $G_0 \cong G_1$.
+  - `gs_protocol_gap`: At $M = 2K$, sets of size *K* hit with probability $\ge 3/8$ while sets of size $\le K/2$ hit with probability $\le 1/4$.
+  - `gni_orbit_dichotomy`: Deduplicated union of isomorphism orbits $O_0 \cup O_1$ has size $2P$ when $G_0 \not\cong G_1$ vs. *P* when $G_0 \cong G_1$.
 - **Proof Architecture & Axioms:** Exact integer counting over duplicate-free lists. `gs_small_set_soundness` uses only `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
-### 34. Zero-Knowledge Proofs for Graph Isomorphism ($\mathbf{PZK}$) & 3-Colouring ($\mathbf{CZK}$)
+### 34. Zero-Knowledge Proofs for Graph Isomorphism (**PZK**) & 3-Colouring (**CZK**)
 - **Directory:** [`theorems/34-zero-knowledge-gi-3col/`](theorems/34-zero-knowledge-gi-3col/)
-- **Historical Context:** Goldwasser, Micali, and Rackoff (1985) introduced zero-knowledge proofs; Goldreich, Micali, and Wigderson (1986/1991) constructed a Perfect Zero-Knowledge protocol for Graph Isomorphism and a Computational Zero-Knowledge protocol for $\mathbf{NP}$-complete 3-Colouring, showing that every language in $\mathbf{NP}$ has a zero-knowledge proof assuming commitments exist.
+- **Historical Context:** Goldwasser, Micali, and Rackoff (1985) introduced zero-knowledge proofs; Goldreich, Micali, and Wigderson (1986/1991) constructed a Perfect Zero-Knowledge protocol for Graph Isomorphism and a Computational Zero-Knowledge protocol for **NP**-complete 3-Colouring, showing that every language in **NP** has a zero-knowledge proof assuming commitments exist.
 - **Formalized Statements:**
-  - `gi_zk_completeness`, `gi_zk_soundness`, & `gi_perfect_zero_knowledge`: Completeness $1$, soundness $\le 1/2$, and exact real-vs.-simulator transcript-count equality for $\mathrm{GI} \in \mathbf{PZK}$.
-  - `col3_zk_completeness`, `col3_zk_soundness`, & `col3_edge_view_uniform`: Completeness $1$, per-round rejection probability $\ge 1/|E|$ on non-3-colourable graphs, and exact $1$-out-of-$6$ $S_3$ uniformity of revealed edge colour pairs for $\mathrm{3COL} \in \mathbf{CZK}$.
+  - `gi_zk_completeness`, `gi_zk_soundness`, & `gi_perfect_zero_knowledge`: Completeness 1, soundness $\le 1/2$, and exact real-vs.-simulator transcript-count equality for $\mathrm{GI} \in \mathbf{PZK}$.
+  - `col3_zk_completeness`, `col3_zk_soundness`, & `col3_edge_view_uniform`: Completeness 1, per-round rejection probability $\ge 1/|E|$ on non-3-colourable graphs, and exact 1-out-of-6 $S_3$ uniformity of revealed edge colour pairs for $\mathrm{3COL} \in \mathbf{CZK}$.
 - **Proof Architecture & Axioms:** Explicit `Fin n` permutation group bijection for GI simulation and concrete 6-element $S_3$ enumeration for 3-colouring. `col3_zk_completeness` uses only `[propext]`; `gi_zk_completeness` and `gi_zk_soundness` use `[propext, Quot.sound]`; simulator and soundness theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 35. The Sum-Check Protocol & Shamir's Theorem ($\mathbf{IP} = \mathbf{PSPACE}$)
 - **Directory:** [`theorems/35-sum-check-protocol-ip-pspace/`](theorems/35-sum-check-protocol-ip-pspace/)
-- **Historical Context:** Lund, Fortnow, Karloff, and Nisan (1990) introduced the algebraic Sum-Check Protocol to prove $\mathbf{PH} \subseteq \mathbf{IP}$; Adi Shamir (1992) added a degree-1 linearization operator to prevent degree blowup in $\mathrm{TQBF}$ arithmetization, proving $\mathbf{IP} = \mathbf{PSPACE}$.
+- **Historical Context:** Lund, Fortnow, Karloff, and Nisan (1990) introduced the algebraic Sum-Check Protocol to prove $\mathbf{PH} \subseteq \mathbf{IP}$; Adi Shamir (1992) added a degree-1 linearization operator to prevent degree blowup in TQBF arithmetization, proving $\mathbf{IP} = \mathbf{PSPACE}$.
 - **Formalized Statements:**
-  - `upoly_root_bound`: Constructive Ruffini-division proof that any nonzero degree-$\le d$ univariate polynomial over any `FinField F` has at most $d$ roots.
-  - `sumcheck_completeness` & `sumcheck_soundness`: The $n$-round Sum-Check Protocol accepts the honest prover on all $|F|^n$ challenges and rejects any false claim with probability $\ge 1 - nd/|F|$ against arbitrary degree-$\le d$ provers.
+  - `upoly_root_bound`: Constructive Ruffini-division proof that any nonzero degree-$\le d$ univariate polynomial over any `FinField F` has at most *d* roots.
+  - `sumcheck_completeness` & `sumcheck_soundness`: The *n*-round Sum-Check Protocol accepts the honest prover on all $|F|^n$ challenges and rejects any false claim with probability $\ge 1 - nd/|F|$ against arbitrary degree-$\le d$ provers.
   - `shamir_linearization`: Degree-1 linearization $L(f)(X) = f(0) + (f(1) - f(0))X$ preserves Boolean evaluations while resetting individual degree to $\le 1$.
 - **Proof Architecture & Axioms:** Recursive multivariate polynomials `MPoly F n` over `FinField F`. `shamir_linearization` uses only `[propext]`; `sumcheck_completeness` uses `[propext, Quot.sound]`; `upoly_root_bound` and `sumcheck_soundness` use `[propext, Classical.choice, Quot.sound]`.
 
@@ -454,21 +454,21 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/36-toda-polynomial-mod-amplification/`](theorems/36-toda-polynomial-mod-amplification/)
 - **Historical Context:** Seinosuke Toda (1991, 1998 Gödel Prize) proved that a single counting query captures the entire Polynomial Hierarchy ($\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$), combining Valiant–Vazirani isolation ($\mathbf{PH} \subseteq \mathbf{BP}\cdot\oplus\mathbf{P}$) with a nonnegative modulus-amplifying polynomial.
 - **Formalized Statements:**
-  - `todaPoly_mod_zero`, `todaPoly_mod_neg_one`, `todaIter_even`, & `todaIter_odd`: Exact quadratic modulus squaring of $T(x) = 3x^4 + 4x^3$ over `Nat`, amplifying parity mod $2$ to exact congruences modulo $2^{2^r}$.
-  - `toda_exact_odd_count_recovery`, `bp_oplus_in_p_sharpp`, & `toda_theorem`: Exact recovery of the odd-parity branch count $(M - S \bmod M) \bmod M$ from a single $\sharp\mathbf{P}$ sum $S$, yielding $\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ and $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$.
-- **Proof Architecture & Axioms:** Pure `Nat` polynomial factorization preserving $\sharp\mathbf{P}$ nonnegativity. `toda_theorem` uses **zero axioms**; `todaPoly_mod_zero` and `todaIter_even` use `[propext]`; `todaPoly_mod_neg_one` and `todaIter_odd` use `[propext, Quot.sound]`; recovery/decision use `[propext, Classical.choice, Quot.sound]`.
+  - `todaPoly_mod_zero`, `todaPoly_mod_neg_one`, `todaIter_even`, & `todaIter_odd`: Exact quadratic modulus squaring of $T(x) = 3x^4 + 4x^3$ over `Nat`, amplifying parity mod 2 to exact congruences modulo $2^{2^r}$.
+  - `toda_exact_odd_count_recovery`, `bp_oplus_in_p_sharpp`, & `toda_theorem`: Exact recovery of the odd-parity branch count $(M - S \bmod M) \bmod M$ from a single **#P** sum *S*, yielding $\mathbf{BP}\cdot\oplus\mathbf{P} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ and $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$.
+- **Proof Architecture & Axioms:** Pure `Nat` polynomial factorization preserving **#P** nonnegativity. `toda_theorem` uses **zero axioms**; `todaPoly_mod_zero` and `todaIter_even` use `[propext]`; `todaPoly_mod_neg_one` and `todaIter_odd` use `[propext, Quot.sound]`; recovery/decision use `[propext, Classical.choice, Quot.sound]`.
 
 ### 37. Yao's Minimax Principle & Distributional Query Complexity
 - **Directory:** [`theorems/37-yao-minimax-principle/`](theorems/37-yao-minimax-principle/)
 - **Historical Context:** Building on John von Neumann's (1928) Minimax Theorem, Andrew Yao (1977) established the minimax principle linking randomized worst-case complexity to deterministic distributional complexity, powering randomized lower bounds across query, communication, and streaming models.
 - **Formalized Statements:**
   - `yao_minimax_easy` & `saddle_point_minimax`: Cleared-denominator Yao's Minimax Principle over finite weighted distributions (`Dist`) and exact saddle-point equilibrium value equality.
-  - `or_det_onehot_sum_ge` & `or_rand_query_lower_bound`: Every deterministic decision tree computing $\mathrm{OR}_n$ makes $\ge n(n+1)/2$ total queries on the $n$ one-hot inputs, so every zero-error randomized algorithm makes $\ge (n+1)/2$ expected queries.
+  - `or_det_onehot_sum_ge` & `or_rand_query_lower_bound`: Every deterministic decision tree computing $\mathrm{OR}_n$ makes $\ge n(n+1)/2$ total queries on the *n* one-hot inputs, so every zero-error randomized algorithm makes $\ge (n+1)/2$ expected queries.
 - **Proof Architecture & Axioms:** Exact integer-weighted distributions and structural induction on `DTree n`. `saddle_point_minimax` uses only `[propext, Quot.sound]`; `yao_minimax_easy`, `or_det_onehot_sum_ge`, and `or_rand_query_lower_bound` use `[propext, Classical.choice, Quot.sound]`.
 
 ### 38. The Razborov–Rudich Natural Proofs Barrier
 - **Directory:** [`theorems/38-razborov-rudich-natural-proofs/`](theorems/38-razborov-rudich-natural-proofs/)
-- **Historical Context:** Alexander Razborov and Steven Rudich (1997, 2007 Gödel Prize) proved that no natural combinatorial proof (constructive, large, and useful) can prove super-polynomial circuit lower bounds against $\mathbf{P/poly}$ if strong pseudorandom generators—and hence Goldreich–Goldwasser–Micali (1986) PRFs—exist.
+- **Historical Context:** Alexander Razborov and Steven Rudich (1997, 2007 Gödel Prize) proved that no natural combinatorial proof (constructive, large, and useful) can prove super-polynomial circuit lower bounds against **P/poly** if strong pseudorandom generators—and hence Goldreich–Goldwasser–Micali (1986) PRFs—exist.
 - **Formalized Statements:**
   - `natural_property_breaks_prf`: Any $\delta$-large natural property useful against a circuit class containing a PRF family distinguishes it from uniform random truth tables with advantage $\ge \delta$.
   - `hybrid_triangle_inequality`, `exists_hybrid_gap`, & `razborov_rudich_barrier`: Exact hybrid-walk triangle inequality and averaging extracting an adjacent hybrid step $i < m$ with distinguishing advantage $\ge \delta / m$.
@@ -479,39 +479,39 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Arora, Lund, Motwani, Sudan, and Szegedy (1992/1998, 2001 Gödel Prize) built the PCP Theorem atop the constant-query Walsh–Hadamard PCP, combining BLR linearity testing (Theorem 19) with local self-correction, Freivalds outer-product consistency, and random linear combinations of quadratic constraints.
 - **Formalized Statements:**
   - `self_correct_soundness`: The 2-query self-corrector $f(r) \oplus f(x \oplus r)$ fails to recover $\langle u, x \rangle$ on at most $2 \cdot \mathrm{linearDist}(f, u)$ choices of $r \in \mathbb{F}_2^n$.
-  - `outer_product_completeness` & `outer_product_soundness`: Checking $\langle r, W s \rangle = \langle r, u \rangle \land \langle s, u \rangle$ accepts with probability $1$ when $W = u \otimes u$ and rejects on at least $4^n/4$ pairs $(r, s)$ whenever $W \neq u \otimes u$.
-  - `quad_system_completeness` & `quad_system_soundness`: Random linear combinations accept valid quadratic systems with probability $1$ and reject invalid ones with exact probability $1/2$.
+  - `outer_product_completeness` & `outer_product_soundness`: Checking $\langle r, W s \rangle = \langle r, u \rangle \land \langle s, u \rangle$ accepts with probability 1 when $W = u \otimes u$ and rejects on at least $4^n/4$ pairs $(r, s)$ whenever $W \neq u \otimes u$.
+  - `quad_system_completeness` & `quad_system_soundness`: Random linear combinations accept valid quadratic systems with probability 1 and reject invalid ones with exact probability 1/2.
 - **Proof Architecture & Axioms:** Exact $\mathbb{F}_2$ hypercube counting and XOR-translation invariance. `outer_product_completeness` uses `[propext]`; `quad_system_completeness` uses `[propext, Quot.sound]`; soundness theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 40. The Nisan–Wigderson PRG & Hardness vs. Randomness
 - **Directory:** [`theorems/40-nisan-wigderson-prg/`](theorems/40-nisan-wigderson-prg/)
 - **Historical Context:** Yao (1982) established the distinguisher-to-next-bit-predictor equivalence, and Nisan and Wigderson (1994) combined it with combinatorial designs of small pairwise overlap to construct pseudorandom generators from hard Boolean functions, launching modern derandomization.
 - **Formalized Statements:**
-  - `yaoPred_pointwise` & `yao_distinguisher_to_predictor`: Exact pointwise next-bit predictor bias identity and $m$-step hybrid reduction extracting a coordinate $i < m$ with gap $\ge \varepsilon / m$.
-  - `nw_overlap_dependence` & `nw_averaging_hard_function`: Fixing all $d - \ell$ seed bits outside $S_i$ leaves every other NW output bit $j \neq i$ depending on at most $a$ bits of the active input $x$, and averaging yields a fixed outside assignment approximating $f(x)$.
+  - `yaoPred_pointwise` & `yao_distinguisher_to_predictor`: Exact pointwise next-bit predictor bias identity and *m*-step hybrid reduction extracting a coordinate $i < m$ with gap $\ge \varepsilon / m$.
+  - `nw_overlap_dependence` & `nw_averaging_hard_function`: Fixing all $d - \ell$ seed bits outside $S_i$ leaves every other NW output bit $j \neq i$ depending on at most *a* bits of the active input *x*, and averaging yields a fixed outside assignment approximating $f(x)$.
 - **Proof Architecture & Axioms:** `yaoPred_pointwise` and `yao_distinguisher_to_predictor` are constructive (`[propext, Quot.sound]`); NW design projection and averaging use `[propext, Classical.choice, Quot.sound]`.
 
 ### 41. Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$)
 - **Directory:** [`theorems/41-huangs-sensitivity-theorem/`](theorems/41-huangs-sensitivity-theorem/)
 - **Historical Context:** Resolving the 30-year Sensitivity Conjecture (Nisan–Szegedy 1994) via the Gotsman–Linial (1992) hypercube reduction, Hao Huang (2019) proved $\Delta(G[H]) \ge \sqrt{n}$ for every induced subgraph of $Q_n$ on $> 2^{n-1}$ vertices using a recursively signed adjacency matrix $A_n$ with $A_n^2 = n I_{2^n}$.
 - **Formalized Statements:**
-  - `huangMat_symm` & `huangMat_sq`: Huang's signed $n$-cube adjacency matrix $A_n$ is symmetric, supported on Hamming-1 edges with entries in $\{-1, 0, 1\}$, and satisfies $A_n^2 = n \cdot I_{2^n}$ over $\mathbb{Z}$.
-  - `huang_induced_max_degree_sq`: Any nonzero vector $v$ supported on $H$ with $n \cdot v(x)^2 \le ((A_n|_H v)(x))^2$ forces a vertex $x^* \in H$ with $\deg_{G[H]}(x^*)^2 \ge n$.
+  - `huangMat_symm` & `huangMat_sq`: Huang's signed *n*-cube adjacency matrix $A_n$ is symmetric, supported on Hamming-1 edges with entries in $\{-1, 0, 1\}$, and satisfies $A_n^2 = n \cdot I_{2^n}$ over $\mathbb{Z}$.
+  - `huang_induced_max_degree_sq`: Any nonzero vector *v* supported on *H* with $n \cdot v(x)^2 \le ((A_n|_H v)(x))^2$ forces a vertex $x^* \in H$ with $\deg_{G[H]}(x^*)^2 \ge n$.
   - `gotsman_linial_reduction`: Nonzero top Fourier coefficient implies $|H_+| > 2^{n-1} \lor |H_-| > 2^{n-1}$, and $\deg_{G[H_\pm]}(x) \le s(f, x)$ for every $x \in H_\pm$.
 - **Proof Architecture & Axioms:** Pure `Int` matrix algebra and hypercube induction. `huangMat_symm` uses `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 42. The Polynomial Method in Query Complexity
 - **Directory:** [`theorems/42-polynomial-method-query-complexity/`](theorems/42-polynomial-method-query-complexity/)
-- **Historical Context:** Nisan and Szegedy (1994) proved $\deg(f) \le D(f)$ for deterministic decision trees, and Beals, Buhrman, Cleve, Mosca, and de Wolf (1998/2001) proved that the acceptance probability of any $T$-query quantum algorithm has multilinear degree at most $2T$.
+- **Historical Context:** Nisan and Szegedy (1994) proved $\deg(f) \le D(f)$ for deterministic decision trees, and Beals, Buhrman, Cleve, Mosca, and de Wolf (1998/2001) proved that the acceptance probability of any *T*-query quantum algorithm has multilinear degree at most $2T$.
 - **Formalized Statements:**
-  - `polyMul_deg_le` & `dtree_to_poly_deg_le`: Multilinear product degree subadditivity (via $x_i^2 = x_i$) and exact representation of every depth-$d$ deterministic decision tree by a degree-$\le d$ integer multilinear polynomial.
+  - `polyMul_deg_le` & `dtree_to_poly_deg_le`: Multilinear product degree subadditivity (via $x_i^2 = x_i$) and exact representation of every depth-*d* deterministic decision tree by a degree-$\le d$ integer multilinear polynomial.
   - `or_deg_eq_n` & `or_det_query_ge_n`: Alternating hypercube sum proves $\deg(\mathrm{OR}_n) = n$ and hence $D(\mathrm{OR}_n) \ge n$ for all $n \ge 1$.
   - `quantum_query_deg_le_2T`: Any sum of squares of degree-$\le T$ basis-state amplitude polynomials is represented identically on $\{0, 1\}^n$ by a multilinear polynomial of degree $\le 2T$.
 - **Proof Architecture & Axioms:** Exact `Int` multilinear algebra with bitwise-OR exponent reduction. `polyMul_deg_le` uses `[propext, Quot.sound]`; the remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 43. The Goldreich–Levin Hardcore Predicate Theorem
 - **Directory:** [`theorems/43-goldreich-levin-hardcore/`](theorems/43-goldreich-levin-hardcore/)
-- **Historical Context:** Oded Goldreich and Leonid A. Levin (STOC 1989) proved that every one-way function $f$ admits a universal hardcore predicate via $g(x, r) = (f(x), r)$ and $\langle x, r \rangle \bmod 2$, introducing Hadamard list decoding via Fourier analysis over $\mathbb{F}_2^n$.
+- **Historical Context:** Oded Goldreich and Leonid A. Levin (STOC 1989) proved that every one-way function *f* admits a universal hardcore predicate via $g(x, r) = (f(x), r)$ and $\langle x, r \rangle \bmod 2$, introducing Hadamard list decoding via Fourier analysis over $\mathbb{F}_2^n$.
 - **Formalized Statements:**
   - `parseval_hadamard` & `goldreich_levin_list_bound`: Exact integer Walsh–Hadamard Parseval ($\sum_x |\widehat{P}(x)|^2 = 4^n$) and list-size bound $|L_\varepsilon| \cdot \mathrm{num}^2 \le \mathrm{den}^2$ ($|L_\varepsilon| \le 1/\varepsilon^2$).
   - `prefixMass_split` & `gl_level_width_bound`: Exact prefix-splitting Fourier mass conservation and $(\mathrm{den}/\mathrm{num})^2$ tree-pruning width bound at every depth $k \le n$.
@@ -520,34 +520,34 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 44. The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework
 - **Directory:** [`theorems/44-sunflower-lemma-monotone-circuits/`](theorems/44-sunflower-lemma-monotone-circuits/)
-- **Historical Context:** Paul Erdős and Richard Rado (1960) proved that every family of more than $k!(p-1)^k$ sets of size $\le k$ contains a $p$-petal sunflower; Alexander Razborov (1985) used it to power his method of approximations and prove the first super-polynomial monotone circuit lower bound for $\mathrm{CLIQUE}$.
+- **Historical Context:** Paul Erdős and Richard Rado (1960) proved that every family of more than $k!(p-1)^k$ sets of size $\le k$ contains a *p*-petal sunflower; Alexander Razborov (1985) used it to power his method of approximations and prove the first super-polynomial monotone circuit lower bound for CLIQUE.
 - **Formalized Statements:**
-  - `pigeonhole_hitting_set` & `erdos_rado_sunflower`: Hitting-set pigeonhole principle and full induction proving that any extensionally distinct (`SetDistinct`) family of duplicate-free sets of size $\le k$ with $k!(p-1)^k < |\mathcal{F}|$ contains a $p$-petal sunflower.
-  - `razborov_approximation_bound`: Gate-by-gate monotone approximation error accumulation bounding total misclassified inputs by $s \cdot E$ for an $s$-gate circuit.
+  - `pigeonhole_hitting_set` & `erdos_rado_sunflower`: Hitting-set pigeonhole principle and full induction proving that any extensionally distinct (`SetDistinct`) family of duplicate-free sets of size $\le k$ with $k!(p-1)^k < |\mathcal{F}|$ contains a *p*-petal sunflower.
+  - `razborov_approximation_bound`: Gate-by-gate monotone approximation error accumulation bounding total misclassified inputs by $s \cdot E$ for an *s*-gate circuit.
 - **Proof Architecture & Axioms:** Greedy maximal pairwise-disjoint extraction (`greedyDisjoint`), extensional distinctness (`SetDistinct`) preserving injectivity under element erasure, and sunflower lifting. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 45. The Nondeterministic Time Hierarchy Theorem (Žák's Lazy Diagonalization)
 - **Directory:** [`theorems/45-nondeterministic-time-hierarchy/`](theorems/45-nondeterministic-time-hierarchy/)
-- **Historical Context:** Because $\mathbf{NTIME}$ is not known to be closed under complementation, Cook (1973), Seiferas–Fischer–Meyer (1978), and Stanislav Žák (1983) separated nondeterministic time classes via translational padding and lazy diagonalization across exponentially growing intervals.
+- **Historical Context:** Because **NTIME** is not known to be closed under complementation, Cook (1973), Seiferas–Fischer–Meyer (1978), and Stanislav Žák (1983) separated nondeterministic time classes via translational padding and lazy diagonalization across exponentially growing intervals.
 - **Formalized Statements:**
   - `searchWitness_decides_naccepts` & `zak_interval_contradiction`: Constructive $2^t$-step deterministic witness search and Žák's interval shift-and-flip contradiction without complement closure.
   - `zakLang_in_ntime`, `zakLang_not_in_ntime`, `ntime_hierarchy_general`, & `ntime_hierarchy_poly`: General separation $\mathbf{NTIME}(T_1) \subsetneq \mathbf{NTIME}(T_2)$ whenever $T_1(n+1) \le T_2(n)$ and $T_2$ is unbounded, instantiated to separate $\mathbf{NTIME}(n^a) \subsetneq \mathbf{NTIME}(n^b)$ for all integers $1 \le a < b$.
 - **Proof Architecture & Axioms:** Computable block lookup (`findBlock`), explicit verifier `zakVerifier`, and `ZakSchedule`. `zakLang_in_ntime` uses **zero axioms**; `zak_interval_contradiction` and `zakLang_not_in_ntime` use `[propext, Quot.sound]`; hierarchy existence theorems use `[propext, Classical.choice, Quot.sound]`.
 
-### 46. The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification
+### 46. The Alon–Chung Expander Mixing Lemma & Random-Walk **RP** Amplification
 - **Directory:** [`theorems/46-expander-mixing-lemma-rp/`](theorems/46-expander-mixing-lemma-rp/)
-- **Historical Context:** Noga Alon and Fan R. K. Chung (1988) proved the Expander Mixing Lemma quantifying edge pseudorandomness in $d$-regular spectral expanders; Ajtai, Komlós, and Szemerédi (1987) introduced expander random walks for randomness-efficient $\mathbf{RP}$ amplification.
+- **Historical Context:** Noga Alon and Fan R. K. Chung (1988) proved the Expander Mixing Lemma quantifying edge pseudorandomness in *d*-regular spectral expanders; Ajtai, Komlós, and Szemerédi (1987) introduced expander random walks for randomness-efficient **RP** amplification.
 - **Formalized Statements:**
   - `cauchy_schwarz_int`, `zeroMeanVec_sum`, & `zeroMeanVec_norm_sq`: Exact integer Lagrange Cauchy–Schwarz inequality and orthogonal zero-mean indicator decomposition with $\|v_S^\perp\|_2^2 = n |S|(n - |S|)$.
   - `expander_mixing_lemma` & `expander_mixing_standard`: Exact integer Alon–Chung bound $(n \cdot e(S, T) - d |S||T|)^2 \le \lambda^2 |S|(n - |S|)|T|(n - |T|) \le \lambda^2 n^2 |S||T|$.
-  - `rp_one_step_bad_edges` & `rp_walk_amplification`: One-step bad-set edge contraction $n \cdot e(B, B) \le d |B|^2 + \lambda |B|(n - |B|)$ and exponential $t$-step walk decay.
+  - `rp_one_step_bad_edges` & `rp_walk_amplification`: One-step bad-set edge contraction $n \cdot e(B, B) \le d |B|^2 + \lambda |B|(n - |B|)$ and exponential *t*-step walk decay.
 - **Proof Architecture & Axioms:** Pure `Int`/`Nat` spectral algebra with zero floating point. `zeroMeanVec_sum`, `zeroMeanVec_norm_sq`, and `rp_walk_amplification` use `[propext, Quot.sound]`; mixing and contraction theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 47. Håstad's Switching Lemma & Canonical Decision Trees
 - **Directory:** [`theorems/47-hastad-switching-lemma/`](theorems/47-hastad-switching-lemma/)
-- **Historical Context:** Johan Håstad (STOC 1986) proved the Switching Lemma to establish optimal $2^{\Omega(n^{1/(d-1)})}$ lower bounds for depth-$d$ $\mathbf{AC}^0$ circuits computing $\mathrm{PARITY}_n$; Alexander Razborov (1995) introduced the celebrated injective encoding proof.
+- **Historical Context:** Johan Håstad (STOC 1986) proved the Switching Lemma to establish optimal $2^{\Omega(n^{1/(d-1)})}$ lower bounds for depth-*d* $\mathbf{AC}^0$ circuits computing $\mathrm{PARITY}_n$; Alexander Razborov (1995) introduced the celebrated injective encoding proof.
 - **Formalized Statements:**
-  - `dt_to_dnf_correct`, `dt_to_dnf_width`, `dt_to_cnf_correct`, & `dt_to_cnf_width`: Every depth-$s$ decision tree is computed identically by both an $s$-DNF and an $s$-CNF.
+  - `dt_to_dnf_correct`, `dt_to_dnf_width`, `dt_to_cnf_correct`, & `dt_to_cnf_width`: Every depth-*s* decision tree is computed identically by both an *s*-DNF and an *s*-CNF.
   - `eval_restrictDNF`: Exact soundness of applying partial restrictions to DNFs.
   - `razborov_switching_encoding_bound` & `hastad_switching_lemma`: Any bad-restriction family admitting an invertible canonical-tree encoding into `Target × Fin (4 * w)^s` satisfies $|\mathrm{Bad}| \le |\mathrm{Target}| \cdot (4w)^s$.
 - **Proof Architecture & Axioms:** `eval_restrictDNF` uses `[propext]`; all DNF/CNF switching theorems use `[propext, Quot.sound]` (zero `Classical.choice`); encoding counting bounds use `[propext, Classical.choice, Quot.sound]`.
@@ -557,13 +557,13 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Ronitt Rubinfeld and Madhu Sudan (1996) and Sanjeev Arora and Madhu Sudan (1997) established low-degree testing and local self-correction for multivariate polynomials over finite fields, powering PCPs and Reed–Muller locally decodable codes.
 - **Formalized Statements:**
   - `upoly_root_bound`: Constructive Ruffini-division proof that any degree-$\le d$ polynomial over `FinField F` vanishing on $> d$ distinct points is identically zero.
-  - `self_correct_completeness` & `poly_self_correct_soundness`: Querying an oracle $f$ (at distance $\Delta$ from $P$) along a random affine line $x + t_i \cdot h$ and Lagrange-interpolating at $t = 0$ fails on at most $|\mathrm{ts}| \cdot \Delta$ directions $h$.
+  - `self_correct_completeness` & `poly_self_correct_soundness`: Querying an oracle *f* (at distance $\Delta$ from *P*) along a random affine line $x + t_i \cdot h$ and Lagrange-interpolating at $t = 0$ fails on at most $|\mathrm{ts}| \cdot \Delta$ directions *h*.
   - `low_degree_unique_decoding`: Any oracle within distance $< D / 2$ of two polynomials of minimum distance $\ge D$ uniquely identifies $P_1 = P_2$.
 - **Proof Architecture & Axioms:** `self_correct_completeness` uses **zero axioms**; `upoly_root_bound` uses `[propext, Quot.sound]`; soundness and unique decoding use `[propext, Classical.choice, Quot.sound]`.
 
 ### 49. Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation
 - **Directory:** [`theorems/49-valiant-permanent-sharpp/`](theorems/49-valiant-permanent-sharpp/)
-- **Historical Context:** Leslie G. Valiant (1979) introduced $\sharp\mathbf{P}$ and proved that computing the permanent of $\{0, 1\}$-matrices (counting cycle covers / bipartite perfect matchings) is $\sharp\mathbf{P}$-complete; Ben-Dor and Halevi (1993) simplified the reduction via small integer XOR gadgets.
+- **Historical Context:** Leslie G. Valiant (1979) introduced **#P** and proved that computing the permanent of $\{0, 1\}$-matrices (counting cycle covers / bipartite perfect matchings) is **#P**-complete; Ben-Dor and Halevi (1993) simplified the reduction via small integer XOR gadgets.
 - **Formalized Statements:**
   - `allPerms_length` & `perm_zero_one_eq_count`: Explicit $n!$ permutation enumeration and exact identity $\mathrm{perm}(A) = |\{\sigma \in S_n : \mathrm{isCycleCover}\,E\,\sigma\}|$.
   - `valiant_xor_gadget_00`, `valiant_xor_gadget_11`, `valiant_xor_gadget_10`, `valiant_xor_gadget_01`, & `valiant_xor_gadget_spec`: Pure kernel verification (`rfl`, **zero axioms**) of all 4 boundary states of Valiant's 4-vertex XOR gadget ($0, 0, 4, 4$).
@@ -572,30 +572,30 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 50. Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification
 - **Directory:** [`theorems/50-impagliazzo-hardcore-lemma/`](theorems/50-impagliazzo-hardcore-lemma/)
-- **Historical Context:** Russell Impagliazzo (FOCS 1995) proved that mild average-case hardness implies the existence of a $\delta$-dense hardcore set on which $f$ is almost completely unpredictable, yielding a conceptual proof of Yao's XOR Lemma (1982).
+- **Historical Context:** Russell Impagliazzo (FOCS 1995) proved that mild average-case hardness implies the existence of a $\delta$-dense hardcore set on which *f* is almost completely unpredictable, yielding a conceptual proof of Yao's XOR Lemma (1982).
 - **Formalized Statements:**
   - `maj_err_implies_corr_nonpos` & `impagliazzo_majority_error_bound`: Any weighted ensemble achieving positive correlation on every $\delta$-dense subset yields a weighted majority circuit erring on $< \delta |X|$ inputs.
   - `impagliazzo_hardcore_lemma` & `impagliazzo_minimax_hardcore_set`: Contrapositive hardcore set existence and minimax extraction of a single $\delta$-dense hardcore set defeating every $C \in \mathcal{C}$.
-  - `hardcore_miss_decay`: Exact integer $(1 - \delta)^k$ decay bound on missing $H$ across $k$ independent samples.
+  - `hardcore_miss_decay`: Exact integer $(1 - \delta)^k$ decay bound on missing *H* across *k* independent samples.
 - **Proof Architecture & Axioms:** `hardcore_miss_decay` uses `[propext]`; `maj_err_implies_corr_nonpos` uses `[propext, Quot.sound]`; majority/hardcore theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 51. The Borodin–Trakhtenbrot Gap Theorem
 - **Directory:** [`theorems/51-borodin-trakhtenbrot-gap-theorem/`](theorems/51-borodin-trakhtenbrot-gap-theorem/)
 - **Historical Context:** Boris A. Trakhtenbrot (1964) and Allan Borodin (1972) proved that without time-constructibility, arbitrarily huge complexity gaps exist: for any blowup $g(k) \ge k$, some bound $t(n)$ satisfies $\mathbf{DTIME}(t) = \mathbf{DTIME}(g \circ t)$.
 - **Formalized Statements:**
-  - `gapCand_disjoint`, `pigeonhole_nat`, & `exists_empty_gap_interval`: Disjoint iterated blowup intervals and Pigeonhole proof that at least one of $n + 1$ intervals misses all $n$ machines $i < n$.
+  - `gapCand_disjoint`, `pigeonhole_nat`, & `exists_empty_gap_interval`: Disjoint iterated blowup intervals and Pigeonhole proof that at least one of $n + 1$ intervals misses all *n* machines $i < n$.
   - `borodin_trakhtenbrot_gap` & `dtime_gap_collapse`: Computable gap bound `gapTime sys g` proving $\mathbf{DTIME}(\mathrm{gapTime}(g)) = \mathbf{DTIME}(g \circ \mathrm{gapTime}(g))$.
 - **Proof Architecture & Axioms:** `gapCand_disjoint` uses `[propext, Quot.sound]`; Pigeonhole and collapse theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 52. Blum's Speedup Theorem
 - **Directory:** [`theorems/52-blum-speedup-theorem/`](theorems/52-blum-speedup-theorem/)
-- **Historical Context:** Manuel Blum (JACM 1967, 1995 Turing Award) formulated the machine-independent Blum complexity axioms and proved that for any speedup function $r$, there exists a computable function with no optimal algorithm.
+- **Historical Context:** Manuel Blum (JACM 1967, 1995 Turing Award) formulated the machine-independent Blum complexity axioms and proved that for any speedup function *r*, there exists a computable function with no optimal algorithm.
 - **Formalized Statements:**
   - `H_speedup_step` & `blum_cancel_at_most_once`: Iterative speedup tower $r(H(r, i+1, n)) < H(r, i, n)$ and unique priority cancellation.
-  - `blum_diag_lower_bound` & `blum_speedup_theorem`: Every program $i$ computing `blumDiag` exceeds $H(r, i, n)$ a.e. and is beaten by a faster program $j$ with $r(\Phi_j(n)) < \Phi_i(n)$ a.e.
+  - `blum_diag_lower_bound` & `blum_speedup_theorem`: Every program *i* computing `blumDiag` exceeds $H(r, i, n)$ a.e. and is beaten by a faster program *j* with $r(\Phi_j(n)) < \Phi_i(n)$ a.e.
 - **Proof Architecture & Axioms:** `H_speedup_step` uses `[propext, Quot.sound]`; cancellation and speedup theorems use `[propext, Classical.choice, Quot.sound]`.
 
-### 53. The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime $p$)
+### 53. The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime *p*)
 - **Directory:** [`theorems/53-razborov-smolensky-modq-ac0p/`](theorems/53-razborov-smolensky-modq-ac0p/)
 - **Historical Context:** Alexander Razborov (1987) and Roman Smolensky (1987) extended the polynomial method to arbitrary prime fields $\mathbb{F}_p$, separating $\mathrm{MOD}_q$ from $\mathbf{AC}^0[p]$ for distinct primes $p \neq q$.
 - **Formalized Statements:**
@@ -605,13 +605,13 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 54. The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$)
 - **Directory:** [`theorems/54-boppana-hastad-zachos-gi-ph/`](theorems/54-boppana-hastad-zachos-gi-ph/)
-- **Historical Context:** Ravi Boppana, Johan Håstad, and Stathis Zachos (1987) proved $\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$, showing via $\mathrm{GNI} \in \mathbf{AM}$ (Theorem 33) that Graph Isomorphism is not $\mathbf{NP}$-complete unless $\mathbf{PH}$ collapses (Schöning 1988).
+- **Historical Context:** Ravi Boppana, Johan Håstad, and Stathis Zachos (1987) proved $\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$, showing via $\mathrm{GNI} \in \mathbf{AM}$ (Theorem 33) that Graph Isomorphism is not **NP**-complete unless **PH** collapses (Schöning 1988).
 - **Formalized Statements:**
   - `bhz_shared_coin_completeness`, `bhz_shared_coin_soundness`, & `bhz_pi2_to_coam`: Exact integer shared-coin union bound placing $\mathbf{\Pi_2^p} \subseteq \mathbf{coAM}$.
   - `ph_collapse_of_pi2_subset_sigma2`, `boppana_hastad_zachos`, & `gi_not_np_complete_unless_ph_collapses`: Full $\mathbf{PH} = \mathbf{\Sigma_2^p}$ collapse and Graph Isomorphism non-completeness corollary.
 - **Proof Architecture & Axioms:** `bhz_shared_coin_soundness` uses `[propext, Quot.sound]`; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
-### 55. Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$ (Indirect Diagonalization)
+### 55. Fortnow's Time-Space Lower Bound for SAT (Indirect Diagonalization)
 - **Directory:** [`theorems/55-fortnow-time-space-sat/`](theorems/55-fortnow-time-space-sat/)
 - **Historical Context:** Lance Fortnow (1997/2000) introduced indirect diagonalization to prove $\mathrm{SAT} \notin \mathbf{DTISP}(n^c, n^d)$ whenever $c(c + d) < 2$, launching time-space lower bounds later sharpened by Ryan Williams (2006/2008).
 - **Formalized Statements:**
@@ -624,12 +624,12 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Leonard M. Adleman (FOCS 1978, 2002 Turing Award) proved $\mathbf{BPP} \subseteq \mathbf{P/poly}$ by amplifying error below $2^{-n}$ and applying a union bound over all $2^n$ inputs to extract a single universal advice string.
 - **Formalized Statements:**
   - `sum_weight_allTuples`, `adleman_chernoff_bound`, & `adleman_arith`: Exact integer MGF identity, pure-`Nat` Chernoff bound ($\mathrm{badTuples}(x) \cdot 32^k \le 25^k \cdot m^{2k}$), and $2^n \cdot 25^{3n + 1} < 32^{3n + 1}$.
-  - `adlemans_theorem`: Existence of a single fixed advice tuple $r^* \in R^{6n + 2}$ deciding $L(x)$ with zero error on every $x$ in a domain of size $\le 2^n$.
+  - `adlemans_theorem`: Existence of a single fixed advice tuple $r^* \in R^{6n + 2}$ deciding $L(x)$ with zero error on every *x* in a domain of size $\le 2^n$.
 - **Proof Architecture & Axioms:** MGF, Chernoff, and arithmetic bounds use `[propext, Quot.sound]`; `adlemans_theorem` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 57. The Aaronson–Wigderson Algebrization Barrier
 - **Directory:** [`theorems/57-aaronson-wigderson-algebrization/`](theorems/57-aaronson-wigderson-algebrization/)
-- **Historical Context:** Scott Aaronson and Avi Wigderson (STOC 2008 / ACM TOCT 2009) introduced algebrization via multilinear low-degree oracle extensions $\widetilde{A}$, showing that arithmetization techniques still cannot separate $\mathbf{P}$ from $\mathbf{NP}$.
+- **Historical Context:** Scott Aaronson and Avi Wigderson (STOC 2008 / ACM TOCT 2009) introduced algebrization via multilinear low-degree oracle extensions $\widetilde{A}$, showing that arithmetization techniques still cannot separate **P** from **NP**.
 - **Formalized Statements:**
   - `mle_agrees_on_hypercube`, `mle_point_eval`, & `eqPoly_zero_of_mismatch`: Exact Lagrange multilinear low-degree extension over $\mathbb{Z}$, hypercube agreement, and point-oracle Boolean-coordinate vanishing.
   - `algebrizing_collapse_pspace` & `p_ne_np_does_not_algebrize`: Relative to $\widetilde{\mathrm{TQBF}}$, $\mathbf{P}^{\widetilde{A_0}} = \mathbf{NP}^{\widetilde{A_0}} = \mathbf{PSPACE}$, refuting any algebrizing $\mathbf{P} \neq \mathbf{NP}$ separation.
@@ -637,7 +637,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 58. Dinur's PCP Gap Amplification Theorem
 - **Directory:** [`theorems/58-dinur-pcp-gap-amplification/`](theorems/58-dinur-pcp-gap-amplification/)
-- **Historical Context:** Irit Dinur (STOC 2006 / JACM 2007, 2019 Gödel Prize) gave a purely combinatorial proof of the PCP Theorem by iterating linear-size gap amplification $O(\log m)$ times to boost $\mathrm{UNSAT}$ from $1/m$ to a fixed constant.
+- **Historical Context:** Irit Dinur (STOC 2006 / JACM 2007, 2019 Gödel Prize) gave a purely combinatorial proof of the PCP Theorem by iterating linear-size gap amplification $O(\log m)$ times to boost UNSAT from $1/m$ to a fixed constant.
 - **Formalized Statements:**
   - `unsat_implies_pos_unsatCount` & `dinur_completeness_preserved`: Exact 2-CSP unsatisfiability lower bound ($\ge 1$) and perfect completeness preservation across all rounds.
   - `dinur_round_invariant`, `dinur_log_rounds_constant_gap`, & `dinur_poly_size_bound`: Exact $2^k$ amplification invariant proving $\lfloor \log_2 m \rfloor + 1$ rounds reach constant gap $p / q$ with exact polynomial size $\le 2^c \cdot m^{c + 1}$.
@@ -655,7 +655,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/60-raz-parallel-repetition-core/`](theorems/60-raz-parallel-repetition-core/)
 - **Historical Context:** Fortnow (1989) and Feige (1991) proved that two-prover parallel repetition is non-multiplicative; Ran Raz (STOC 1995 / SIAM J. Comput. 1998) proved that it nevertheless decays exponentially as $(1 - \gamma)^k$.
 - **Formalized Statements:**
-  - `parRep2_completeness`: Product strategies preserve value $1$ under parallel repetition.
+  - `parRep2_completeness`: Product strategies preserve value 1 under parallel repetition.
   - `ffl_single_game_le_half` & `ffl_parallel_game_eq_half`: Exact Fortnow–Feige–Lovász counterexample proving $\mathrm{val}(G_{\mathrm{FFL}}) \le 1/2$ over all 256 strategies yet $\mathrm{val}(G_{\mathrm{FFL}}^{\otimes 2}) \ge 8/16 = 1/2 > 1/4$.
   - `raz_exponential_decay`: Exact integer exponential decay recurrence `wins k * q^k ≤ (q - p)^k * wins 0`.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`ffl_parallel_game_eq_half` verified by pure kernel `rfl` with **zero axioms**).
@@ -668,26 +668,26 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `rotSquare_adj_implies_reach`, `zigZag_reach_implies_orig_reach`, `orig_adj_lifts_to_zigZag`, & `reingold_stack_space_linear`: Exact connectivity preservation and $(k + 1) \cdot c = O(\log n)$ recursion stack space.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 7 theorems (`rotAdj_symm` uses **zero axioms**; involution and reachability theorems use `[propext]`).
 
-### 62. Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$
+### 62. Counting Complexity: **#P** Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$
 - **Directory:** [`theorems/62-toda-valiant-counting-classes/`](theorems/62-toda-valiant-counting-classes/)
-- **Historical Context:** John Gill (1977) introduced $\mathbf{PP}$ and proved $\mathbf{PP} = \mathbf{coPP}$ and $\mathbf{PP} \subseteq \mathbf{PSPACE}$; Leslie Valiant (1979) introduced $\sharp\mathbf{P}$.
+- **Historical Context:** John Gill (1977) introduced **PP** and proved $\mathbf{PP} = \mathbf{coPP}$ and $\mathbf{PP} \subseteq \mathbf{PSPACE}$; Leslie Valiant (1979) introduced **#P**.
 - **Formalized Statements:**
-  - `sharpp_closed_add` & `sharpp_closed_mul`: Exact addition and multiplication closure of $\sharp\mathbf{P}$ via disjoint-union and Cartesian-product witness spaces.
+  - `sharpp_closed_add` & `sharpp_closed_mul`: Exact addition and multiplication closure of **#P** via disjoint-union and Cartesian-product witness spaces.
   - `pp_strict_majority_complement` & `pp_closed_complement`: Tie-free odd-domain padding proving $\mathbf{PP} = \mathbf{coPP}$.
   - `streamingCount_eq_countAcc` & `pp_streaming_decider_correct`: Exact $O(m)$-space streaming witness counter proving $\mathbf{PP} \subseteq \mathbf{PSPACE}$.
 - **Proof Architecture & Axioms:** `sharpp_closed_add`, `streamingCount_eq_countAcc`, and `pp_streaming_decider_correct` use `[propext]` only; remaining theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 63. Kolmogorov Complexity & the Incompressibility Method
 - **Directory:** [`theorems/63-kolmogorov-incompressibility/`](theorems/63-kolmogorov-incompressibility/)
-- **Historical Context:** Andrey Kolmogorov (1965), Ray Solomonoff (1964), and Gregory Chaitin (1966) founded algorithmic information theory, powering the Incompressibility Method and the $\Omega(n^2)$ single-tape Turing machine lower bound for $\mathrm{PALINDROMES}$.
+- **Historical Context:** Andrey Kolmogorov (1965), Ray Solomonoff (1964), and Gregory Chaitin (1966) founded algorithmic information theory, powering the Incompressibility Method and the $\Omega(n^2)$ single-tape Turing machine lower bound for PALINDROMES.
 - **Formalized Statements:**
-  - `kolmogorov_counting_bound` & `exists_incompressible`: At most $2^m - 1$ strings are $m$-compressible under any decompressor $U$, guaranteeing incompressible strings in $\{0, 1\}^n$.
-  - `incompressible_image_lower_bound` & `palindrome_time_omega_n_sq`: Injection lower bound and $\Omega(n^2)$ crossing-sequence lower bound across $n$ middle cuts.
+  - `kolmogorov_counting_bound` & `exists_incompressible`: At most $2^m - 1$ strings are *m*-compressible under any decompressor *U*, guaranteeing incompressible strings in $\{0, 1\}^n$.
+  - `incompressible_image_lower_bound` & `palindrome_time_omega_n_sq`: Injection lower bound and $\Omega(n^2)$ crossing-sequence lower bound across *n* middle cuts.
 - **Proof Architecture & Axioms:** Finite surjection counting over `allProgsLt m` and `allVecs n`. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 64. Yao's XOR Lemma (Hardness Amplification from Hardcore Sets)
 - **Directory:** [`theorems/64-yaos-xor-lemma/`](theorems/64-yaos-xor-lemma/)
-- **Historical Context:** Andrew Chi-Chih Yao (FOCS 1982) stated the XOR Lemma; Goldreich–Nisan–Wigderson (1995) and Impagliazzo (1995) gave full proofs showing $f^{\oplus k}$ amplifies average-case hardness exponentially in $k$.
+- **Historical Context:** Andrew Chi-Chih Yao (FOCS 1982) stated the XOR Lemma; Goldreich–Nisan–Wigderson (1995) and Impagliazzo (1995) gave full proofs showing $f^{\oplus k}$ amplifies average-case hardness exponentially in *k*.
 - **Formalized Statements:**
   - `sumInt_partition` & `xor_advantage_split`: Exact partition of $X^k$ into miss and hit tuples with $|\sum g| \le |\mathrm{Miss}| + |\sum_{\mathrm{Hit}} g|$.
   - `yaos_xor_lemma`: Exact integer bound proving $\mathrm{adv}(C, f^{\oplus k}) \le (1 - p/q)^k + \varepsilon$.
@@ -713,13 +713,13 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/67-rices-theorem/`](theorems/67-rices-theorem/)
 - **Historical Context:** Henry Gordon Rice (1953) generalized Turing's Halting Theorem by proving that every nontrivial extensional property of partial computable functions is undecidable.
 - **Formalized Statements:**
-  - `rices_theorem`: Any nontrivial semantic property $P$ over a computability model with undecidable halting and effective $s$-$m$-$n$ composition (`gate`) is undecidable.
+  - `rices_theorem`: Any nontrivial semantic property *P* over a computability model with undecidable halting and effective *s*-*m*-*n* composition (`gate`) is undecidable.
   - `emptiness_undecidable` & `eq_program_undecidable`: Undecidability of language emptiness and semantic program equivalence.
 - **Proof Architecture & Axioms:** Halting reduction via `gate c x c₀` / `gate c x c₁` case-splitting on `P M.bot`. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### 68. Spira's Formula Depth Balancing Theorem
 - **Directory:** [`theorems/68-spira-formula-balancing/`](theorems/68-spira-formula-balancing/)
-- **Historical Context:** Philip M. Spira (1971) proved that every Boolean formula of leaf-size $L$ can be transformed into an equivalent De Morgan formula of depth $O(\log L)$, showing polynomial-size formulas characterize $\mathbf{NC}^1$.
+- **Historical Context:** Philip M. Spira (1971) proved that every Boolean formula of leaf-size *L* can be transformed into an equivalent De Morgan formula of depth $O(\log L)$, showing polynomial-size formulas characterize $\mathbf{NC}^1$.
 - **Formalized Statements:**
   - `ctx_eval_mux` & `findSep_bounds`: 1-hole context multiplexer decomposition and heavy-subtree separator guaranteeing $|G| \le \mathrm{limit}$ and $\mathrm{limit} + 1 \le 2|G|$.
   - `spira_depth_balancing`: Every formula of size $\le \mathrm{spiraCap}(k) \approx 2(3/2)^k$ has an equivalent formula of depth $\le 3k + 2$.
@@ -730,14 +730,14 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Noam Nisan (1990/1992) constructed an explicit $O(\log^2 n)$-seed pseudorandom generator via recursive pairwise-independent hash composition, proving $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$.
 - **Formalized Statements:**
   - `nisanPRG_length` & `nisanPRG_succ`: Recursive generator $G_{k+1}(x, h :: hs) = G_k(x, hs) \mathbin{\Vert} G_k(h(x), hs)$ producing $2^k$ blocks.
-  - `nisan_doubling_error`, `nisan_bpl_error_bound`, & `nisanSeedBits_eq`: Exact $(2^k - 1)\delta$ error bound, $1/6$ $\mathbf{BPL}$ error control, and $(k+1)s = O(\log^2 n)$ seed-space bound.
+  - `nisan_doubling_error`, `nisan_bpl_error_bound`, & `nisanSeedBits_eq`: Exact $(2^k - 1)\delta$ error bound, 1/6 **BPL** error control, and $(k+1)s = O(\log^2 n)$ seed-space bound.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`nisanPRG_succ` uses **zero axioms**; remaining 4 use `[propext, Quot.sound]`).
 
-### 70. Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability
+### 70. Håstad's 3-Bit PCP & Optimal 7/8 Max-3SAT Inapproximability
 - **Directory:** [`theorems/70-hastad-3bit-pcp-max3sat/`](theorems/70-hastad-3bit-pcp-max3sat/)
 - **Historical Context:** Johan Håstad (STOC 1997 / JACM 2001, 2011 Gödel Prize) used the Long Code 3-bit PCP to prove optimal $7/8 + \varepsilon$ inapproximability for Max-3SAT.
 - **Formalized Statements:**
-  - `longCode_completeness` & `random_3sat_seven_eighths`: Perfect 3-query parity completeness for Long Code dictators and exact $7/8$ satisfiability of every 3-literal clause.
+  - `longCode_completeness` & `random_3sat_seven_eighths`: Perfect 3-query parity completeness for Long Code dictators and exact 7/8 satisfiability of every 3-literal clause.
   - `linEq4Clauses_spec`, `total3SATClauses_eq`, & `hastad_max3sat_seven_eighths_gap`: Exact 4-clause 3LIN-to-3SAT gadget and $(4m - \varepsilon)$ vs. $(\frac{7}{8}(4m) + \varepsilon)$ gap.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`random_3sat_seven_eighths` and `linEq4Clauses_spec` use **zero axioms**; remaining 3 use `[propext, Quot.sound]`).
 
@@ -745,7 +745,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/71-kleenes-recursion-theorem/`](theorems/71-kleenes-recursion-theorem/)
 - **Historical Context:** Stephen Cole Kleene (1938) proved that every total computable program transformation has a semantic fixed point, yielding constructive quines and a fixed-point proof of Rice's Theorem.
 - **Formalized Statements:**
-  - `kleene_recursion_theorem`: $\forall f,\; \exists e,\; \varphi_e = \varphi_{f(e)}$ in any model with $s$-$m$-$n$ composition and diagonal self-application.
+  - `kleene_recursion_theorem`: $\forall f,\; \exists e,\; \varphi_e = \varphi_{f(e)}$ in any model with *s*-*m*-*n* composition and diagonal self-application.
   - `quine_exists` & `rice_via_kleene`: Self-printing program existence and undecidability of nontrivial semantic properties via fixed points.
 - **Proof Architecture & Axioms:** **100% constructive**: `kleene_recursion_theorem` and `quine_exists` use **zero axioms**; `rice_via_kleene` uses `[propext]`.
 
@@ -753,16 +753,16 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/72-myhill-nerode-theorem/`](theorems/72-myhill-nerode-theorem/)
 - **Historical Context:** John Myhill (1957) and Anil Nerode (1958) proved that a language is regular iff its Nerode right-congruence has finite index, matching the minimal DFA state count.
 - **Formalized Statements:**
-  - `myhill_nerode_lower_bound`: Any DFA recognizing $L$ has at least as many states as any pairwise Nerode-inequivalent list of words.
+  - `myhill_nerode_lower_bound`: Any DFA recognizing *L* has at least as many states as any pairwise Nerode-inequivalent list of words.
   - `nerode_finite_index_implies_dfa` & `anbn_not_regular`: Explicit quotient DFA construction from finite representatives and non-regularity of $\{0^k 1^k\}$.
 - **Proof Architecture & Axioms:** Pigeonhole on `Fin n` and inductive quotient transition tracking (`[propext, Classical.choice, Quot.sound]`).
 
 ### 73. Stockmeyer's Approximate Counting Theorem
 - **Directory:** [`theorems/73-stockmeyer-approximate-counting/`](theorems/73-stockmeyer-approximate-counting/)
-- **Historical Context:** Larry J. Stockmeyer (1983/1985) proved $(1 \pm \varepsilon)$ multiplicative approximate counting for $\sharp\mathbf{P}$ in $\mathbf{BPP}^{\mathbf{NP}}$ via pairwise-independent hashing and Chebyshev's inequality.
+- **Historical Context:** Larry J. Stockmeyer (1983/1985) proved $(1 \pm \varepsilon)$ multiplicative approximate counting for **#P** in $\mathbf{BPP}^{\mathbf{NP}}$ via pairwise-independent hashing and Chebyshev's inequality.
 - **Formalized Statements:**
   - `stockmeyer_first_moment`, `stockmeyer_second_moment`, & `stockmeyer_variance_identity`: Exact integer first/second moments and $\sum_h (M Z(h) - |S|)^2 = |H| |S| (M - 1)$.
-  - `stockmeyer_chebyshev_approx`: At least $3/4$ of hashes yield a $(1 \pm 1/k)$ multiplicative estimate when $4 k^2 M \le |S|$.
+  - `stockmeyer_chebyshev_approx`: At least 3/4 of hashes yield a $(1 \pm 1/k)$ multiplicative estimate when $4 k^2 M \le |S|$.
 - **Proof Architecture & Axioms:** First/second moments and variance identity are **100% constructive** (`[propext, Quot.sound]`); `stockmeyer_chebyshev_approx` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 74. Ben-Sasson–Wigderson Resolution Width–Size Tradeoff
@@ -783,7 +783,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 76. The BBBV Quantum Search Lower Bound ($\Omega(\sqrt{N})$ via Hybrid Argument)
 - **Directory:** [`theorems/76-bbbv-quantum-search-lower-bound/`](theorems/76-bbbv-quantum-search-lower-bound/)
-- **Historical Context:** Bennett, Bernstein, Brassard, and Vazirani (1997) proved that unstructured quantum search over $N$ items requires $\Omega(\sqrt{N})$ queries, matching Grover's algorithm.
+- **Historical Context:** Bennett, Bernstein, Brassard, and Vazirani (1997) proved that unstructured quantum search over *N* items requires $\Omega(\sqrt{N})$ queries, matching Grover's algorithm.
 - **Formalized Statements:**
   - `cauchy_schwarz_ones` & `bbbv_hybrid_bound`: Exact integer Cauchy–Schwarz and hybrid query sensitivity bound $\mathrm{diff}(x)^2 \le 4T \sum_{t < T} \mathrm{amp}(x, t)^2$.
   - `bbbv_search_lower_bound`: Exact integer bound $N \cdot D \le 4 T^2 W$ implying $T = \Omega(\sqrt{N})$.
@@ -791,7 +791,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 77. Fagin's Theorem ($\mathbf{NP} = \mathbf{SO}\exists$: Descriptive Complexity)
 - **Directory:** [`theorems/77-fagins-theorem-np-so/`](theorems/77-fagins-theorem-np-so/)
-- **Historical Context:** Ronald Fagin (1974) founded descriptive complexity by proving that $\mathbf{NP}$ coincides with properties definable in existential second-order logic ($\mathbf{SO}\exists$).
+- **Historical Context:** Ronald Fagin (1974) founded descriptive complexity by proving that **NP** coincides with properties definable in existential second-order logic ($\mathbf{SO}\exists$).
 - **Formalized Statements:**
   - `evalTime_poly_bound` & `so_exists_in_np`: Polynomial-time FO evaluation $\le (3N)^{\mathrm{qdepth}}$ ($\mathbf{SO}\exists \subseteq \mathbf{NP}$).
   - `faginFormula` & `fagin_np_iff_so_exists`: Explicit $\mathbf{SO}\exists$ tableau encoding proving `spec.Accepts inp ↔ (faginFormula spec).eval inp`.
@@ -799,23 +799,23 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 78. Ehrenfeucht–Fraïssé Games & $\mathrm{EVEN} \notin \mathbf{FO}$
 - **Directory:** [`theorems/78-ehrenfeucht-fraisse-games/`](theorems/78-ehrenfeucht-fraisse-games/)
-- **Historical Context:** Roland Fraïssé (1954) and Andrzej Ehrenfeucht (1961) characterized first-order equivalence up to quantifier rank $k$ via $k$-round back-and-forth pebble games.
+- **Historical Context:** Roland Fraïssé (1954) and Andrzej Ehrenfeucht (1961) characterized first-order equivalence up to quantifier rank *k* via *k*-round back-and-forth pebble games.
 - **Formalized Statements:**
   - `ef_implies_fo_equiv`: EF Soundness Theorem ($\mathrm{EFEquiv}\,A\,B\,k \implies \varphi.\mathrm{eval}\,A = \varphi.\mathrm{eval}\,B$ for $\mathrm{qrank}(\varphi) \le k$).
   - `closeK_implies_efEquiv` & `even_not_fo_definable`: Duplicator winning strategy for $A, B \ge 2^k$ and proof that $\mathrm{EVEN} \notin \mathbf{FO}$.
 - **Proof Architecture & Axioms:** Distance-preserving invariant `CloseK` with `bestLeft`/`bestRight` nearest-pebble selection (`[propext, Classical.choice, Quot.sound]`).
 
-### 79. Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$
+### 79. Razborov's Monotone Circuit Lower Bound for CLIQUE
 - **Directory:** [`theorems/79-razborov-monotone-clique/`](theorems/79-razborov-monotone-clique/)
-- **Historical Context:** Alexander A. Razborov (1985) proved the first super-polynomial monotone circuit lower bound for an explicit $\mathbf{NP}$-complete problem ($k$-$\mathrm{CLIQUE}$), later refined by Alon and Boppana (1987) to $n^{\Omega(\sqrt{k})}$.
+- **Historical Context:** Alexander A. Razborov (1985) proved the first super-polynomial monotone circuit lower bound for an explicit **NP**-complete problem (*k*-CLIQUE), later refined by Alon and Boppana (1987) to $n^{\Omega(\sqrt{k})}$.
 - **Formalized Statements:**
-  - `coloringGraph_no_clique` & `pluckSteps_no_false_neg`: $(k-1)$-colorings contain no $k$-clique and sunflower plucking introduces zero false negatives.
+  - `coloringGraph_no_clique` & `pluckSteps_no_false_neg`: $(k-1)$-colorings contain no *k*-clique and sunflower plucking introduces zero false negatives.
   - `approx_false_neg_implies_trunc`, `approx_false_pos_implies_pluck`, & `razborov_monotone_clique_lower_bound`: One-sided truncation/plucking error decomposition and size lower bound.
 - **Proof Architecture & Axioms:** Normalized clique-indicator approximators `ApproxTree` with `PluckSteps` (`[propext, Classical.choice, Quot.sound]`).
 
 ### 80. Immerman–Vardi Theorem ($\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$)
 - **Directory:** [`theorems/80-immerman-vardi-p-lfp/`](theorems/80-immerman-vardi-p-lfp/)
-- **Historical Context:** Neil Immerman (1982/1986) and Moshe Y. Vardi (1982) proved that over finite ordered structures, $\mathbf{P}$ coincides with first-order logic augmented with least fixed points ($\mathbf{FO}(\mathrm{LFP})$).
+- **Historical Context:** Neil Immerman (1982/1986) and Moshe Y. Vardi (1982) proved that over finite ordered structures, **P** coincides with first-order logic augmented with least fixed points ($\mathbf{FO}(\mathrm{LFP})$).
 - **Formalized Statements:**
   - `evalTime_poly_bound` & `lfp_converges_in_poly_steps`: Polynomial convergence and evaluation of monotone `LFPForm` operators.
   - `immermanVardiLFP_iter_spec` & `immerman_vardi_p_iff_folfp`: Step-by-step TM simulation and $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ equivalence.
@@ -831,7 +831,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 82. VSBR Algebraic Circuit Depth Reduction
 - **Directory:** [`theorems/82-vsbr-depth-reduction/`](theorems/82-vsbr-depth-reduction/)
-- **Historical Context:** Valiant, Skyum, Berkowitz, and Rackoff (1983) proved that any algebraic circuit of size $s$ and formal degree $d$ balances to depth $O(\log s \cdot \log d + \log^2 d)$.
+- **Historical Context:** Valiant, Skyum, Berkowitz, and Rackoff (1983) proved that any algebraic circuit of size *s* and formal degree *d* balances to depth $O(\log s \cdot \log d + \log^2 d)$.
 - **Formalized Statements:**
   - `vsbr_decomp_eq`: Exact frontier/derivative linearization for every gate with $\deg(v) \le 2m$.
   - `vsbr_depth_bound`: Recursive degree-halving depth bound $(\lfloor \log_2 d \rfloor + 1)(\lfloor \log_2 s \rfloor + 3)$.
@@ -841,7 +841,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/83-godels-first-incompleteness/`](theorems/83-godels-first-incompleteness/)
 - **Historical Context:** Kurt Gödel (1931) proved that any consistent, recursively axiomatizable system capable of representing elementary arithmetic is incomplete, later strengthened by J. Barkley Rosser (1936) to require only simple consistency.
 - **Formalized Statements:**
-  - `diagonal_fixed_point`: Constructive Diagonal / Fixed-Point Lemma yielding $G$ with $\vdash G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)$.
+  - `diagonal_fixed_point`: Constructive Diagonal / Fixed-Point Lemma yielding *G* with $\vdash G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)$.
   - `godel_first_incompleteness` & `godel_rosser_incompleteness`: Semantic/$\omega$-consistent incompleteness and Rosser's pure-consistency incompleteness.
 - **Proof Architecture & Axioms:** **100% constructive**: `diagonal_fixed_point` and `godel_rosser_incompleteness` use **zero axioms**; `godel_first_incompleteness` uses `[propext]`.
 
@@ -857,7 +857,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/85-chaitins-incompleteness-theorem/`](theorems/85-chaitins-incompleteness-theorem/)
 - **Historical Context:** Gregory Chaitin (1971/1974) gave an information-theoretic incompleteness theorem via Kolmogorov complexity: no consistent formal system can prove $K(x) > L$ beyond a constant ceiling $L = c_S + O(1)$.
 - **Formalized Statements:**
-  - `exists_incompressible_above`: Infinitely many strings have $K(x) \ge M$ for every $M$.
+  - `exists_incompressible_above`: Infinitely many strings have $K(x) \ge M$ for every *M*.
   - `chaitin_incompleteness_theorem` & `chaitin_explicit_threshold`: Berry-paradox ceiling and explicit `2 * cS + 16` bound.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]`).
 
@@ -871,7 +871,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 87. Aaronson's Theorem ($\mathbf{PP} = \mathbf{PostBQP}$)
 - **Directory:** [`theorems/87-aaronson-pp-postbqp/`](theorems/87-aaronson-pp-postbqp/)
-- **Historical Context:** Scott Aaronson (2005) proved that polynomial-time quantum computation with postselection ($\mathbf{PostBQP}$) equals $\mathbf{PP}$.
+- **Historical Context:** Scott Aaronson (2005) proved that polynomial-time quantum computation with postselection (**PostBQP**) equals **PP**.
 - **Formalized Statements:**
   - `postbqp_in_pp`: Sum-of-squares integer gap reduction placing $\mathbf{PostBQP} \subseteq \mathbf{PP}$.
   - `exists_dyadic_scale` & `pp_in_postbqp_amp`: Dyadic postselected amplitude amplification separating $\Delta > 0$ ($\ge 9/10$) from $\Delta < 0$ ($\le 1/10$).
@@ -889,7 +889,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/89-simon-deutsch-jozsa-separations/`](theorems/89-simon-deutsch-jozsa-separations/)
 - **Historical Context:** David Deutsch and Richard Jozsa (1992) and Daniel Simon (1994) gave the first exponential quantum-classical query separations.
 - **Formalized Statements:**
-  - `deutsch_jozsa_quantum_exact` & `deutsch_jozsa_det_lower_bound`: $1$-query exact Walsh–Hadamard interference vs. $2^{n-1} + 1$ deterministic lower bound.
+  - `deutsch_jozsa_quantum_exact` & `deutsch_jozsa_det_lower_bound`: 1-query exact Walsh–Hadamard interference vs. $2^{n-1} + 1$ deterministic lower bound.
   - `simon_quantum_orthogonality` & `simon_classical_lower_bound`: Coset interference orthogonality ($\langle y, s \rangle = 0$) vs. $\binom{q}{2} + 1 < 2^n$ classical collision lower bound.
 - **Proof Architecture & Axioms:** `simon_quantum_orthogonality` uses `[propext]`; `deutsch_jozsa_quantum_exact` uses `[propext, Quot.sound]`; classical lower bounds use `[propext, Classical.choice, Quot.sound]`.
 
@@ -901,9 +901,9 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `tseitin_proper_subset_sat` & `tseitin_width_lower_bound`: Path-flipping proper-subset satisfiability and BSW medium-measure clause extraction.
 - **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
 
-### 91. Fortune's Theorem (Sparse $\mathbf{coNP}$-Hard Sets)
+### 91. Fortune's Theorem (Sparse **coNP**-Hard Sets)
 - **Directory:** [`theorems/91-fortunes-theorem-sparse-conp/`](theorems/91-fortunes-theorem-sparse-conp/)
-- **Historical Context:** Steven Fortune (1979) proved that if a sparse set is $\mathbf{coNP}$-hard under polynomial-time many-one reductions, then $\mathbf{P} = \mathbf{NP}$.
+- **Historical Context:** Steven Fortune (1979) proved that if a sparse set is **coNP**-hard under polynomial-time many-one reductions, then $\mathbf{P} = \mathbf{NP}$.
 - **Formalized Statements:**
   - `Formula.eval_subst` & `many_distinct_images_implies_sat`: Substitution soundness and sparse-set collision extraction.
   - `fortuneStep_sound` & `fortunes_theorem`: Soundness of self-reducibility tree pruning and polynomial-time SAT decision.
@@ -911,7 +911,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 92. Schöning's Low Hierarchy Theorem
 - **Directory:** [`theorems/92-schonings-low-hierarchy/`](theorems/92-schonings-low-hierarchy/)
-- **Historical Context:** Uwe Schöning (1983) defined the Low Hierarchy $\mathrm{Low}_k$ inside $\mathbf{NP}$, proving $\mathbf{NP} \cap \mathbf{coNP} \subseteq \mathrm{Low}_1$, monotonicity, $\mathbf{PH}$ collapse from $\mathbf{NP}$-complete members, and $\mathbf{NP} \cap \mathbf{P/poly} \subseteq \mathrm{Low}_3$.
+- **Historical Context:** Uwe Schöning (1983) defined the Low Hierarchy $\mathrm{Low}_k$ inside **NP**, proving $\mathbf{NP} \cap \mathbf{coNP} \subseteq \mathrm{Low}_1$, monotonicity, **PH** collapse from **NP**-complete members, and $\mathbf{NP} \cap \mathbf{P/poly} \subseteq \mathrm{Low}_3$.
 - **Formalized Statements:**
   - `np_inter_conp_in_low1`, `low_hierarchy_monotone`, `low_npc_collapses_ph`, & `np_ppoly_in_low3`.
 - **Proof Architecture & Axioms:** `np_ppoly_in_low3` uses **zero axioms**; monotonicity/collapse use `[propext]`; `np_inter_conp_in_low1` uses `[propext, Quot.sound]`.
@@ -926,7 +926,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 94. The First-Order 0–1 Law on Random Graphs
 - **Directory:** [`theorems/94-fo-zero-one-law-random-graphs/`](theorems/94-fo-zero-one-law-random-graphs/)
-- **Historical Context:** Glebskii–Kogan–Liogon'kii–Talanov (1969) and Ronald Fagin (1976) proved that every first-order graph sentence holds with asymptotic probability $0$ or $1$ in $G(n, 1/2)$.
+- **Historical Context:** Glebskii–Kogan–Liogon'kii–Talanov (1969) and Ronald Fagin (1976) proved that every first-order graph sentence holds with asymptotic probability 0 or 1 in $G(n, 1/2)$.
 - **Formalized Statements:**
   - `ef_implies_fo_equiv` & `extension_implies_ef_equiv`: EF soundness and extension-axiom winning strategy.
   - `extension_failure_count` & `fo_zero_one_law`: Exact $(2^k - 1)^{n-k}$ failure counting and 0–1 dichotomy.
@@ -950,9 +950,9 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 97. Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$
 - **Directory:** [`theorems/97-karp-3sat-3col-hamcycle/`](theorems/97-karp-3sat-3col-hamcycle/)
-- **Historical Context:** Richard Karp (1972) and Garey–Johnson–Stockmeyer (1976) established canonical $\mathbf{NP}$-completeness reductions from $\mathrm{3SAT}$ to 3-Colorability and Directed Hamiltonian Cycle.
+- **Historical Context:** Richard Karp (1972) and Garey–Johnson–Stockmeyer (1976) established canonical **NP**-completeness reductions from 3SAT to 3-Colorability and Directed Hamiltonian Cycle.
 - **Formalized Statements:**
-  - `threeSat_iff_threeCol`: Exact bidirectional equivalence between $\mathrm{3SAT}$ and 3-colorability of the $(3 + 2n + 6m)$-vertex OR-gadget graph.
+  - `threeSat_iff_threeCol`: Exact bidirectional equivalence between 3SAT and 3-colorability of the $(3 + 2n + 6m)$-vertex OR-gadget graph.
   - `threeSat_hamCycle_tour_complete`: Completeness of the assignment-induced row-and-clause tour in $D_{\mathrm{HAM}}(\varphi)$.
 - **Proof Architecture & Axioms:** `threeSat_iff_threeCol` uses `[propext, Quot.sound]`; `threeSat_hamCycle_tour_complete` uses `[propext, Classical.choice, Quot.sound]`.
 
@@ -964,9 +964,9 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `validBlackMove_count_le_succ` & `pebble_time_ge_space`: Single-step pebble bound and time lower bound.
 - **Proof Architecture & Axioms:** `allPos_length` and `validBlackMove_count_le_succ` use `[propext, Quot.sound]`; `tree_black_pebble_lower_bound` and `pebble_time_ge_space` use `[propext, Classical.choice, Quot.sound]`.
 
-### 99. Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification
+### 99. Pairwise-Independent Hitting Sets, Chebyshev & **RP** Amplification
 - **Directory:** [`theorems/99-pairwise-hitting-chebyshev/`](theorems/99-pairwise-hitting-chebyshev/)
-- **Historical Context:** Chor–Goldreich (1989) and Cohen–Wigderson (1989) showed that pairwise-independent samplers amplify $\mathbf{RP}$ error to $\le 1/k$ using $O(\log M)$ random bits via Chebyshev's inequality.
+- **Historical Context:** Chor–Goldreich (1989) and Cohen–Wigderson (1989) showed that pairwise-independent samplers amplify **RP** error to $\le 1/k$ using $O(\log M)$ random bits via Chebyshev's inequality.
 - **Formalized Statements:**
   - `pairwise_first_moment`, `pairwise_second_moment`, & `pairwise_chebyshev_bound`: Exact integer moments and Chebyshev variance identity.
   - `rp_pairwise_amplification`: $\mathrm{missCount} \cdot k \le |H|$ when $|A| \ge M / 2$.
@@ -974,15 +974,15 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 100. Gödel's Speedup Theorem
 - **Directory:** [`theorems/100-godels-speedup-theorem/`](theorems/100-godels-speedup-theorem/)
-- **Historical Context:** Kurt Gödel (1936) proved that passing to a stronger formal system $T'$ yields unboundedly shorter proofs for infinitely many theorems already provable in $T$.
+- **Historical Context:** Kurt Gödel (1936) proved that passing to a stronger formal system $T'$ yields unboundedly shorter proofs for infinitely many theorems already provable in *T*.
 - **Formalized Statements:**
   - `provableWithin_iff_searchWithin`: Bounded proof-search decidability.
-  - `godels_speedup_theorem` & `godels_infinite_speedup`: Unbounded and infinitely-often proof-length speedup between $T'$ and $T$.
+  - `godels_speedup_theorem` & `godels_infinite_speedup`: Unbounded and infinitely-often proof-length speedup between $T'$ and *T*.
 - **Proof Architecture & Axioms:** `provableWithin_iff_searchWithin` uses `[propext, Quot.sound]`; speedup theorems use `[propext, Classical.choice, Quot.sound]`.
 
 ### 101. Schaefer's Dichotomy Theorem
 - **Directory:** [`theorems/101-schaefers-dichotomy-theorem/`](theorems/101-schaefers-dichotomy-theorem/)
-- **Historical Context:** Thomas J. Schaefer (STOC 1978) classified every Boolean constraint satisfaction problem $\mathrm{CSP}(\Gamma)$ into $\mathbf{P}$ (six tractable polymorphism classes: 0-valid, 1-valid, Horn, dual-Horn, bijunctive, affine) or $\mathbf{NP}$-complete.
+- **Historical Context:** Thomas J. Schaefer (STOC 1978) classified every Boolean constraint satisfaction problem $\mathrm{CSP}(\Gamma)$ into **P** (six tractable polymorphism classes: 0-valid, 1-valid, Horn, dual-Horn, bijunctive, affine) or **NP**-complete.
 - **Formalized Statements:**
   - `zeroValid_sat`, `oneValid_sat`, `horn_list_min_solution`, `bijunctive_maj3_closed`, & `affine_xor3_closed`: Exact closure and tractability invariants for Schaefer's six classes.
   - `oneInThree_not_schaefer`, `clause2_is_bijunctive`, & `parityRel_is_affine`: Separation of 1-in-3 SAT from all six classes and exact classification of 2-SAT and $\mathbb{F}_2$-linear equations.
@@ -992,13 +992,13 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/102-berman-hartmanis-isomorphism/`](theorems/102-berman-hartmanis-isomorphism/)
 - **Historical Context:** Leonard Berman and Juris Hartmanis (1977) proved an effective Cantor–Schröder–Bernstein theorem showing that any two languages reducible to each other via length-increasing invertible polynomial reductions are p-isomorphic.
 - **Formalized Statements:**
-  - `berman_hartmanis_isomorphism`: Explicit alternating-chain bijection between $A$ and $B$ preserving membership.
+  - `berman_hartmanis_isomorphism`: Explicit alternating-chain bijection between *A* and *B* preserving membership.
   - `paddable_yields_lenIncInv`: Padding functions upgrade arbitrary reductions to length-increasing invertible reductions.
 - **Proof Architecture & Axioms:** `berman_hartmanis_isomorphism` uses `[propext, Quot.sound]`; `paddable_yields_lenIncInv` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 103. Fine-Grained Complexity: $\mathrm{SETH} \implies \mathrm{OVH}$ & Sparsification Core
 - **Directory:** [`theorems/103-seth-orthogonal-vectors-sparsification/`](theorems/103-seth-orthogonal-vectors-sparsification/)
-- **Historical Context:** Impagliazzo–Paturi–Zane (2001) established the Sparsification Lemma and SETH; Ryan Williams (2005) reduced $k$-SAT to Orthogonal Vectors via split-and-list, proving $\mathrm{SETH} \implies \mathrm{OVH}$.
+- **Historical Context:** Impagliazzo–Paturi–Zane (2001) established the Sparsification Lemma and SETH; Ryan Williams (2005) reduced *k*-SAT to Orthogonal Vectors via split-and-list, proving $\mathrm{SETH} \implies \mathrm{OVH}$.
 - **Formalized Statements:**
   - `cnfSat_iff_orthogonal_vectors`, `allAssigns_length`, & `balanced_ov_square_eq_two_pow`: Exact split-and-list reduction from CNF-SAT to OV with $N = 2^{n/2}$.
   - `sunflower_clause_split`: Exact clause-sunflower disjunction step underlying the Sparsification Lemma.
@@ -1015,10 +1015,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 105. Downey–Fellows Parameterized Complexity: $\mathbf{FPT} \iff$ Kernelization & Buss's Kernel
 - **Directory:** [`theorems/105-downey-fellows-fpt-kernelization/`](theorems/105-downey-fellows-fpt-kernelization/)
-- **Historical Context:** Rod Downey and Michael Fellows (1995) founded parameterized complexity, proving that a decidable parameterized problem is in $\mathbf{FPT}$ iff it admits a kernelization; Samuel Buss (1993) gave the canonical $O(k^2)$ Vertex Cover kernel.
+- **Historical Context:** Rod Downey and Michael Fellows (1995) founded parameterized complexity, proving that a decidable parameterized problem is in **FPT** iff it admits a kernelization; Samuel Buss (1993) gave the canonical $O(k^2)$ Vertex Cover kernel.
 - **Formalized Statements:**
   - `fpt_implies_kernel` & `kernel_implies_fpt`: Exact bidirectional equivalence between fixed-parameter tractability and kernelization.
-  - `buss_high_degree_forced` & `buss_edge_bound`: High-degree vertices ($\deg > k$) must lie in every $k$-vertex cover, bounding residual edges by $k^2$.
+  - `buss_high_degree_forced` & `buss_edge_bound`: High-degree vertices ($\deg > k$) must lie in every *k*-vertex cover, bounding residual edges by $k^2$.
 - **Proof Architecture & Axioms:** `kernel_implies_fpt` uses **zero axioms**; `fpt_implies_kernel` uses `[propext, Quot.sound]`; Buss kernel bounds use `[propext, Classical.choice, Quot.sound]`.
 
 ### 106. Fourier Analysis on the Boolean Cube: Parseval, Plancherel & Total Influence
@@ -1031,10 +1031,10 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 107. Low-Degree Fourier Concentration & Junta Characterization
 - **Directory:** [`theorems/107-fourier-concentration-junta/`](theorems/107-fourier-concentration-junta/)
-- **Historical Context:** Linial–Mansour–Nisan (1993) and Friedgut (1998) linked low total influence to high-degree Fourier tail decay and $k$-junta structure.
+- **Historical Context:** Linial–Mansour–Nisan (1993) and Friedgut (1998) linked low total influence to high-degree Fourier tail decay and *k*-junta structure.
 - **Formalized Statements:**
   - `markov_high_degree_tail`: Exact integer Markov tail bound $d \cdot \sum_{|S| \ge d} \widehat{f}(S)^2 \le 2^n \cdot I(f)$.
-  - `junta_fourier_support` & `junta_supportedMasks_length`: Every $J$-junta has Fourier support contained in $2^J$ (at most $2^{|J|}$ nonzero coefficients).
+  - `junta_fourier_support` & `junta_supportedMasks_length`: Every *J*-junta has Fourier support contained in $2^J$ (at most $2^{|J|}$ nonzero coefficients).
 - **Proof Architecture & Axioms:** `markov_high_degree_tail` and `junta_supportedMasks_length` use `[propext, Quot.sound]`; `junta_fourier_support` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 108. Nisan–Szegedy Query Complexity: Sensitivity, Block Sensitivity & Certificates
@@ -1057,7 +1057,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Historical Context:** Bella Subbotovskaya (1961) introduced random restriction shrinkage, and Alexander Andreev (1987) combined shrinkage with a universal XOR-selector function to push De Morgan formula lower bounds to $\Omega(n^{2.5 - o(1)})$.
 - **Formalized Statements:**
   - `restrict_sound` & `restrict_leafSize_le_live`: Soundness and leaf-size shrinkage under partial restrictions.
-  - `subbotovskaya_annihilation_and`, `subbotovskaya_annihilation_or`, & `andreev_restriction_recovers_f`: Gate-annihilation shrinkage steps and exact recovery of the truth-table function $f$ by restricting Andreev's function.
+  - `subbotovskaya_annihilation_and`, `subbotovskaya_annihilation_or`, & `andreev_restriction_recovers_f`: Gate-annihilation shrinkage steps and exact recovery of the truth-table function *f* by restricting Andreev's function.
 - **Proof Architecture & Axioms:** `restrict_sound` and annihilation lemmas use `[propext]`; `restrict_leafSize_le_live` uses `[propext, Quot.sound]`; `andreev_restriction_recovers_f` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 111. Set Disjointness Communication Lower Bound ($\mathrm{DISJ}_n$)
@@ -1072,8 +1072,8 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 - **Directory:** [`theorems/112-index-one-way-communication-streaming/`](theorems/112-index-one-way-communication-streaming/)
 - **Historical Context:** Ablayev (1996) and Kremer–Nisan–Ron (1999) established the $\Omega(n)$ one-way communication lower bound for $\mathrm{INDEX}_n$, the primary reduction engine for streaming space lower bounds.
 - **Formalized Statements:**
-  - `index_one_way_injective` & `index_one_way_lower_bound`: Any exact one-way protocol for $\mathrm{INDEX}_n$ is injective on $\{0, 1\}^n$, forcing at least $2^n$ messages ($n$ bits).
-  - `streaming_set_membership_space_bound`: Any exact single-pass streaming algorithm for set membership on $[n]$ requires at least $2^n$ distinct memory states ($n$ bits).
+  - `index_one_way_injective` & `index_one_way_lower_bound`: Any exact one-way protocol for $\mathrm{INDEX}_n$ is injective on $\{0, 1\}^n$, forcing at least $2^n$ messages (*n* bits).
+  - `streaming_set_membership_space_bound`: Any exact single-pass streaming algorithm for set membership on $[n]$ requires at least $2^n$ distinct memory states (*n* bits).
 - **Proof Architecture & Axioms:** `index_one_way_injective` uses `[Quot.sound]`; lower bounds use `[propext, Classical.choice, Quot.sound]`.
 
 ### 113. Aho–Ullman–Yannakakis Theorem ($\mathbf{P}^{cc} = \mathbf{NP}^{cc} \cap \mathbf{coNP}^{cc}$)
@@ -1101,21 +1101,21 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 116. Polynomial Calculus Degree Lower Bound Framework
 - **Directory:** [`theorems/116-polynomial-calculus-degree-lower-bound/`](theorems/116-polynomial-calculus-degree-lower-bound/)
-- **Historical Context:** Clegg–Edmonds–Impagliazzo (1996) introduced Polynomial Calculus (PC), and Razborov (1998) established degree lower bounds via $d$-pseudomodel linear functionals.
+- **Historical Context:** Clegg–Edmonds–Impagliazzo (1996) introduced Polynomial Calculus (PC), and Razborov (1998) established degree lower bounds via *d*-pseudomodel linear functionals.
 - **Formalized Statements:**
   - `pc_deriv_deg_le`, `pc_sound`, `pc_degree_lower_bound`, & `pc_no_refutation_below_min_axiom_deg`: Degree tracking, soundness, pseudomodel refutation barrier, and minimum-axiom-degree lower bound.
 - **Proof Architecture & Axioms:** **100% constructive**: `pc_deriv_deg_le` uses **zero axioms**; `pc_sound` and `pc_degree_lower_bound` use `[propext]`; `pc_no_refutation_below_min_axiom_deg` uses `[propext, Quot.sound]`.
 
 ### 117. The Cook–Reckhow Theorem (Propositional Proof Systems & $\mathbf{NP} = \mathbf{coNP}$)
 - **Directory:** [`theorems/117-cook-reckhow-theorem/`](theorems/117-cook-reckhow-theorem/)
-- **Historical Context:** Stephen Cook and Robert Reckhow (JSL 1979) founded propositional proof complexity by proving that a polynomially bounded proof system for $\mathrm{TAUT}$ exists if and only if $\mathbf{NP} = \mathbf{coNP}$.
+- **Historical Context:** Stephen Cook and Robert Reckhow (JSL 1979) founded propositional proof complexity by proving that a polynomially bounded proof system for TAUT exists if and only if $\mathbf{NP} = \mathbf{coNP}$.
 - **Formalized Statements:**
   - `polyBound_comp_ge`, `cook_reckhow_taut_iff`, & `cook_reckhow_np_eq_conp`: Exact equivalence between polynomially bounded proof systems, $\mathrm{TAUT} \in \mathbf{NP}$, and $\mathbf{NP} = \mathbf{coNP}$.
 - **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`[propext]` and `[propext, Quot.sound]`).
 
 ### 118. The Baur–Strassen Theorem (Reverse-Mode AD & Partial Derivatives)
 - **Directory:** [`theorems/118-baur-strassen-theorem/`](theorems/118-baur-strassen-theorem/)
-- **Historical Context:** Walter Baur and Volker Strassen (1983) proved that computing a polynomial $f(x_1, \dots, x_n)$ and all $n$ of its partial derivatives simultaneously takes at most $5$ times the arithmetic circuit size of $f$ alone — the mathematical foundation of reverse-mode automatic differentiation (backpropagation).
+- **Historical Context:** Walter Baur and Volker Strassen (1983) proved that computing a polynomial $f(x_1, \dots, x_n)$ and all *n* of its partial derivatives simultaneously takes at most 5 times the arithmetic circuit size of *f* alone — the mathematical foundation of reverse-mode automatic differentiation (backpropagation).
 - **Formalized Statements:**
   - `backStep_invariant`, `baur_strassen_correct`, & `baur_strassen_size_bound`: Exact reverse-mode adjoint invariant proving simultaneous recovery of all partial derivatives with $\le 5 |C|$ operations.
 - **Proof Architecture & Axioms:** `baur_strassen_size_bound` uses `[propext, Quot.sound]`; adjoint invariant and correctness use `[propext, Classical.choice, Quot.sound]`.
@@ -1136,14 +1136,14 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 121. Goldreich–Goldwasser–Micali (GGM) PRF Construction
 - **Directory:** [`theorems/121-ggm-prf-construction/`](theorems/121-ggm-prf-construction/)
-- **Historical Context:** Goldreich, Goldwasser, and Micali (JACM 1986) constructed a Pseudorandom Function (PRF) family from any length-doubling PRG via a depth-$d$ binary tree.
+- **Historical Context:** Goldreich, Goldwasser, and Micali (JACM 1986) constructed a Pseudorandom Function (PRF) family from any length-doubling PRG via a depth-*d* binary tree.
 - **Formalized Statements:**
   - `ggm_hybrid_zero`, `ggm_hybrid_full`, `ggm_hybrid_step_prg`, & `ggm_security_reduction`: Exact GGM hybrid endpoint identities, one-step PRG tree expansion, and $1/d$ hybrid telescoping reduction.
 - **Proof Architecture & Axioms:** `ggm_hybrid_zero` uses **zero axioms**; `ggm_hybrid_full` and `ggm_hybrid_step_prg` use `[propext]`; `ggm_security_reduction` uses `[propext, Classical.choice, Quot.sound]`.
 
 ### 122. PPAD End-of-the-Line & Sperner's Lemma Core
 - **Directory:** [`theorems/122-sperner-lemma-ppad/`](theorems/122-sperner-lemma-ppad/)
-- **Historical Context:** Emanuel Sperner (1928) proved the combinatorial rainbow-simplex parity lemma underlying Brouwer's Fixed-Point Theorem; Christos Papadimitriou (1994) abstracted this parity principle into $\mathbf{PPAD}$ and its complete problem End-of-the-Line.
+- **Historical Context:** Emanuel Sperner (1928) proved the combinatorial rainbow-simplex parity lemma underlying Brouwer's Fixed-Point Theorem; Christos Papadimitriou (1994) abstracted this parity principle into **PPAD** and its complete problem End-of-the-Line.
 - **Formalized Statements:**
   - `directed_handshaking` & `ppad_end_of_the_line`: Any finite directed graph with an unbalanced vertex $v_0$ has a second unbalanced vertex $v_1 \ne v_0$.
   - `sperner_triangle_door_parity`, `sperner_door_parity`, & `sperner_rainbow_exists`: Exact mod-2 door parity proving rainbow triangle existence whenever boundary $\{0, 1\}$-doors are odd.
@@ -1159,7 +1159,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 124. Holevo's Capacity Bound Core (Orthogonal State Packing & Unitary Invariance)
 - **Directory:** [`theorems/124-holevo-quantum-communication-core/`](theorems/124-holevo-quantum-communication-core/)
-- **Historical Context:** Alexander Holevo (1973) proved that $n$ qubits (dimension $d = 2^n$) convey at most $n$ bits of classical information, and at most $d$ mutually orthogonal states fit in a $d$-dimensional Hilbert space.
+- **Historical Context:** Alexander Holevo (1973) proved that *n* qubits (dimension $d = 2^n$) convey at most *n* bits of classical information, and at most *d* mutually orthogonal states fit in a *d*-dimensional Hilbert space.
 - **Formalized Statements:**
   - `orthogonal_hsInner_invariant`: Exact unitary/orthogonal invariance of the Hilbert–Schmidt inner product $\mathrm{Tr}((UA)^\top(UB)) = \mathrm{Tr}(A^\top B)$.
   - `bessel_orthogonal_bound` & `holevo_orthogonal_packing_bound`: Cleared-denominator Bessel inequality and $M \le d$ orthogonal state packing bound.
@@ -1167,7 +1167,7 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 
 ### 125. Post's Correspondence Problem ($\mathrm{MPCP} \le_m \mathrm{PCP}$ Reduction)
 - **Directory:** [`theorems/125-post-correspondence-problem-undecidable/`](theorems/125-post-correspondence-problem-undecidable/)
-- **Historical Context:** Emil Post (1946) introduced Post's Correspondence Problem (PCP) and proved it undecidable; Sipser's star-interleaving construction reduces Modified PCP ($\mathrm{MPCP}$) to $\mathrm{PCP}$.
+- **Historical Context:** Emil Post (1946) introduced Post's Correspondence Problem (PCP) and proved it undecidable; Sipser's star-interleaving construction reduces Modified PCP (MPCP) to PCP.
 - **Formalized Statements:**
   - `mpcp_to_pcp_sound`, `pcp_to_mpcp_complete`, & `mpcp_iff_pcp`: Full bidirectional equivalence $\mathrm{HasMPCPMatch}(d_0, D) \iff \mathrm{HasPCPMatch}(\mathrm{mpcpToPcp}(d_0, D))$ using delimiter counting and adjacent-star exclusion.
 - **Proof Architecture & Axioms:** `mpcp_to_pcp_sound` uses `[propext, Quot.sound]`; completeness and equivalence use `[propext, Classical.choice, Quot.sound]`.
@@ -1201,18 +1201,18 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Space Hierarchy Theorem ($\mathbf{DSPACE}(f) \subsetneq \mathbf{DSPACE}(g)$, $\mathbf{L} \subsetneq \mathbf{PSPACE}$) (`08-space-hierarchy-theorem`)
 - [x] Ladner's Theorem ($\mathbf{P} \neq \mathbf{NP} \implies \mathbf{NPI} \neq \emptyset$ via delayed diagonalization) (`09-ladners-theorem`)
 - [x] Immerman–Szelepcsényi Theorem ($\mathbf{NL} = \mathbf{coNL}$ via inductive counting) (`10-immerman-szelepcsenyi-nl-conl`)
-- [x] Baker–Gill–Solovay Theorem ($\mathbf{P}$ vs. $\mathbf{NP}$ relative to oracles) (`14-baker-gill-solovay-oracles`)
-- [x] $\mathbf{P/poly}$ equals polynomial-time Turing reducibility to sparse sets (`16-p-poly-eq-p-sparse`)
-- [x] Mahaney's Theorem (sparse $\mathbf{NP}$-hard sets imply $\mathbf{P} = \mathbf{NP}$) (`24-mahaneys-theorem`)
-- [x] Cook–Levin Theorem ($\mathrm{SAT}$ and $\mathrm{3SAT}$ are $\mathbf{NP}$-complete) (`27-cook-levin-theorem`)
-- [x] $\mathrm{TQBF}$ is $\mathbf{PSPACE}$-complete & Tree Evaluation space recursion (`28-tqbf-pspace-complete`)
+- [x] Baker–Gill–Solovay Theorem (**P** vs. **NP** relative to oracles) (`14-baker-gill-solovay-oracles`)
+- [x] **P/poly** equals polynomial-time Turing reducibility to sparse sets (`16-p-poly-eq-p-sparse`)
+- [x] Mahaney's Theorem (sparse **NP**-hard sets imply $\mathbf{P} = \mathbf{NP}$) (`24-mahaneys-theorem`)
+- [x] Cook–Levin Theorem (SAT and 3SAT are **NP**-complete) (`27-cook-levin-theorem`)
+- [x] TQBF is **PSPACE**-complete & Tree Evaluation space recursion (`28-tqbf-pspace-complete`)
 - [x] The Nondeterministic Time Hierarchy Theorem — Žák's Lazy Diagonalization (`45-nondeterministic-time-hierarchy`)
 - [x] The Borodin–Trakhtenbrot Gap Theorem (`51-borodin-trakhtenbrot-gap-theorem`)
 - [x] Blum's Speedup Theorem (`52-blum-speedup-theorem`)
-- [x] Fortnow's Time-Space Lower Bound for $\mathrm{SAT}$ (`55-fortnow-time-space-sat`)
+- [x] Fortnow's Time-Space Lower Bound for SAT (`55-fortnow-time-space-sat`)
 - [x] The Aaronson–Wigderson Algebrization Barrier (`57-aaronson-wigderson-algebrization`)
 - [x] Reingold's Theorem ($\mathrm{USTCON} \in \mathbf{L}$): Rotation Maps & Zig-Zag Product (`61-reingold-ustcon-in-l`)
-- [x] Fortune's Theorem — Sparse $\mathbf{coNP}$-Hard Sets (`91-fortunes-theorem-sparse-conp`)
+- [x] Fortune's Theorem — Sparse **coNP**-Hard Sets (`91-fortunes-theorem-sparse-conp`)
 - [x] Schöning's Low Hierarchy Theorem (`92-schonings-low-hierarchy`)
 - [x] Karp's $\mathrm{3SAT} \le_p \mathrm{3COL}$ and $\mathrm{3SAT} \le_p \mathrm{HAMCYCLE}$ (`97-karp-3sat-3col-hamcycle`)
 - [x] Black–White Pebbling Games and Time–Space Tradeoffs (`98-black-white-pebbling-tradeoffs`)
@@ -1230,16 +1230,16 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Barrington's Theorem (bounded-width branching programs characterize $\mathbf{NC}^1$) (`20-barringtons-theorem`)
 - [x] Full Karp–Lipton Theorem ($\mathbf{NP} \subseteq \mathbf{P/poly} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`22-full-karp-lipton`)
 - [x] Kannan's Theorem & Meyer's Theorem (`23-kannan-and-meyer-theorems`)
-- [x] $\mathrm{CVP}$ is $\mathbf{P}$-complete & the class $\mathbf{NC}$ (`29-cvp-p-complete-and-nc`)
+- [x] CVP is **P**-complete & the class **NC** (`29-cvp-p-complete-and-nc`)
 - [x] $\mathrm{PARITY} \notin \mathbf{AC}^0$ (Smolensky's Polynomial Method over $\mathbb{F}_3$) (`31-parity-not-in-ac0`)
 - [x] The Razborov–Rudich Natural Proofs Barrier (`38-razborov-rudich-natural-proofs`)
 - [x] Huang's Sensitivity Theorem ($s(f) \ge \sqrt{\deg(f)}$) (`41-huangs-sensitivity-theorem`)
 - [x] The Erdős–Rado Sunflower Lemma & Monotone Approximation Framework (`44-sunflower-lemma-monotone-circuits`)
 - [x] Håstad's Switching Lemma & Canonical Decision Trees (`47-hastad-switching-lemma`)
-- [x] The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime $p$) (`53-razborov-smolensky-modq-ac0p`)
+- [x] The Razborov–Smolensky Theorem ($\mathrm{MOD}_2 \notin \mathbf{AC}^0[p]$ for Every Odd Prime *p*) (`53-razborov-smolensky-modq-ac0p`)
 - [x] Ryan Williams's Theorem ($\mathbf{NEXP} \not\subseteq \mathbf{ACC}^0$: Algorithms to Lower Bounds) (`59-williams-nexp-not-in-acc0`)
 - [x] Spira's Formula Depth Balancing Theorem (`68-spira-formula-balancing`)
-- [x] Razborov's Monotone Circuit Lower Bound for $\mathrm{CLIQUE}$ (`79-razborov-monotone-clique`)
+- [x] Razborov's Monotone Circuit Lower Bound for CLIQUE (`79-razborov-monotone-clique`)
 - [x] VSBR Algebraic Circuit Depth Reduction (`82-vsbr-depth-reduction`)
 - [x] Fourier Analysis on the Boolean Cube: Parseval, Plancherel & Total Influence (`106-boolean-fourier-parseval-influence`)
 - [x] Low-Degree Fourier Concentration & Junta Characterization (`107-fourier-concentration-junta`)
@@ -1255,17 +1255,17 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Toda's Theorem: Modulus-Amplifying Polynomials & $\mathbf{PH} \subseteq \mathbf{P}^{\sharp\mathbf{P}}$ (`36-toda-polynomial-mod-amplification`)
 - [x] The Nisan–Wigderson PRG & Hardness vs. Randomness (`40-nisan-wigderson-prg`)
 - [x] The Goldreich–Levin Hardcore Predicate Theorem (`43-goldreich-levin-hardcore`)
-- [x] The Alon–Chung Expander Mixing Lemma & Random-Walk $\mathbf{RP}$ Amplification (`46-expander-mixing-lemma-rp`)
+- [x] The Alon–Chung Expander Mixing Lemma & Random-Walk **RP** Amplification (`46-expander-mixing-lemma-rp`)
 - [x] Valiant's Theorem: Permanent, Cycle Covers & XOR Gadget Cancellation (`49-valiant-permanent-sharpp`)
 - [x] Impagliazzo's Hardcore Lemma & Hardcore-to-XOR Amplification (`50-impagliazzo-hardcore-lemma`)
 - [x] Adleman's Theorem ($\mathbf{BPP} \subseteq \mathbf{P/poly}$) (`56-adlemans-theorem-bpp-ppoly`)
-- [x] Counting Complexity: $\sharp\mathbf{P}$ Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$ (`62-toda-valiant-counting-classes`)
+- [x] Counting Complexity: **#P** Closure, $\mathbf{PP} = \mathbf{coPP}$ & $\mathbf{PP} \subseteq \mathbf{PSPACE}$ (`62-toda-valiant-counting-classes`)
 - [x] Yao's XOR Lemma — Hardness Amplification from Hardcore Sets (`64-yaos-xor-lemma`)
 - [x] Sipser–Spielman Expander Codes — Linear-Time Decoding (`66-sipser-spielman-expander-codes`)
 - [x] Nisan's Space-Bounded PRG — $\mathbf{BPL} \subseteq \mathbf{DSPACE}(\log^2 n)$ (`69-nisan-space-prg`)
 - [x] Stockmeyer's Approximate Counting Theorem (`73-stockmeyer-approximate-counting`)
 - [x] Alon–Matias–Szegedy (AMS) $F_2$ Streaming Sketch (`81-ams-f2-streaming-sketch`)
-- [x] Pairwise-Independent Hitting Sets, Chebyshev & $\mathbf{RP}$ Amplification (`99-pairwise-hitting-chebyshev`)
+- [x] Pairwise-Independent Hitting Sets, Chebyshev & **RP** Amplification (`99-pairwise-hitting-chebyshev`)
 - [x] The Leftover Hash Lemma (Universal Hashing & $L_2$ Extraction) (`119-leftover-hash-lemma`)
 - [x] Yao's Next-Bit Test Theorem (`120-yaos-next-bit-test`)
 - [x] Goldreich–Goldwasser–Micali (GGM) PRF Construction (`121-ggm-prf-construction`)
@@ -1281,14 +1281,14 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] The Boppana–Håstad–Zachos Theorem ($\mathbf{coNP} \subseteq \mathbf{AM} \implies \mathbf{PH} = \mathbf{\Sigma_2^p}$) (`54-boppana-hastad-zachos-gi-ph`)
 - [x] Dinur's PCP Gap Amplification Theorem (`58-dinur-pcp-gap-amplification`)
 - [x] Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample (`60-raz-parallel-repetition-core`)
-- [x] Håstad's 3-Bit PCP & Optimal $7/8$ Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
+- [x] Håstad's 3-Bit PCP & Optimal 7/8 Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
 
 ### Communication, Query, Average-Case, Proof & Descriptive Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
 - [x] Karchmer–Wigderson Games (Circuit Depth Equals Communication) (`13-karchmer-wigderson-games`)
 - [x] Deterministic Communication Complexity: Log-Rank Lower Bound (`25-communication-log-rank`)
 - [x] Randomized Communication Complexity: Equality (Public vs. Private Coins) & Newman's Theorem (`26-randomized-comm-newman`)
-- [x] Average-Case Complexity: Levin's Average-$\mathbf{P}$, $\mathbf{DistNP}$ & Domination (`30-average-case-levin-distnp`)
+- [x] Average-Case Complexity: Levin's Average-**P**, **DistNP** & Domination (`30-average-case-levin-distnp`)
 - [x] Yao's Minimax Principle & Distributional Query Complexity (`37-yao-minimax-principle`)
 - [x] The Polynomial Method in Query Complexity (`42-polynomial-method-query-complexity`)
 - [x] Ben-Sasson–Wigderson Resolution Width–Size Tradeoff (`74-resolution-width-size-bsw`)
