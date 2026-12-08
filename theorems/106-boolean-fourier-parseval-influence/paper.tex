@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Fourier Analysis on the Boolean Cube: Parseval, Plancherel, and Total Influence:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Walsh--Hadamard orthogonality, Plancherel's theorem, Parseval's identity, and the Fourier total influence identity on $\{0,1\}^n$.
+\end{abstract}
+
+\section{Main Identities}
+\begin{theorem}[Parseval, Plancherel, and Total Influence]
+For all $f, g : \{0,1\}^n \to \mathbb{Z}$ with $\mathrm{fhat}(f, S) = \sum_x f(x)\chi_S(x)$,
+\[
+  \sum_S \mathrm{fhat}(f, S)\,\mathrm{fhat}(g, S) = 2^n \sum_x f(x)g(x),
+\]
+and the total influence satisfies
+\[
+  2^n \sum_{i < n} \sum_x \bigl(f(x) - f(x \oplus e_i)\bigr)^2 = 4 \sum_S |S|\,\mathrm{fhat}(f, S)^2.
+\]
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/106-boolean-fourier-parseval-influence/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

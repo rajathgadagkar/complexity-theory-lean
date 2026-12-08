@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Fine-Grained Complexity: $\mathrm{SETH} \implies \mathrm{OVH}$ and Sparsification:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Williams's split-and-list reduction from CNF-SAT to Orthogonal Vectors ($\mathrm{SETH} \implies \mathrm{OVH}$) and the Impagliazzo--Paturi--Zane sunflower clause-splitting identity.
+\end{abstract}
+
+\section{Williams's Reduction}
+\begin{theorem}[CNF-SAT $\iff$ Orthogonal Vectors]
+For any CNF formula $\varphi$ on $n_L + n_R$ variables and $m$ clauses, $\varphi$ is satisfiable if and only if there exist $\alpha_L \in \{0,1\}^{n_L}$ and $\alpha_R \in \{0,1\}^{n_R}$ whose clause-unsatisfaction vectors $\mathrm{vecL}(\varphi, \alpha_L), \mathrm{vecR}(\varphi, \alpha_R) \in \{0,1\}^m$ are orthogonal. On balanced splits $n_L = n_R = k$, $N^2 = (2^k)^2 = 2^{2k}$.
+\end{theorem}
+
+\section{Sparsification Core}
+\begin{theorem}[Sunflower Clause Splitting]
+For any core clause $C$ and list of petal clauses $P_1, \dots, P_r$, an assignment satisfies all $C \lor P_i$ if and only if it satisfies $C$ or satisfies every $P_i$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/103-seth-orthogonal-vectors-sparsification/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]}).
+
+\end{document}

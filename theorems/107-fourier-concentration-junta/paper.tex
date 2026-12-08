@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Low-Degree Fourier Concentration and Junta Characterization:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the high-degree Fourier Markov tail bound, junta Fourier support characterization, and exact $2^k$ junta spectrum size.
+\end{abstract}
+
+\section{Main Results}
+\begin{theorem}[High-Degree Tail and Junta Support]
+For every $f : \{0,1\}^n \to \mathbb{Z}$ and degree threshold $k$,
+\[
+  k \sum_{|S| \ge k} \mathrm{fhat}(f, S)^2 \le \sum_S |S| \cdot \mathrm{fhat}(f, S)^2.
+\]
+Moreover, if $f$ is a $J$-junta, then $\mathrm{fhat}(f, S) = 0$ whenever $S \not\subseteq J$, and the number of characters supported inside $J$ is $2^{|J|}$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/107-fourier-concentration-junta/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

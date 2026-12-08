@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Andreev's Formula Shrinkage and Universal Function Framework:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Subbotovskaya's De Morgan restriction shrinkage rules and Andreev's universal block-parity function restriction recovery.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Shrinkage and Andreev Recovery]
+Simplified restriction of any De Morgan formula preserves semantics, bounds surviving leaf size by the number of live leaves, and annihilates sibling subtrees when a gate's annihilator is hit. For any De Morgan formula $\varphi$ computing $\mathrm{Andreev}_{k, m}(f)$ and any choice of one live variable per block, restricting $\varphi$ yields a $k$-variable De Morgan formula $\psi$ computing $f$ with $L(\psi) \le L(\varphi|_{\rho})$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/110-andreev-formula-shrinkage/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext]} / \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{The Baur--Strassen Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Baur--Strassen Theorem (1983): reverse-mode automatic differentiation computes all $n$ partial derivatives of a size-$S$ arithmetic straight-line program simultaneously in at most $5S$ arithmetic operations.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Baur--Strassen 1983]
+For any well-formed arithmetic straight-line program of size $S$ over $\mathbb{Z}$ computing $f(x_1, \dots, x_n)$, a single reverse-mode adjoint pass computes the exact partial derivative $\partial f / \partial x_k$ simultaneously for every $k \in [n]$ using at most $4S$ additional arithmetic operations ($5S$ total).
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/118-baur-strassen-theorem/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

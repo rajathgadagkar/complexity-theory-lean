@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{The Cook--Reckhow Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Cook--Reckhow Theorem (1979): a polynomially bounded propositional proof system exists if and only if $\mathrm{TAUT} \in \mathbf{NP}$, and hence iff $\mathbf{NP} = \mathbf{coNP}$.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Cook--Reckhow 1979]
+There exists a polynomially bounded propositional proof system for $\mathrm{TAUT}$ if and only if $\mathrm{TAUT}$ has an $\mathbf{NP}$ verifier. Assuming $\mathrm{TAUT}$ is $\mathbf{coNP}$-complete under polynomial-size reductions, this holds if and only if every language in $\mathbf{coNP}$ has an $\mathbf{NP}$ verifier.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/117-cook-reckhow-theorem/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext]} / \texttt{[propext, Quot.sound]}).
+
+\end{document}

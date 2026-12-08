@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Holevo's Capacity Bound Core (Orthogonal State Packing):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of unitary/orthogonal invariance of the Hilbert--Schmidt inner product, the cleared-denominator Bessel inequality, and Holevo's (1973) $M \le d$ orthogonal state packing capacity bound.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Holevo Orthogonal Packing Core, 1973]
+Let $v_0, \dots, v_{M-1} \in \mathbb{Z}^d$ be pairwise orthogonal vectors of equal squared norm $L > 0$. Then for every $w \in \mathbb{Z}^d$, $\sum_{k < M} \langle w, v_k \rangle^2 \le L \|w\|^2$, and summing over the $d$ standard basis vectors implies $M \le d$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/124-holevo-quantum-communication-core/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

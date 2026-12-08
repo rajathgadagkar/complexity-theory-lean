@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Post's Correspondence Problem ($\mathrm{MPCP} \le_m \mathrm{PCP}$ Reduction):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the bidirectional star-interleaving reduction $\mathrm{MPCP} \le_m \mathrm{PCP}$ underlying Emil Post's (1946) undecidability theorem for Post's Correspondence Problem.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Post 1946 / Sipser Theorem 5.15]
+For every Modified Post Correspondence Problem instance $(d_0, D)$ whose dominoes have nonempty bottom strings, the star-interleaved PCP instance $\mathrm{mpcpToPcp}(d_0, D)$ over $\Sigma \cup \{\star, \diamond\}$ satisfies
+\[
+  \mathrm{HasMPCPMatch}(d_0, D) \iff \mathrm{HasPCPMatch}(\mathrm{mpcpToPcp}(d_0, D)).
+\]
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/125-post-correspondence-problem-undecidable/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

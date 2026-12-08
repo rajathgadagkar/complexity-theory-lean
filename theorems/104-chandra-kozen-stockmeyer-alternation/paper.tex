@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Chandra--Kozen--Stockmeyer Theorem ($\mathbf{AP} = \mathbf{PSPACE}$, $\mathbf{AL} = \mathbf{P}$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Chandra--Kozen--Stockmeyer alternation--space equivalences via deterministic DFS evaluation, the alternating Savitch midpoint game, and bottom-up polynomial-time dynamic programming.
+\end{abstract}
+
+\section{Alternation and Space}
+\begin{theorem}[$\mathbf{AP} = \mathbf{PSPACE}$ and $\mathbf{AL} = \mathbf{P}$ Core]
+For every finite alternating configuration graph $G$ and depth bound $k$, the depth-$k$ DFS evaluator \texttt{evalAltDFS} and the $k$-round bottom-up DP table \texttt{evalDP} both decide \texttt{AltAccepts G k c}. Conversely, $u$ reaches $v$ in at most $2^d$ steps iff the depth-$d$ alternating midpoint game accepts $(u, v)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/104-chandra-kozen-stockmeyer-alternation/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

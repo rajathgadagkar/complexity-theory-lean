@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Aho--Ullman--Yannakakis Theorem ($\mathbf{P}^{cc} = \mathbf{NP}^{cc} \cap \mathbf{coNP}^{cc}$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Aho--Ullman--Yannakakis rectangle disjointness dichotomy and bipartite double-counting halving lemma.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[AUY Halving Lemma]
+Any two disjoint rectangles are either row-disjoint or column-disjoint. Consequently, for any nonempty 1-cover $\mathcal{R}_1$ and 0-cover $\mathcal{R}_0$, either some $R \in \mathcal{R}_1$ is row-disjoint from at least $|\mathcal{R}_0|/2$ rectangles in $\mathcal{R}_0$, or some $S \in \mathcal{R}_0$ is column-disjoint from at least $|\mathcal{R}_1|/2$ rectangles in $\mathcal{R}_1$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/113-aho-ullman-yannakakis-communication-hierarchy/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

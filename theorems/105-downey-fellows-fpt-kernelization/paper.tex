@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Downey--Fellows Parameterized Complexity ($\mathbf{FPT} \iff$ Kernelization) and Buss's $O(k^2)$ Kernel:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the equivalence between fixed-parameter tractability ($\mathbf{FPT}$) and kernelization, together with Buss's $O(k^2)$ kernelization rules for $k$-Vertex Cover.
+\end{abstract}
+
+\section{FPT and Kernelization}
+\begin{theorem}[Cai--Chen--Downey--Fellows 1997]
+A decidable nontrivial parameterized problem is in $\mathbf{FPT}$ if and only if it admits a kernelization whose output size and parameter are bounded by a function $g(k)$ of the parameter alone.
+\end{theorem}
+
+\section{Buss's $O(k^2)$ Kernel for $k$-Vertex Cover}
+\begin{theorem}[Buss Kernelization]
+In any simple graph, every vertex of degree strictly greater than $k$ belongs to every vertex cover of size at most $k$. Once all vertices have degree at most $k$, any graph admitting a vertex cover of size at most $k$ has at most $k^2$ edges.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/105-downey-fellows-fpt-kernelization/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

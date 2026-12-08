@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Kraj\'{\i}\v{c}ek--Pudl\'ak--Sgall Feasible Interpolation for Resolution:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of feasible interpolation for Resolution: extracting an exact-size Boolean interpolant circuit from any Resolution refutation of a split CNF $A(\vec{p}, \vec{q}) \land B(\vec{p}, \vec{r})$.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Feasible Interpolation for Resolution]
+From every Resolution refutation $\pi$ of a split unsatisfiable CNF $A(\vec{p}, \vec{q}) \land B(\vec{p}, \vec{r})$, there is an explicit Boolean circuit $I(\vec{p})$ of size $|I| = |\pi|$ such that $I(\alpha_p) = \mathrm{false}$ whenever $\exists \alpha_q,\, A(\alpha_p, \alpha_q)$ and $I(\alpha_p) = \mathrm{true}$ whenever $\exists \alpha_r,\, B(\alpha_p, \alpha_r)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/115-feasible-interpolation-resolution/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]}).
+
+\end{document}

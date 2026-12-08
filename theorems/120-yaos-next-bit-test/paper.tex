@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Yao's Next-Bit Test Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Yao's 1982 Next-Bit Test Theorem via the exact hybrid telescoping argument.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Yao 1982]
+If a distinguisher $D : \{0,1\}^n \to \{0,1\}$ distinguishes a generator distribution $G$ from a coordinate-uniform distribution $U$ with advantage at least $\Delta$, then there exists an index $i \in [n]$ such that Yao's next-bit predictor $P_i$ predicts bit $i$ with advantage at least $\Delta / n$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/120-yaos-next-bit-test/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

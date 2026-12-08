@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Goldreich--Goldwasser--Micali (GGM) PRF Construction:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Goldreich--Goldwasser--Micali (1986) tree-based pseudorandom function construction and its hybrid security reduction.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Goldreich--Goldwasser--Micali 1986]
+Let $G : S \to S \times S$ be a length-doubling pseudorandom generator and define the depth-$d$ GGM hybrids $H_j(x) = \mathrm{ggmEval}(G, R(x_{<j}), x_{\ge j})$ for $0 \le j \le d$. Then $H_0$ is the GGM PRF, $H_d$ is a truly random function, consecutive hybrids differ by a single level of PRG expansion, and any distinguisher achieving advantage $H_0 - H_d \ge \Delta$ achieves advantage at least $\Delta / d$ between some adjacent pair $(H_j, H_{j+1})$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/121-ggm-prf-construction/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{One-Way Communication Lower Bound for $\mathrm{INDEX}_n$ and Streaming Space:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the $D^{\to}(\mathrm{INDEX}_n) \ge n$ one-way communication lower bound and its $\Omega(n)$-bit streaming space consequence for exact set membership.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[$\mathrm{INDEX}_n$ One-Way and Streaming Space Bounds]
+Every deterministic one-way protocol for $\mathrm{INDEX}_n$ with message space $[M]$ satisfies $2^n \le M$. Consequently, every single-pass deterministic streaming algorithm answering exact set-membership queries over $[n]$ requires state space $S \ge 2^n$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/112-index-one-way-communication-streaming/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

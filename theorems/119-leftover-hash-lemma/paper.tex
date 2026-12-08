@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{The Leftover Hash Lemma:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Impagliazzo--Levin--Luby (1989) Leftover Hash Lemma in exact cleared-denominator integer form.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Leftover Hash Lemma, ILL 1989]
+For any 2-universal hash family $H : [N] \to [M]$ and nonnegative weights $w : [N] \to \mathbb{Z}_{\ge 0}$ with total weight $W = \sum_x w(x)$ and collision sum $\mathrm{CP} = \sum_x w(x)^2$, the bucket weights $B(h, y) = \sum_{h(x) = y} w(x)$ satisfy
+\[
+  \sum_{h \in H} \sum_{y \in [M]} \bigl(M \cdot B(h, y) - W\bigr)^2 \le |H| \cdot M^2 \cdot \mathrm{CP}.
+\]
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/119-leftover-hash-lemma/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

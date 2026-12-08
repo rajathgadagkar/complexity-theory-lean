@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Ne\v{c}iporuk's Formula Size Lower Bound:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Ne\v{c}iporuk's $B_2$-formula subfunction counting theorem ($4 \cdot 16^{k - 1}$ subfunctions for $k$ block leaves) and disjoint-block leaf summation.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Ne\v{c}iporuk 1966]
+For any full-binary-basis formula $\varphi$ and variable block $B$ containing $k = \mathrm{blockLeaves}(B, \varphi)$ leaves, every restriction of variables outside $B$ belongs to an explicit cover of size at most $4 \cdot 16^{k - 1} = 4^{2k - 1}$. Summing over pairwise-disjoint blocks $B_1, \dots, B_m$ yields $L(\varphi) \ge \sum_j \mathrm{blockLeaves}(B_j, \varphi)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/109-neciporuk-formula-lower-bound/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

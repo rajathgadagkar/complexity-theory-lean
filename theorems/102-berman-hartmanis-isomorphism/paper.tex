@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Berman--Hartmanis Padding Lemma and Isomorphism Theorem:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Berman--Hartmanis effective Cantor--Bernstein isomorphism theorem and padding lemma.
+\end{abstract}
+
+\section{Effective Cantor--Bernstein Isomorphism}
+\begin{theorem}[Berman--Hartmanis 1977]
+If $A$ and $B$ admit mutual length-increasing, invertible reductions $F : A \le B$ and $G : B \le A$, then there exists an explicit bijection $h$ with inverse $h^{-1}$ such that $A(x) \iff B(h(x))$ for all $x$.
+\end{theorem}
+
+\section{Padding Lemma}
+\begin{theorem}[Padding Yields Length-Increasing Invertible Reductions]
+If $A$ reduces to a paddable language $B$ via $r$, then $x \mapsto \mathrm{pad}(r(x), x)$ is a length-increasing, invertible reduction from $A$ to $B$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/102-berman-hartmanis-isomorphism/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

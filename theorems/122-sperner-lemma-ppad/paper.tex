@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{PPAD End-of-the-Line and Sperner's Lemma:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Papadimitriou's (1994) $\mathsf{PPAD}$ End-of-the-Line existence theorem and Sperner's (1928) 2D door-parity rainbow triangle lemma.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[PPAD End-of-the-Line, Papadimitriou 1994]
+In any finite directed graph $G$ on $[N]$ with consistent in/out-degree $\le 1$, if a vertex $v_0$ is unbalanced ($\mathrm{outDeg}(v_0) \ne \mathrm{inDeg}(v_0)$), then there exists a second unbalanced vertex $v_1 \ne v_0$.
+\end{theorem}
+
+\begin{theorem}[2D Sperner's Lemma, Sperner 1928]
+In any finite triangulation whose $\{0,1\}$-door count satisfies $\sum_t \mathrm{triDoors}(t) = 2 \cdot \mathrm{interiorDoors} + \mathrm{boundaryDoors}$, the number of rainbow triangles has the same parity as $\mathrm{boundaryDoors}$; in particular, an odd number of boundary $\{0,1\}$-doors guarantees at least one rainbow triangle.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/122-sperner-lemma-ppad/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

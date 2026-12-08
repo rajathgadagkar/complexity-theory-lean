@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Nisan's Certificate Complexity Bound ($C(f) \le \mathrm{bs}(f) \cdot s(f)$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Noam Nisan's 1991 theorem $C(f, x) \le \mathrm{bs}(f, x) \cdot s(f)$ via maximal families of minimal sensitive blocks.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Nisan 1991]
+Every minimal sensitive block $B$ for $f$ at $x$ has size $|B| \le s(f)$. For any maximal family $Bs$ of at most $b$ minimal sensitive blocks at $x$, the union $S = \bigcup_{B \in Bs} B$ is a certificate for $f$ at $x$ of size at most $b \cdot s(f)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/114-sensitivity-block-sensitivity-certificate/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

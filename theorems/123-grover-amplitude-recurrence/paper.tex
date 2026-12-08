@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Grover's Algorithm Reflection Dynamics and Zalka Optimality:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Grover's (1996) reflection dynamics and 2D invariant subspace recurrence together with the Zalka / BBBV $\Omega(\sqrt{N})$ hybrid query lower bound.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Grover 1996]
+The phase oracle $O_S$ and cleared-denominator diffusion operator $N \cdot D$ are involutive and norm-preserving. On any vector constant on the $k$ marked states ($a$) and $N - k$ unmarked states ($b$), one Grover iteration yields $(a', b') = ((N-2k)a + 2(N-k)b,\; -2ka + (N-2k)b)$.
+\end{theorem}
+
+\begin{theorem}[Zalka 1999 / BBBV 1997]
+If a $T$-query algorithm achieves $\sum_{x < N} D_x^2 \ge c N$ with $0 \le D_x \le \sum_{t < T} \delta_{x,t}$ and $\sum_{x < N} \sum_{t < T} \delta_{x,t}^2 \le T$, then $c N \le T^2$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/123-grover-amplitude-recurrence/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

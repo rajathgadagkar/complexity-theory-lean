@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Polynomial Calculus Degree Lower Bound Framework:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Polynomial Calculus soundness and the Razborov--Grigoriev pseudo-expectation degree lower bound theorem.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Soundness and Pseudo-Expectation Degree Lower Bound]
+Every polynomial derived in degree-$d$ Polynomial Calculus vanishes at all common roots of the axioms. Moreover, if there exists a degree-$d$ linear functional $E$ with $E(1) \neq 0$, vanishing on all axioms of degree $\le d$, and closed under variable multiplication up to degree $d$, then no degree-$d$ PC refutation exists.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/116-polynomial-calculus-degree-lower-bound/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext]} / \texttt{[propext, Quot.sound]} or axiom-free).
+
+\end{document}

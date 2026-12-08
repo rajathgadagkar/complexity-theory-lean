@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Set Disjointness Communication Lower Bound ($\mathrm{DISJ}_n$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the $D(\mathrm{DISJ}_n) \ge n$ fooling-set lower bound and the rectangle corruption averaging lemma.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[$\mathrm{DISJ}_n$ Lower Bound and Corruption Lemma]
+The $2^n$ complementary pairs $(x, \neg x)$ form a fooling set for $\mathrm{DISJ}_n$, forcing every deterministic protocol computing $\mathrm{DISJ}_n$ to have depth at least $n$. Moreover, for any nonempty list of $L$ accepting rectangles with $\sum \mu_1(R) \ge W_1$ and $\sum \mu_0(R) \le W_0$ and any $C \ge 0$, some rectangle $R$ satisfies $L(\mu_1(R) - C\mu_0(R)) \ge W_1 - C W_0$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/111-disjointness-communication-lower-bound/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext]} / \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}
