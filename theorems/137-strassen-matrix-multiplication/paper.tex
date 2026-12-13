@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 137: Strassen's 7-Product Matrix Multiplication and Bilinear Rank (1969)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency, completely constructive Lean~4 formalization of Volker Strassen's (1969) sub-cubic matrix multiplication algorithm, proving both the $2\times 2$ 7-product bilinear identity and full correctness of the recursive $2^k \times 2^k$ block algorithm using $7^k < 8^k$ scalar multiplications.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Strassen $2 \times 2$ Bilinear Identity]
+For all integer $2 \times 2$ matrices $X, Y$, Strassen's 7 bilinear products $M_1, \dots, M_7$ reconstruct $XY$ identically, proving that the bilinear rank of $2 \times 2$ matrix multiplication is at most $7$.
+\end{theorem}
+
+\begin{theorem}[Recursive Block Strassen Correctness and Complexity]
+For every $k \in \mathbb{N}$ and all $2^k \times 2^k$ integer matrices $X, Y$, recursive Strassen multiplication computes the exact matrix product $XY$ using $7^k$ scalar multiplications, strictly fewer than schoolbook's $8^k$ for every $k \ge 1$ (achieving $O(n^{\log_2 7})$).
+\end{theorem}
+
+\section{Lean 4 Verification}
+All three main theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, and constructive axioms \texttt{[propext, Quot.sound]}.
+
+\end{document}

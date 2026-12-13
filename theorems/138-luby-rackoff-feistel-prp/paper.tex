@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 138: Luby--Rackoff 3-Round Feistel PRP from PRF (1988)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency, completely constructive Lean~4 formalization of the Luby--Rackoff (1988) 3-round Feistel construction, proving explicit invertibility for arbitrary round functions and the exact cleared-denominator $q(q-1)/2^n$ birthday collision bound underlying PRP security.
+\end{abstract}
+
+\section{Feistel Bijectivity}
+\begin{theorem}[3-Round Feistel Permutation]
+For any three functions $F_1, F_2, F_3 : \{0,1\}^n \to \{0,1\}^n$ (not necessarily invertible), the 3-round Feistel network $\Psi(F_1, F_2, F_3)$ is an explicit bijection on $\{0,1\}^n \times \{0,1\}^n$.
+\end{theorem}
+
+\section{Luby--Rackoff Collision Bound}
+\begin{theorem}[Birthday Distinguishing Bound]
+Across $q$ distinct chosen-plaintext queries, if each unordered pair $\{i, j\}$ collides on internal round state $R_1$ or $R_2$ with probability at most $1/N$ ($N = 2^n$), then the total bad-event probability over a probability space of size $\Omega$ satisfies $\mathrm{totalBad} \cdot N \le q(q-1)\Omega$, i.e., $\Pr[\mathrm{Bad}] \le q(q-1)/2^n$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All three theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, and constructive axioms \texttt{[propext, Quot.sound]}.
+
+\end{document}

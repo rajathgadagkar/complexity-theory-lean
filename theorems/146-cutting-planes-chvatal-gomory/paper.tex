@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 146: Cutting Planes Proof System --- Chv\'atal--Gomory Soundness \& Polynomial-Size PHP Refutation\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Cutting Planes ($\mathrm{CP}$) proof system (Cook--Coullard--Tur\'an~1987): soundness of all inference rules including the Chv\'atal--Gomory ceiling-rounding rule over $\{0, 1\}^n$, refutation soundness, and an explicit linear-size ($4n + 2$ steps) $\mathrm{CP}$ refutation of the Pigeonhole Principle $\mathrm{PHP}^{n+1}_n$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Soundness of Cutting Planes (\texttt{cp\_soundness}, \texttt{cp\_refutation\_implies\_unsat})]
+Every Cutting Planes derivation from $\Gamma$ (using Boolean bounds $0 \le x_i \le 1$, non-negative linear combinations, and Chv\'atal--Gomory integer division $\sum (c_j / d) x_j \ge \lceil b / d \rceil$) is sound over $\{0, 1\}^n$. In particular, deriving $0 \ge 1$ certifies that $\Gamma$ is unsatisfiable.
+\end{theorem}
+
+\begin{theorem}[Linear-Size $\mathrm{PHP}^{n+1}_n$ Refutation (\texttt{cp\_php\_poly\_refutation})]
+For every $n \ge 1$, the linear inequality encoding $\mathrm{phpAxioms}(n)$ of $\mathrm{PHP}^{n+1}_n$ admits a Cutting Planes refutation of size at most $4n + 2$, separating Cutting Planes exponentially from Resolution.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}

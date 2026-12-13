@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 132: Papadimitriou's TFNP Hierarchy ($\mathbf{PPAD} \subseteq \mathbf{PPA}$, $\mathbf{PPP}$, 1994)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the canonical syntactic subclasses of \textbf{TFNP} introduced by Papadimitriou (1994): the undirected parity principle (\textbf{PPA}), the directed End-of-the-Line reduction $\mathbf{PPAD} \subseteq \mathbf{PPA}$, and the pigeonhole totality principle (\textbf{PPP}).
+\end{abstract}
+
+\section{PPA and the Handshaking Parity Lemma}
+\begin{theorem}[Handshaking Parity and PPA Totality]
+In any finite simple undirected graph $G = (V, E)$, $\sum_{v \in V} \deg(v) \equiv 0 \pmod{2}$. Consequently, if $v_0 \in V$ has odd degree, there exists another vertex $v_1 \ne v_0$ of odd degree.
+\end{theorem}
+
+\section{The Inclusion $\mathbf{PPAD} \subseteq \mathbf{PPA}$}
+\begin{theorem}[Orientation-Forgetting Reduction]
+Let $P$ be a finite 2-cycle-free directed graph with $\deg^+(v), \deg^-(v) \le 1$ for all $v$. Let $G$ be the undirected graph obtained by forgetting edge orientations. Then $\deg_G(v) = \deg^+(v) + \deg^-(v)$ for every $v$, so $\deg_G(v) \equiv 1 \pmod{2}$ if and only if $\deg^+(v) \ne \deg^-(v)$.
+\end{theorem}
+Thus every \textbf{PPAD} instance reduces directly to \textbf{PPA}, preserving endpoints bijectively.
+
+\section{PPP Totality}
+\begin{theorem}[Pigeonhole Principle]
+Every function $f : \{0,\dots,N\} \to \{0,\dots,N\}$ either satisfies $f(x) = 0$ for some $x$, or admits a collision $x \ne y$ with $f(x) = f(y)$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All four theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies and zero \texttt{sorry}. Both \texttt{undirected\_handshaking\_even} and \texttt{ppad\_subset\_ppa} are constructive (\texttt{[propext, Quot.sound]}).
+
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 140: Reed--Solomon Codes, the Singleton Bound, and Unique Decoding (1960 / 1964)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of three pillars of algebraic coding theory: the Hamming triangle inequality and unique decoding radius, the Singleton bound $|C| \le q^{n - d + 1}$, and the Maximum Distance Separable (MDS) minimum distance theorem $d \ge n - k + 1$ for Reed--Solomon codes over an arbitrary field.
+\end{abstract}
+
+\section{Unique Decoding and the Singleton Bound}
+\begin{theorem}[Unique Decoding Radius]
+In any block code of minimum Hamming distance $d$, if $2t < d$, then every received word lies within Hamming distance $t$ of at most one codeword.
+\end{theorem}
+
+\begin{theorem}[Singleton Bound, 1964]
+Every $q$-ary block code $C \subseteq [q]^n$ of minimum Hamming distance $d$ ($1 \le d \le n$) satisfies $|C| \le q^{n - d + 1}$.
+\end{theorem}
+
+\section{Reed--Solomon MDS Theorem}
+\begin{theorem}[Reed--Solomon Minimum Distance, 1960]
+Let $\alpha_1, \dots, \alpha_n \in \mathbb{F}$ be distinct evaluation points in a field $\mathbb{F}$, and let $k \le n$. Any two non-identical polynomials $p, q$ of degree $< k$ produce codewords $(p(\alpha_i))_{i=1}^n$ and $(q(\alpha_i))_{i=1}^n$ with Hamming distance at least $n - k + 1$, meeting the Singleton bound with equality.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All four theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies and zero \texttt{sorry}.
+
+\end{document}

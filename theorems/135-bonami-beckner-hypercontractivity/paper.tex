@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 135: Bonami--Beckner $(2,4)$-Hypercontractivity Inequality (1970 / 1975)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Bonami--Beckner $(2,4)$-hypercontractivity inequality for degree-$d$ multilinear polynomials over the Boolean hypercube $\{-1, +1\}^n$. Using an exact cleared-denominator integer formulation, we prove $2^n \sum_x f(x)^4 \le 9^d (\sum_x f(x)^2)^2$ by induction on dimension and degree together with a self-contained Boolean-cube Cauchy--Schwarz inequality.
+\end{abstract}
+
+\section{Main Result}
+\begin{theorem}[Bonami--Beckner $(2,4)$-Hypercontractivity]
+Let $f : \{-1, +1\}^n \to \mathbb{Z}$ be a multilinear polynomial of degree at most $d$. Then
+\[
+2^n \sum_{x \in \{-1, +1\}^n} f(x)^4 \;\le\; 9^d \left(\sum_{x \in \{-1, +1\}^n} f(x)^2\right)^2,
+\]
+equivalently $\mathbb{E}[f^4] \le 9^d (\mathbb{E}[f^2])^2$ and $\|f\|_4 \le 3^{d/2}\|f\|_2$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Write $f(x_0, x') = g(x') + x_0 h(x')$ where $\deg(g) \le d$ and $\deg(h) \le d - 1$. Summing over $x_0 \in \{-1,+1\}$ cancels odd powers of $x_0$, yielding $\sum f^2 = 2(U + V)$ and $2^{n}\sum f^4 = 4(A + 6C + B)$ where $U = \sum g^2$, $V = \sum h^2$, $A = 2^{n-1}\sum g^4$, $B = 2^{n-1}\sum h^4$, and $C = 2^{n-1}\sum g^2 h^2$. By Cauchy--Schwarz and the induction hypotheses $A \le 9^d U^2$ and $B \le 9^{d-1} V^2$, we have $C^2 \le AB \le (3 \cdot 9^{d-1} UV)^2$, hence $6C \le 2 \cdot 9^d UV$. Thus $A + 6C + B \le 9^d(U + V)^2$.
+\end{proof}
+
+\section{Lean 4 Verification}
+Both \texttt{cubeSum\_cauchy\_schwarz} and \texttt{bonami\_beckner\_2\_4} compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies and zero \texttt{sorry}.
+
+\end{document}

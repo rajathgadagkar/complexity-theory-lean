@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 133: Approximation Algorithms and Gap-Preserving Reductions}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of three foundational results in approximation complexity: the maximal-matching 2-approximation for Minimum Vertex Cover, the local-search $1/2$-approximation for unweighted Max-Cut, and the general soundness theorem for gap-preserving reductions from promise problems.
+\end{abstract}
+
+\section{Vertex Cover 2-Approximation}
+\begin{theorem}[Maximal Matching Cover]
+If $M \subseteq E$ is a maximal matching of a graph $G = (V, E)$, then the set $V(M)$ of endpoints of $M$ is a vertex cover of $G$ satisfying $|V(M)| = 2|M| \le 2|C^*|$ for every vertex cover $C^*$ of $G$.
+\end{theorem}
+
+\section{Max-Cut $1/2$-Approximation}
+\begin{theorem}[Locally Optimal Cut]
+In any loopless graph $G = (V, E)$, if a partition $cut : V \to \{0,1\}$ satisfies $\deg_{\mathrm{uncut}}(v) \le \deg_{\mathrm{cut}}(v)$ for every $v \in V$, then $2 \cdot \mathrm{cut}(G) \ge |E| \ge \mathrm{OPT}(G)$.
+\end{theorem}
+
+\section{Gap-Preserving Reductions}
+\begin{theorem}[Hardness via Gap Reduction]
+Suppose a reduction $R$ maps YES instances of a promise problem $\Pi$ to instances with $\mathrm{opt}(R(x)) \ge c$ and NO instances to $\mathrm{opt}(R(x)) \le s$. Any $(\mathrm{num}/\mathrm{den})$-approximation algorithm $\mathrm{alg}$ with $\mathrm{den} \cdot s < \mathrm{num} \cdot c$ decides $\Pi$ by thresholding $\mathrm{den} \cdot \mathrm{alg}(R(x)) \ge \mathrm{num} \cdot c$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All three theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies and zero \texttt{sorry}. Both \texttt{vertex\_cover\_two\_approx} and \texttt{gap\_reduction\_decides\_promise} are constructive.
+
+\end{document}

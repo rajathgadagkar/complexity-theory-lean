@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 139: Shamir's $(t, n)$-Threshold Secret Sharing (1979)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Adi Shamir's (1979) threshold secret sharing scheme over an arbitrary field $\mathbb{F}$, proving Ruffini's root-count uniqueness lemma, explicit Lagrange interpolation, exact $t$-share reconstruction, and information-theoretic $(t-1)$-perfect secrecy.
+\end{abstract}
+
+\section{Lagrange Interpolation and Root Uniqueness}
+\begin{theorem}[Lagrange Interpolation and Ruffini Uniqueness]
+Over any field $\mathbb{F}$, given $t$ distinct nodes $x_1, \dots, x_t \in \mathbb{F}$ and target values $y_1, \dots, y_t \in \mathbb{F}$, the Lagrange polynomial $L$ of degree $< t$ satisfies $L(x_i) = y_i$ for all $i$. Moreover, any polynomial of degree $< t$ vanishing at $t$ distinct points vanishes identically on $\mathbb{F}$.
+\end{theorem}
+
+\section{Reconstruction and Perfect Secrecy}
+\begin{theorem}[Shamir $t$-Reconstruction and $(t-1)$-Perfect Secrecy]
+For any polynomial $P$ of degree $< t$ with secret $s = P(0)$, Lagrange interpolation on any $t$ distinct shares $(x_i, P(x_i))$ recovers $P(0)$ exactly. Conversely, for any $t-1$ distinct nonzero nodes $x_1, \dots, x_{t-1}$, any observed shares $y_1, \dots, y_{t-1}$, and any candidate secret $s' \in \mathbb{F}$, there exists a unique polynomial function $P'$ of degree $< t$ satisfying $P'(0) = s'$ and $P'(x_i) = y_i$ for all $i$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+All three main theorems compile cleanly in \texttt{Theorem.lean} under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies and zero \texttt{sorry}.
+
+\end{document}

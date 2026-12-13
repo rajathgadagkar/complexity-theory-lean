@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Theorem 142: Babai's Arthur--Merlin Round-Collapse Theorem ($\mathrm{AM}[k] = \mathrm{AM}[2]$)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a constructive, zero-dependency Lean~4 formalization of L\'aszl\'o Babai's (1985) quantifier-swap lemma establishing $\mathrm{MA} \subseteq \mathrm{AM}$ via parallel public-coin repetition, the core engine behind the round-collapse theorem $\mathrm{AM}[k] = \mathrm{AM}[2]$ for every constant $k \ge 2$.
+\end{abstract}
+
+\section{Main Theorems}
+
+Let $P = (\mathrm{Fin}\, M, \mathrm{Fin}\, R, V)$ be a finite $\mathrm{MA}$ protocol with verifier $V : \mathrm{Fin}\, M \to \mathrm{Fin}\, R \to \mathrm{Bool}$. In the $t$-fold swapped $\mathrm{AM}$ protocol, Arthur selects $\vec{r} \in (\mathrm{Fin}\, R)^t$ uniformly at random and Merlin wins iff $\exists w \in \mathrm{Fin}\, M$ with $\forall j \in \mathrm{Fin}\, t,\, V(w, r_j) = \mathrm{true}$.
+
+\begin{theorem}[Completeness Preservation (\texttt{ma\_to\_am\_completeness})]
+If $\exists w \in \mathrm{Fin}\, M$ such that $\forall r \in \mathrm{Fin}\, R,\, V(w, r) = \mathrm{true}$, then $\mathrm{amWins}(P, \vec{r}) = \mathrm{true}$ for every $\vec{r} \in (\mathrm{Fin}\, R)^t$.
+\end{theorem}
+
+\begin{lemma}[Exact Product Amplification (\texttt{countTrue\_passesAll})]
+For every witness $w \in \mathrm{Fin}\, M$ and $t \in \mathbb{N}$,
+\[
+\bigl|\{\vec{r} \in (\mathrm{Fin}\, R)^t : \forall j,\, V(w, r_j) = \mathrm{true}\}\bigr| = \bigl(\mathrm{acceptCount}(P, w)\bigr)^t.
+\]
+\end{lemma}
+
+\begin{theorem}[Babai's $\mathrm{MA} \to \mathrm{AM}$ Soundness Bound (\texttt{babai\_ma\_to\_am\_soundness})]
+If $\mathrm{acceptCount}(P, w) \le p$ for all $w \in \mathrm{Fin}\, M$, then
+\[
+\bigl|\{\vec{r} \in (\mathrm{Fin}\, R)^t : \mathrm{amWins}(P, \vec{r}) = \mathrm{true}\}\bigr| \le M \cdot p^t.
+\]
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and 100\% constructive axioms \texttt{[propext, Quot.sound]}.
+
+\end{document}

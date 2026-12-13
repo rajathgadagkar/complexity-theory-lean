@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Craig's Interpolation Theorem for Propositional Logic:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of William Craig's (1957) Interpolation Theorem for propositional logic via iterated existential variable projection.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Craig 1957]
+For any propositional formulas $A$ and $B$, if $A \to B$ is a tautology, then there exists a formula $I$ with $\mathrm{vars}(I) \subseteq \mathrm{vars}(A) \cap \mathrm{vars}(B)$ such that both $A \to I$ and $I \to B$ are tautologies.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/128-craigs-interpolation-theorem/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

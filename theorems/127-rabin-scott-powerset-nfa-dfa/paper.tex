@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Rabin--Scott Powerset Construction and $2^k$ State Blowup:\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the Rabin--Scott (1959) powerset determinization of NFAs and the matching $2^k$ DFA state lower bound for $L_k = \{w \in \{0,1\}^* : w_{|w|-k} = 1\}$.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Rabin--Scott 1959]
+Every $n$-state NFA $M$ is equivalent to the $2^n$-state powerset DFA $\mathrm{powersetDFA}(M)$. Conversely, for every $k \ge 1$, the language $L_k$ is accepted by a $(k+1)$-state NFA, while every DFA accepting $L_k$ requires at least $2^k$ states.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/127-rabin-scott-powerset-nfa-dfa/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}

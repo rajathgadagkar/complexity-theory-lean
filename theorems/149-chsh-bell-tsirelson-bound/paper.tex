@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 149: CHSH Bell Inequality \& Tsirelson's $2\sqrt{2}$ Quantum Bound\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the CHSH Bell inequality (1969), Tsirelson's $2\sqrt{2}$ quantum upper bound (1980) proved in arbitrary dimension $d$ via Cauchy--Schwarz and the parallelogram law, and an explicit tight quantum violation witness in $\mathbb{Z}^2$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[CHSH Classical LHV Bound (\texttt{chsh\_deterministic\_bound}, \texttt{chsh\_lhv\_bound})]
+For every finite local hidden variable distribution with non-negative weights $w_i$ summing to $W$ and local strategies $a_0(i), a_1(i), b_0(i), b_1(i) \in \{-1, +1\}$,
+\[
+-2W \le \sum_i w_i \bigl(a_0(i) b_0(i) + a_0(i) b_1(i) + a_1(i) b_0(i) - a_1(i) b_1(i)\bigr) \le 2W.
+\]
+\end{theorem}
+
+\begin{theorem}[Tsirelson's $2\sqrt{2}$ Quantum Bound (\texttt{tsirelson\_quantum\_bound}, \texttt{tsirelson\_tight\_witness})]
+For any $u_0, u_1, v_0, v_1 \in \mathbb{Z}^d$ with $\|u_0\|^2 = \|u_1\|^2 = N_A$ and $\|v_0\|^2 = \|v_1\|^2 = N_B$, letting $S = \langle u_0, v_0 \rangle + \langle u_0, v_1 \rangle + \langle u_1, v_0 \rangle - \langle u_1, v_1 \rangle$,
+\[
+S^2 \le 8 N_A N_B.
+\]
+Moreover, $u_0 = (1,0), u_1 = (0,1), v_0 = (1,1), v_1 = (1,-1) \in \mathbb{Z}^2$ attain exact equality $S^2 = 16 = 8 N_A N_B > 4 N_A N_B$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. Both \texttt{chsh\_deterministic\_bound} and \texttt{tsirelson\_tight\_witness} depend on zero axioms.
+
+\end{document}

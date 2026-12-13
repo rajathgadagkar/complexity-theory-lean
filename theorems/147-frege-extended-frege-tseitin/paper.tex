@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 147: Frege vs.\ Extended Frege --- Tseitin Extension Variables \& Circuit Simulation\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a 100\% constructive, zero-dependency Lean~4 formalization of the structural foundation of Extended Frege ($\mathrm{EF}$) proof systems (Tseitin~1968; Cook--Reckhow~1979): conservativity of fresh extension definitions, soundness of $\mathrm{EF}$ over Frege, and exact linear-size Tseitin circuit simulation.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Extended Frege Conservativity (\texttt{ef\_conservativity})]
+For any valid sequence of fresh Tseitin extension definitions $\mathrm{exts}$ above bound $b$ and any base assignment $\sigma : \mathbb{N} \to \mathrm{Bool}$, the canonical extension $\sigma' = \mathrm{extendAssign}(\sigma, \mathrm{exts})$ agrees with $\sigma$ on all variables $< b$ and satisfies every extension axiom $e \leftrightarrow \varphi$ in $\mathrm{exts}$.
+\end{theorem}
+
+\begin{theorem}[Soundness of $\mathrm{EF}$ over Frege (\texttt{ef\_soundness\_over\_frege})]
+If $\Gamma$ and $\psi$ mention only variables $< b$ and $\mathrm{exts}$ is a valid extension sequence above $b$, then $\Gamma \cup \mathrm{exts} \models \psi$ implies $\Gamma \models \psi$.
+\end{theorem}
+
+\begin{theorem}[Linear-Size Tseitin Circuit Simulation (\texttt{tseitin\_circuit\_simulation})]
+Every acyclic Boolean circuit $C$ of $m$ gates compiles into a valid Tseitin extension sequence of exact length $m$ whose canonical extended assignment equals the operational wire evaluation of $C$ on every input $\sigma$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and 100\% constructive axioms (\texttt{[propext, Quot.sound]} and \texttt{[propext]}).
+
+\end{document}

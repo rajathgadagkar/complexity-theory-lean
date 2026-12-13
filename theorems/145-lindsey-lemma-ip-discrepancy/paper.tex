@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Theorem 145: Lindsey's Lemma \& Inner Product Mod 2 Discrepancy Lower Bound\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Lindsey's Lemma for the $2^n \times 2^n$ Sylvester--Hadamard matrix $H_n(x, y) = (-1)^{\langle x, y \rangle}$ and its immediate application to the communication complexity lower bound $D(\mathrm{IP}_2) \ge n$ (Chor--Goldreich 1988).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{lemma}[Hadamard Orthogonality (\texttt{hadamard\_orthogonality})]
+For all $x, y \in \{0, 1\}^n$,
+\[
+\sum_{z \in \{0, 1\}^n} H_n(x, z) H_n(y, z) = \begin{cases} 2^n & \text{if } x = y, \\ 0 & \text{if } x \ne y. \end{cases}
+\]
+\end{lemma}
+
+\begin{theorem}[Lindsey's Lemma (\texttt{lindsey\_lemma\_hadamard})]
+For every pair of subsets $A, B \subseteq \{0, 1\}^n$,
+\[
+\left(\sum_{x \in A, \, y \in B} (-1)^{\langle x, y \rangle}\right)^2 \le 2^n \cdot |A| \cdot |B|.
+\]
+\end{theorem}
+
+\begin{theorem}[Monochromatic Rectangle Bound and $D(\mathrm{IP}_2) \ge n$]
+Every monochromatic combinatorial rectangle $A \times B$ for $\mathrm{IP}_2$ satisfies $|A| \cdot |B| \le 2^n$ (\texttt{ip2\_monochromatic\_rect\_bound}). Consequently, any cover of $\{0, 1\}^n \times \{0, 1\}^n$ by $k$ monochromatic rectangles requires $2^n \le k$ (\texttt{ip2\_comm\_complexity\_lower\_bound}), proving $D(\mathrm{IP}_2) \ge n$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and only standard axioms. \texttt{hadamard\_orthogonality} is 100\% constructive (\texttt{[propext, Quot.sound]}).
+
+\end{document}

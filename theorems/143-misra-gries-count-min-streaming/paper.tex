@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 143: Misra--Gries Heavy Hitters \& Count-Min Sketch\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the two foundational sublinear-space streaming frequency estimators: the deterministic Misra--Gries heavy-hitters algorithm (1982) and the randomized Count-Min Sketch (Cormode--Muthukrishnan 2005).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Misra--Gries Core Invariant and Heavy-Hitter Guarantee]
+For any stream $S \in \Sigma^*$ and counter budget $k \in \mathbb{N}$, the final state $\mathrm{st} = \mathrm{mgRun}(k, S)$ satisfies:
+\begin{enumerate}
+  \item \texttt{ValidTable k st.entries}: at most $k$ distinct keys with strictly positive counts;
+  \item $(k + 1) \cdot \mathrm{st.decs} + \mathrm{st.totalCount} = |S|$;
+  \item $\mathrm{freq}(y, S) \le \mathrm{st.lookup}(y) + \mathrm{st.decs}$ for every $y \in \Sigma$.
+\end{enumerate}
+Consequently, whenever $|S| < (k + 1) \cdot \mathrm{freq}(y, S)$, we have $0 < \mathrm{st.lookup}(y)$ (\texttt{misra\_gries\_heavy\_hitter\_found}).
+\end{theorem}
+
+\begin{theorem}[Count-Min Sketch Guarantees]
+Let $h_1, \dots, h_d : \Sigma \to \mathrm{Fin}\, w$ be hash functions and $H$ a 2-universal hash family of width $w$.
+\begin{enumerate}
+  \item (\texttt{cm\_never\_underestimates}) For every stream $S$ and item $x$, $\mathrm{freq}(x, S) \le \mathrm{cmQuery}(h, S, x)$.
+  \item (\texttt{cm\_universal\_expected\_error}) If $w \cdot |\{h \in H : h(a) = h(x)\}| \le |H|$ for all $a \ne x$, then
+  \[
+  w \sum_{h \in H} \bigl(\mathrm{cmRowEst}(h, S, x) - \mathrm{freq}(x, S)\bigr) \le |H| \cdot |S|.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. The three core invariants (\texttt{misra\_gries\_invariant}, \texttt{cm\_never\_underestimates}, \texttt{cm\_universal\_expected\_error}) are 100\% constructive (\texttt{[propext, Quot.sound]}).
+
+\end{document}

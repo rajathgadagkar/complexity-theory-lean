@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 148: No-Cloning Theorem \& Quantum Teleportation Protocol\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a 100\% constructive, zero-dependency Lean~4 formalization of two cornerstones of quantum information theory: the No-Cloning Theorem (Wootters--Zurek~1982; Dieks~1982) and the Quantum Teleportation Protocol (Bennett et al.~1993), formalized in exact integer-amplitude linear algebra.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[No-Cloning Theorem (\texttt{no\_cloning\_theorem}, \texttt{no\_cloning\_concrete})]
+Let $U : \mathrm{State2Q} \to \mathrm{State2Q}$ preserve inner products and let $b$ be a blank ancilla of squared norm $N$. If $U(\psi \otimes b) = \psi \otimes \psi$ and $U(\phi \otimes b) = \phi \otimes \phi$, then $\langle \psi, \phi \rangle = 0$ or $\langle \psi, \phi \rangle = N$. In particular, no unitary can clone both $(3, 4)$ and $(5, 0)$.
+\end{theorem}
+
+\begin{theorem}[Quantum Teleportation Correctness (\texttt{quantum\_teleportation\_exact})]
+For every arbitrary 1-qubit state $|\psi\rangle = \alpha |0\rangle + \beta |1\rangle$ and all four Bell measurement outcomes $(m_1, m_2) \in \{0, 1\}^2$, applying Alice's $\mathrm{CNOT}_{1\to 2}$ and $H_1$ circuit to $|\psi\rangle \otimes (|00\rangle + |11\rangle)$, projecting onto $(m_1, m_2)$, and applying Bob's Pauli correction $Z^{m_1} X^{m_2}$ recovers $(\alpha, \beta)$ identically.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and 100\% constructive axioms \texttt{[propext, Quot.sound]}.
+
+\end{document}

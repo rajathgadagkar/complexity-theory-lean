@@ -131,6 +131,31 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 123 | **Grover's Algorithm: Reflection Dynamics & Zalka Optimality Core** (Grover 1996, Zalka 1999) | [`Theorem.lean`](theorems/123-grover-amplitude-recurrence/Theorem.lean) | [`proof.md`](theorems/123-grover-amplitude-recurrence/proof.md) | [`audit.md`](theorems/123-grover-amplitude-recurrence/audit.md) | [`paper.tex`](theorems/123-grover-amplitude-recurrence/paper.tex) · [`paper.pdf`](theorems/123-grover-amplitude-recurrence/paper.pdf) |
 | 124 | **Holevo's Capacity Bound Core (Orthogonal State Packing & Unitary Invariance)** (Holevo 1973) | [`Theorem.lean`](theorems/124-holevo-quantum-communication-core/Theorem.lean) | [`proof.md`](theorems/124-holevo-quantum-communication-core/proof.md) | [`audit.md`](theorems/124-holevo-quantum-communication-core/audit.md) | [`paper.tex`](theorems/124-holevo-quantum-communication-core/paper.tex) · [`paper.pdf`](theorems/124-holevo-quantum-communication-core/paper.pdf) |
 | 125 | **Post's Correspondence Problem ($\mathrm{MPCP} \le_m \mathrm{PCP}$ Reduction)** (Post 1946) | [`Theorem.lean`](theorems/125-post-correspondence-problem-undecidable/Theorem.lean) | [`proof.md`](theorems/125-post-correspondence-problem-undecidable/proof.md) | [`audit.md`](theorems/125-post-correspondence-problem-undecidable/audit.md) | [`paper.tex`](theorems/125-post-correspondence-problem-undecidable/paper.tex) · [`paper.pdf`](theorems/125-post-correspondence-problem-undecidable/paper.pdf) |
+| 126 | **Kleene's Theorem (DFA ↔ Regular Expressions ↔ ε-NFA)** (Kleene 1956, Thompson 1968) | [`Theorem.lean`](theorems/126-kleenes-theorem-dfa-regex/Theorem.lean) | [`proof.md`](theorems/126-kleenes-theorem-dfa-regex/proof.md) | [`audit.md`](theorems/126-kleenes-theorem-dfa-regex/audit.md) | [`paper.tex`](theorems/126-kleenes-theorem-dfa-regex/paper.tex) · [`paper.pdf`](theorems/126-kleenes-theorem-dfa-regex/paper.pdf) |
+| 127 | **Rabin–Scott Powerset Construction & 2ᵏ State Blowup** (Rabin–Scott 1959, Meyer–Fischer 1971) | [`Theorem.lean`](theorems/127-rabin-scott-powerset-nfa-dfa/Theorem.lean) | [`proof.md`](theorems/127-rabin-scott-powerset-nfa-dfa/proof.md) | [`audit.md`](theorems/127-rabin-scott-powerset-nfa-dfa/audit.md) | [`paper.tex`](theorems/127-rabin-scott-powerset-nfa-dfa/paper.tex) · [`paper.pdf`](theorems/127-rabin-scott-powerset-nfa-dfa/paper.pdf) |
+| 128 | **Craig's Interpolation Theorem (Propositional Logic)** (Craig 1957) | [`Theorem.lean`](theorems/128-craigs-interpolation-theorem/Theorem.lean) | [`proof.md`](theorems/128-craigs-interpolation-theorem/proof.md) | [`audit.md`](theorems/128-craigs-interpolation-theorem/audit.md) | [`paper.tex`](theorems/128-craigs-interpolation-theorem/paper.tex) · [`paper.pdf`](theorems/128-craigs-interpolation-theorem/paper.pdf) |
+| 129 | **Linear Speedup & Tape Compression Theorems** (Hartmanis–Stearns 1965) | [`Theorem.lean`](theorems/129-linear-speedup-tape-compression/Theorem.lean) | [`proof.md`](theorems/129-linear-speedup-tape-compression/proof.md) | [`audit.md`](theorems/129-linear-speedup-tape-compression/audit.md) | [`paper.tex`](theorems/129-linear-speedup-tape-compression/paper.tex) · [`paper.pdf`](theorems/129-linear-speedup-tape-compression/paper.pdf) |
+| 130 | **Hopcroft–Paul–Valiant Theorem (DTIME(T) ⊆ DSPACE(T / log T) Pebbling Core)** (HPV 1977) | [`Theorem.lean`](theorems/130-hopcroft-paul-valiant-pebbling/Theorem.lean) | [`proof.md`](theorems/130-hopcroft-paul-valiant-pebbling/proof.md) | [`audit.md`](theorems/130-hopcroft-paul-valiant-pebbling/audit.md) | [`paper.tex`](theorems/130-hopcroft-paul-valiant-pebbling/paper.tex) · [`paper.pdf`](theorems/130-hopcroft-paul-valiant-pebbling/paper.pdf) |
+| 131 | **PLS (Polynomial Local Search) & Local Max-Cut Existence** (JPY 1988, Schäffer–Yannakakis 1991) | [`Theorem.lean`](theorems/131-pls-local-search-complexity/Theorem.lean) | [`proof.md`](theorems/131-pls-local-search-complexity/proof.md) | [`audit.md`](theorems/131-pls-local-search-complexity/audit.md) | [`paper.tex`](theorems/131-pls-local-search-complexity/paper.tex) · [`paper.pdf`](theorems/131-pls-local-search-complexity/paper.pdf) |
+| 132 | **Papadimitriou's TFNP Hierarchy (PPA, PPAD ⊆ PPA & PPP)** (Papadimitriou 1994) | [`Theorem.lean`](theorems/132-papadimitriou-tfnp-hierarchy/Theorem.lean) | [`proof.md`](theorems/132-papadimitriou-tfnp-hierarchy/proof.md) | [`audit.md`](theorems/132-papadimitriou-tfnp-hierarchy/audit.md) | [`paper.tex`](theorems/132-papadimitriou-tfnp-hierarchy/paper.tex) · [`paper.pdf`](theorems/132-papadimitriou-tfnp-hierarchy/paper.pdf) |
+| 133 | **Approximation Algorithms & Gap-Producing Reductions (2-Approx VC, 1/2-Approx Max-Cut)** (Gavril 1974, Sahni–Gonzalez 1976) | [`Theorem.lean`](theorems/133-approximation-gap-reductions/Theorem.lean) | [`proof.md`](theorems/133-approximation-gap-reductions/proof.md) | [`audit.md`](theorems/133-approximation-gap-reductions/audit.md) | [`paper.tex`](theorems/133-approximation-gap-reductions/paper.tex) · [`paper.pdf`](theorems/133-approximation-gap-reductions/paper.pdf) |
+| 134 | **Lupanov's Circuit Upper Bound Framework (Shannon Decomposition & Strip Partition)** (Shannon 1949, Lupanov 1958) | [`Theorem.lean`](theorems/134-lupanov-circuit-upper-bound/Theorem.lean) | [`proof.md`](theorems/134-lupanov-circuit-upper-bound/proof.md) | [`audit.md`](theorems/134-lupanov-circuit-upper-bound/audit.md) | [`paper.tex`](theorems/134-lupanov-circuit-upper-bound/paper.tex) · [`paper.pdf`](theorems/134-lupanov-circuit-upper-bound/paper.pdf) |
+| 135 | **Bonami–Beckner Hypercontractivity (2,4)-Inequality** (Bonami 1970, Beckner 1975) | [`Theorem.lean`](theorems/135-bonami-beckner-hypercontractivity/Theorem.lean) | [`proof.md`](theorems/135-bonami-beckner-hypercontractivity/proof.md) | [`audit.md`](theorems/135-bonami-beckner-hypercontractivity/audit.md) | [`paper.tex`](theorems/135-bonami-beckner-hypercontractivity/paper.tex) · [`paper.pdf`](theorems/135-bonami-beckner-hypercontractivity/paper.pdf) |
+| 136 | **Arrow's Impossibility Theorem & Kalai's Fourier Characterization** (Arrow 1950, Kalai 2002) | [`Theorem.lean`](theorems/136-arrows-impossibility-fourier/Theorem.lean) | [`proof.md`](theorems/136-arrows-impossibility-fourier/proof.md) | [`audit.md`](theorems/136-arrows-impossibility-fourier/audit.md) | [`paper.tex`](theorems/136-arrows-impossibility-fourier/paper.tex) · [`paper.pdf`](theorems/136-arrows-impossibility-fourier/paper.pdf) |
+| 137 | **Strassen's Matrix Multiplication Algorithm (7 Recursive Products, O(n^log₂7))** (Strassen 1969) | [`Theorem.lean`](theorems/137-strassen-matrix-multiplication/Theorem.lean) | [`proof.md`](theorems/137-strassen-matrix-multiplication/proof.md) | [`audit.md`](theorems/137-strassen-matrix-multiplication/audit.md) | [`paper.tex`](theorems/137-strassen-matrix-multiplication/paper.tex) · [`paper.pdf`](theorems/137-strassen-matrix-multiplication/paper.pdf) |
+| 138 | **Luby–Rackoff 3-Round Feistel PRP Construction** (Luby–Rackoff 1988) | [`Theorem.lean`](theorems/138-luby-rackoff-feistel-prp/Theorem.lean) | [`proof.md`](theorems/138-luby-rackoff-feistel-prp/proof.md) | [`audit.md`](theorems/138-luby-rackoff-feistel-prp/audit.md) | [`paper.tex`](theorems/138-luby-rackoff-feistel-prp/paper.tex) · [`paper.pdf`](theorems/138-luby-rackoff-feistel-prp/paper.pdf) |
+| 139 | **Shamir's Threshold Secret Sharing (Reconstruction & Perfect Secrecy)** (Shamir 1979) | [`Theorem.lean`](theorems/139-shamir-secret-sharing/Theorem.lean) | [`proof.md`](theorems/139-shamir-secret-sharing/proof.md) | [`audit.md`](theorems/139-shamir-secret-sharing/audit.md) | [`paper.tex`](theorems/139-shamir-secret-sharing/paper.tex) · [`paper.pdf`](theorems/139-shamir-secret-sharing/paper.pdf) |
+| 140 | **Singleton Bound, Unique Decoding Radius & Reed–Solomon MDS Codes** (Reed–Solomon 1960, Singleton 1964) | [`Theorem.lean`](theorems/140-reed-solomon-singleton-decoding/Theorem.lean) | [`proof.md`](theorems/140-reed-solomon-singleton-decoding/proof.md) | [`audit.md`](theorems/140-reed-solomon-singleton-decoding/audit.md) | [`paper.tex`](theorems/140-reed-solomon-singleton-decoding/paper.tex) · [`paper.pdf`](theorems/140-reed-solomon-singleton-decoding/paper.pdf) |
+| 141 | **Discrete Cheeger Inequality (Spectral Gap ≤ 2h(G))** (Alon–Milman 1985, Alon 1986) | [`Theorem.lean`](theorems/141-discrete-cheeger-inequality/Theorem.lean) | [`proof.md`](theorems/141-discrete-cheeger-inequality/proof.md) | [`audit.md`](theorems/141-discrete-cheeger-inequality/audit.md) | [`paper.tex`](theorems/141-discrete-cheeger-inequality/paper.tex) · [`paper.pdf`](theorems/141-discrete-cheeger-inequality/paper.pdf) |
+| 142 | **Babai's Round-Collapse Theorem (MA ⊆ AM)** (Babai 1985, Babai–Moran 1988) | [`Theorem.lean`](theorems/142-babai-am-round-collapse/Theorem.lean) | [`proof.md`](theorems/142-babai-am-round-collapse/proof.md) | [`audit.md`](theorems/142-babai-am-round-collapse/audit.md) | [`paper.tex`](theorems/142-babai-am-round-collapse/paper.tex) · [`paper.pdf`](theorems/142-babai-am-round-collapse/paper.pdf) |
+| 143 | **Misra–Gries Heavy Hitters & Count–Min Streaming Sketch** (Misra–Gries 1982, Cormode–Muthukrishnan 2005) | [`Theorem.lean`](theorems/143-misra-gries-count-min-streaming/Theorem.lean) | [`proof.md`](theorems/143-misra-gries-count-min-streaming/proof.md) | [`audit.md`](theorems/143-misra-gries-count-min-streaming/audit.md) | [`paper.tex`](theorems/143-misra-gries-count-min-streaming/paper.tex) · [`paper.pdf`](theorems/143-misra-gries-count-min-streaming/paper.pdf) |
+| 144 | **Lovász Local Lemma & Moser–Tardos Entropy Compression** (Erdős–Lovász 1975, Moser–Tardos 2010) | [`Theorem.lean`](theorems/144-lovasz-local-lemma-moser-tardos/Theorem.lean) | [`proof.md`](theorems/144-lovasz-local-lemma-moser-tardos/proof.md) | [`audit.md`](theorems/144-lovasz-local-lemma-moser-tardos/audit.md) | [`paper.tex`](theorems/144-lovasz-local-lemma-moser-tardos/paper.tex) · [`paper.pdf`](theorems/144-lovasz-local-lemma-moser-tardos/paper.pdf) |
+| 145 | **Lindsey's Lemma & Inner Product (IP₂) Communication Lower Bound** (Lindsey 1964, Chor–Goldreich 1988) | [`Theorem.lean`](theorems/145-lindsey-lemma-ip-discrepancy/Theorem.lean) | [`proof.md`](theorems/145-lindsey-lemma-ip-discrepancy/proof.md) | [`audit.md`](theorems/145-lindsey-lemma-ip-discrepancy/audit.md) | [`paper.tex`](theorems/145-lindsey-lemma-ip-discrepancy/paper.tex) · [`paper.pdf`](theorems/145-lindsey-lemma-ip-discrepancy/paper.pdf) |
+| 146 | **Cutting Planes Proof System & Polynomial-Size PHP Refutation** (Chvátal 1973, Cook–Coullard–Turán 1987) | [`Theorem.lean`](theorems/146-cutting-planes-chvatal-gomory/Theorem.lean) | [`proof.md`](theorems/146-cutting-planes-chvatal-gomory/proof.md) | [`audit.md`](theorems/146-cutting-planes-chvatal-gomory/audit.md) | [`paper.tex`](theorems/146-cutting-planes-chvatal-gomory/paper.tex) · [`paper.pdf`](theorems/146-cutting-planes-chvatal-gomory/paper.pdf) |
+| 147 | **Extended Frege Conservativity & Tseitin Circuit Simulation** (Tseitin 1968, Cook–Reckhow 1979) | [`Theorem.lean`](theorems/147-frege-extended-frege-tseitin/Theorem.lean) | [`proof.md`](theorems/147-frege-extended-frege-tseitin/proof.md) | [`audit.md`](theorems/147-frege-extended-frege-tseitin/audit.md) | [`paper.tex`](theorems/147-frege-extended-frege-tseitin/paper.tex) · [`paper.pdf`](theorems/147-frege-extended-frege-tseitin/paper.pdf) |
+| 148 | **Quantum No-Cloning Theorem & Exact Quantum Teleportation** (Wootters–Zurek 1982, Bennett et al. 1993) | [`Theorem.lean`](theorems/148-no-cloning-quantum-teleportation/Theorem.lean) | [`proof.md`](theorems/148-no-cloning-quantum-teleportation/proof.md) | [`audit.md`](theorems/148-no-cloning-quantum-teleportation/audit.md) | [`paper.tex`](theorems/148-no-cloning-quantum-teleportation/paper.tex) · [`paper.pdf`](theorems/148-no-cloning-quantum-teleportation/paper.pdf) |
+| 149 | **Bell–CHSH Inequality (≤ 2) & Tsirelson's Quantum Bound (≤ 2√2)** (CHSH 1969, Tsirelson 1980) | [`Theorem.lean`](theorems/149-chsh-bell-tsirelson-bound/Theorem.lean) | [`proof.md`](theorems/149-chsh-bell-tsirelson-bound/proof.md) | [`audit.md`](theorems/149-chsh-bell-tsirelson-bound/audit.md) | [`paper.tex`](theorems/149-chsh-bell-tsirelson-bound/paper.tex) · [`paper.pdf`](theorems/149-chsh-bell-tsirelson-bound/paper.pdf) |
+| 150 | **Bernstein–Vazirani Quantum Query Separation (1 vs. n Queries)** (Bernstein–Vazirani 1993/1997) | [`Theorem.lean`](theorems/150-bernstein-vazirani-separation/Theorem.lean) | [`proof.md`](theorems/150-bernstein-vazirani-separation/proof.md) | [`audit.md`](theorems/150-bernstein-vazirani-separation/audit.md) | [`paper.tex`](theorems/150-bernstein-vazirani-separation/paper.tex) · [`paper.pdf`](theorems/150-bernstein-vazirani-separation/paper.pdf) |
 
 ---
 
@@ -1172,11 +1197,207 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `mpcp_to_pcp_sound`, `pcp_to_mpcp_complete`, & `mpcp_iff_pcp`: Full bidirectional equivalence $\mathrm{HasMPCPMatch}(d_0, D) \iff \mathrm{HasPCPMatch}(\mathrm{mpcpToPcp}(d_0, D))$ using delimiter counting and adjacent-star exclusion.
 - **Proof Architecture & Axioms:** `mpcp_to_pcp_sound` uses `[propext, Quot.sound]`; completeness and equivalence use `[propext, Classical.choice, Quot.sound]`.
 
+### 126. Kleene's Theorem (DFA ↔ Regular Expressions ↔ ε-NFA)
+- **Directory:** [`theorems/126-kleenes-theorem-dfa-regex/`](theorems/126-kleenes-theorem-dfa-regex/)
+- **Historical Context:** Stephen Cole Kleene (1956) established the exact equivalence between finite automata and regular expressions, later paired with Ken Thompson's (1968) linear-size ε-NFA construction.
+- **Formalized Statements:**
+  - `kleeneRegex_iff` & `kleene_dfa_to_regex`: Exact state-elimination recurrence `R(i, j, k)` proving every DFA language is denoted by a regular expression.
+  - `kleene_regex_to_enfa`: Structural Thompson construction proving every regular expression is accepted by an ε-NFA.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 127. Rabin–Scott Powerset Construction & 2ᵏ State Blowup
+- **Directory:** [`theorems/127-rabin-scott-powerset-nfa-dfa/`](theorems/127-rabin-scott-powerset-nfa-dfa/)
+- **Historical Context:** Michael Rabin and Dana Scott (1959, 1976 Turing Award) proved NFAs and DFAs recognize the same class of languages via the powerset construction; Meyer and Fischer (1971) proved the 2ᵏ state blowup is tight.
+- **Formalized Statements:**
+  - `rabin_scott_powerset_equiv`: Exact subset-automaton simulation preserving language acceptance.
+  - `kthNFA_accepts_iff` & `nfa_to_dfa_exponential_lower_bound`: The (k+1)-state NFA for *k*-th-from-last 1 requires at least 2ᵏ DFA states.
+- **Proof Architecture & Axioms:** `rabin_scott_powerset_equiv` uses `[propext, Quot.sound]`; lower-bound theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 128. Craig's Interpolation Theorem (Propositional Logic)
+- **Directory:** [`theorems/128-craigs-interpolation-theorem/`](theorems/128-craigs-interpolation-theorem/)
+- **Historical Context:** William Craig (1957) proved that whenever *A* ⊨ *B*, there exists an interpolant *I* using only variables shared by *A* and *B* such that *A* ⊨ *I* and *I* ⊨ *B*.
+- **Formalized Statements:**
+  - `craig_interpolation_propositional`: Iterative variable-elimination disjunction `A[v := ⊥] ∨ A[v := ⊤]` constructs an explicit propositional interpolant *I* over `vars(A) ∩ vars(B)`.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 129. Linear Speedup & Tape Compression Theorems
+- **Directory:** [`theorems/129-linear-speedup-tape-compression/`](theorems/129-linear-speedup-tape-compression/)
+- **Historical Context:** Juris Hartmanis and Richard Stearns (1965) proved that constant-factor time and space improvements are always achievable on Turing machines via *m*-cell block encoding.
+- **Formalized Statements:**
+  - `tape_compression_exact`, `tape_compression_write_commutes`, & `tape_compression_space_bound`: Exact *m*-cell block read/write commutation reducing space to ⌈S/m⌉.
+  - `linear_speedup_macro_coverage`, `linear_speedup_time_bound`, & `linear_speedup_full_bound`: Macro-step simulation achieving ⌈T/c⌉ + n + 2 time.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`tape_compression_exact` uses `[propext]`; remaining 5 use `[propext, Quot.sound]`).
+
+### 130. Hopcroft–Paul–Valiant Theorem (DTIME(T) ⊆ DSPACE(T / log T) Pebbling Core)
+- **Directory:** [`theorems/130-hopcroft-paul-valiant-pebbling/`](theorems/130-hopcroft-paul-valiant-pebbling/)
+- **Historical Context:** John Hopcroft, Wolfgang Paul, and Leslie Valiant (JACM 1977) proved DTIME(T) ⊆ DSPACE(T / log T) by reducing block-segmented computation graphs to DAG pebbling.
+- **Formalized Statements:**
+  - `hpv_light_segment_exists` & `hpv_external_edge_averaging`: Pigeonhole averaging isolating light DAG segments with bounded external edges.
+  - `trivial_pebble_bound` & `hpv_space_time_tradeoff`: Pebbling space-time recurrence yielding sublinear T / log T space.
+- **Proof Architecture & Axioms:** `trivial_pebble_bound` and `hpv_space_time_tradeoff` use `[propext, Quot.sound]`; averaging theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 131. PLS (Polynomial Local Search) & Local Max-Cut Existence
+- **Directory:** [`theorems/131-pls-local-search-complexity/`](theorems/131-pls-local-search-complexity/)
+- **Historical Context:** Johnson, Papadimitriou, and Yannakakis (1988) defined **PLS** to capture local optimization; Schäffer and Yannakakis (1991) proved Local Max-Cut is **PLS**-complete.
+- **Formalized Statements:**
+  - `pls_local_optimum_exists` & `pls_reduction_sound`: Well-founded ascent guarantees a local optimum in every finite **PLS** instance, and **PLS** reductions map local optima back to local optima.
+  - `local_max_cut_exists`: Every weighted graph admits a locally optimal cut.
+- **Proof Architecture & Axioms:** `pls_reduction_sound` uses **zero axioms**; existence theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 132. Papadimitriou's TFNP Hierarchy (PPA, PPAD ⊆ PPA & PPP)
+- **Directory:** [`theorems/132-papadimitriou-tfnp-hierarchy/`](theorems/132-papadimitriou-tfnp-hierarchy/)
+- **Historical Context:** Christos Papadimitriou (JCSS 1994) organized total **NP** search problems (**TFNP**) by their combinatorial existence principles: handshaking (**PPA**), directed end-of-the-line (**PPAD**), and pigeonhole (**PPP**).
+- **Formalized Statements:**
+  - `undirected_handshaking_even` & `ppa_odd_degree_partner`: Handshaking lemma proving every odd-degree vertex has an odd-degree partner.
+  - `ppad_subset_ppa` & `ppp_pigeonhole_total`: Degree-forgetting embedding **PPAD** ⊆ **PPA** and totality of **PPP** pigeonhole collisions.
+- **Proof Architecture & Axioms:** `undirected_handshaking_even` and `ppad_subset_ppa` use `[propext, Quot.sound]`; partner and pigeonhole theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 133. Approximation Algorithms & Gap-Producing Reductions
+- **Directory:** [`theorems/133-approximation-gap-reductions/`](theorems/133-approximation-gap-reductions/)
+- **Historical Context:** Gavril (1974) and Sahni–Gonzalez (1976) gave canonical 2-approximation (Vertex Cover via maximal matchings) and 1/2-approximation (Max-Cut via local improvement) algorithms; Arora–Lund et al. framed hardness of approximation via promise gap reductions.
+- **Formalized Statements:**
+  - `vertex_cover_two_approx` & `max_cut_half_approx`: Maximal-matching 2-approximation for Vertex Cover and local-optimum 1/2-approximation for Max-Cut.
+  - `gap_reduction_decides_promise`: Any (α, β)-gap-producing reduction turns a β/α-approximation algorithm into an exact promise decider.
+- **Proof Architecture & Axioms:** `vertex_cover_two_approx` and `gap_reduction_decides_promise` use `[propext, Quot.sound]`; `max_cut_half_approx` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 134. Lupanov's Circuit Upper Bound Framework
+- **Directory:** [`theorems/134-lupanov-circuit-upper-bound/`](theorems/134-lupanov-circuit-upper-bound/)
+- **Historical Context:** Claude Shannon (1949) proved every *n*-bit Boolean function has circuit size O(2ⁿ), and Oleg Lupanov (1958) sharpened this to the asymptotically optimal (1 + o(1)) 2ⁿ / n via strip-partitioned truth-table sharing.
+- **Formalized Statements:**
+  - `shannon_circuit_correct` & `shannon_circuit_size_le`: Constructive Shannon cofactor circuit of size ≤ 4 · 2ⁿ.
+  - `lupanov_strip_eval_exact` & `lupanov_cost_scaled_bound`: Exact strip-partition evaluation and scaled Lupanov cost bound.
+- **Proof Architecture & Axioms:** Shannon circuit and Lupanov cost bound use `[propext, Quot.sound]`; `lupanov_strip_eval_exact` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 135. Bonami–Beckner Hypercontractivity (2,4)-Inequality
+- **Directory:** [`theorems/135-bonami-beckner-hypercontractivity/`](theorems/135-bonami-beckner-hypercontractivity/)
+- **Historical Context:** Aline Bonami (1970) and William Beckner (1975) proved that the noise operator T_ρ contracts L₄ norms to L₂ norms on the Boolean hypercube, powering KKL, Friedgut's junta theorem, and hardness of approximation.
+- **Formalized Statements:**
+  - `cubeSum_cauchy_schwarz` & `bonami_beckner_2_4`: Cleared-denominator integer Cauchy–Schwarz and full induction on *n* proving ‖f‖₄⁴ ≤ 9ᵈ ‖f‖₂⁴ for every degree-≤ *d* multilinear polynomial on {-1, 1}ⁿ.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 136. Arrow's Impossibility Theorem & Kalai's Fourier Characterization
+- **Directory:** [`theorems/136-arrows-impossibility-fourier/`](theorems/136-arrows-impossibility-fourier/)
+- **Historical Context:** Kenneth Arrow (1950, 1972 Nobel Prize) proved that no non-dictatorial ranked voting rule satisfies unanimity and independence of irrelevant alternatives; Gil Kalai (2002) reformulated it via degree-1 Fourier weight on the Boolean cube.
+- **Formalized Statements:**
+  - `arrow_impossibility_dictator`: Every unanimous, NAE-preserving Boolean aggregation rule *f* : {0, 1}ⁿ → {0, 1} is a dictatorship *f(x) = x_d*.
+  - `kalai_dictator_fourier_weight_one`: Every dictator concentrates 100% of its Fourier mass on level 1.
+- **Proof Architecture & Axioms:** `kalai_dictator_fourier_weight_one` uses `[propext, Quot.sound]`; `arrow_impossibility_dictator` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 137. Strassen's Matrix Multiplication Algorithm (7 Recursive Products)
+- **Directory:** [`theorems/137-strassen-matrix-multiplication/`](theorems/137-strassen-matrix-multiplication/)
+- **Historical Context:** Volker Strassen (1969) broke the cubic n³ barrier for matrix multiplication using 7 recursive block products, yielding O(n^log₂7) ≈ O(n^2.807) arithmetic complexity.
+- **Formalized Statements:**
+  - `strassen2_eq_matMul2`, `strassen_recursive_eq_matMul`, & `strassen_strictly_fewer_muls`: Exact 2×2 identity, recursive 2ᵏ×2ᵏ block-matrix correctness, and strict 7ᵏ < 8ᵏ multiplication savings for all k ≥ 1.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 138. Luby–Rackoff 3-Round Feistel PRP Construction
+- **Directory:** [`theorems/138-luby-rackoff-feistel-prp/`](theorems/138-luby-rackoff-feistel-prp/)
+- **Historical Context:** Michael Luby and Charles Rackoff (SIAM J. Comput. 1988) proved that a 3-round Feistel network instantiated with pseudorandom functions yields a secure pseudorandom permutation (PRP) up to the birthday bound q² / 2ⁿ.
+- **Formalized Statements:**
+  - `feistelRound_left_inv` & `feistel3_bijective`: Exact invertibility of every Feistel round and full bijectivity of 3-round Feistel networks.
+  - `luby_rackoff_collision_bound`: Exact integer birthday collision bound bounding bad-event probability across *q* queries.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 139. Shamir's Threshold Secret Sharing
+- **Directory:** [`theorems/139-shamir-secret-sharing/`](theorems/139-shamir-secret-sharing/)
+- **Historical Context:** Adi Shamir (CACM 1979) constructed an information-theoretically secure (*t*, *n*)-threshold secret sharing scheme using degree-(*t*-1) polynomial interpolation over a finite field.
+- **Formalized Statements:**
+  - `lagrange_interpolates` & `shamir_t_reconstruction`: Exact Lagrange interpolation reconstructing the secret *P*(0) from any *t* distinct shares.
+  - `shamir_perfect_secrecy`: Given any *t*-1 shares, every candidate secret *s'* ∈ F corresponds to a unique degree-(*t*-1) polynomial consistent with those shares.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 140. Singleton Bound, Unique Decoding Radius & Reed–Solomon MDS Codes
+- **Directory:** [`theorems/140-reed-solomon-singleton-decoding/`](theorems/140-reed-solomon-singleton-decoding/)
+- **Historical Context:** Irving Reed and Gustave Solomon (1960) introduced polynomial evaluation codes, and Richard Singleton (1964) proved the universal distance ceiling d ≤ n - k + 1, showing Reed–Solomon codes are Maximum Distance Separable (MDS).
+- **Formalized Statements:**
+  - `hammingDist_triangle` & `unique_decoding_radius`: Metric triangle inequality and unique decoding within radius ⌊(d-1)/2⌋.
+  - `singleton_bound` & `reed_solomon_mds`: Projection-pigeonhole proof of |C| ≤ q^(n-d+1) and exact d = n - k + 1 MDS optimality of Reed–Solomon codes.
+- **Proof Architecture & Axioms:** Triangle inequality and unique decoding use `[propext, Quot.sound]`; Singleton and MDS theorems use `[propext, Classical.choice, Quot.sound]`.
+
+### 141. Discrete Cheeger Inequality (Spectral Gap ≤ 2h(G))
+- **Directory:** [`theorems/141-discrete-cheeger-inequality/`](theorems/141-discrete-cheeger-inequality/)
+- **Historical Context:** Noga Alon and Vitali Milman (1985) and Noga Alon (1986) established the discrete Cheeger inequality linking the Laplacian spectral gap λ₂ of a *d*-regular graph to its edge expansion (Cheeger constant) h(G).
+- **Formalized Statements:**
+  - `centered_indicator_orthog`, `centered_indicator_norm_sq`, & `centered_indicator_laplacian`: Exact zero-mean indicator orthogonality, squared norm, and Laplacian quadratic form evaluation.
+  - `cheeger_easy_direction`: Cleared-denominator Rayleigh-quotient bound proving λ₂ ≤ 2h(G) for every cut *S* with 0 < |S| ≤ n/2.
+- **Proof Architecture & Axioms:** Centered indicator identities are constructive (`[propext, Quot.sound]`); `cheeger_easy_direction` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 142. Babai's Round-Collapse Theorem (MA ⊆ AM)
+- **Directory:** [`theorems/142-babai-am-round-collapse/`](theorems/142-babai-am-round-collapse/)
+- **Historical Context:** László Babai (STOC 1985) and Babai–Moran (1988) introduced Arthur–Merlin games and proved that parallel error amplification followed by a union bound over all Merlin proofs swaps quantifier order, yielding **MA** ⊆ **AM**.
+- **Formalized Statements:**
+  - `ma_to_am_completeness`, `countTrue_passesAll`, & `babai_ma_to_am_soundness`: Perfect completeness preservation, *k*-fold parallel amplification count, and union-bound soundness across all *W* witness strings.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 143. Misra–Gries Heavy Hitters & Count–Min Streaming Sketch
+- **Directory:** [`theorems/143-misra-gries-count-min-streaming/`](theorems/143-misra-gries-count-min-streaming/)
+- **Historical Context:** Jayadev Misra and David Gries (1982) gave a deterministic O(*k*)-space streaming algorithm finding all *N/k*-heavy hitters; Graham Cormode and S. Muthukrishnan (2005) introduced the randomized Count–Min Sketch for point-query frequency estimation.
+- **Formalized Statements:**
+  - `misra_gries_invariant` & `misra_gries_heavy_hitter_found`: Decrement-step accounting invariant proving every item with frequency > N/k remains in the table.
+  - `cm_never_underestimates` & `cm_universal_expected_error`: Non-underestimation and universal-hashing expected collision error bound.
+- **Proof Architecture & Axioms:** Invariant and Count–Min theorems use `[propext, Quot.sound]`; `misra_gries_heavy_hitter_found` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 144. Lovász Local Lemma & Moser–Tardos Entropy Compression
+- **Directory:** [`theorems/144-lovasz-local-lemma-moser-tardos/`](theorems/144-lovasz-local-lemma-moser-tardos/)
+- **Historical Context:** Paul Erdős and László Lovász (1975) proved the Lovász Local Lemma guaranteeing simultaneous avoidance of rare, sparsely dependent bad events; Robin Moser and Gábor Tardos (JACM 2010, 2020 Gödel Prize) gave a constructive resampling algorithm analyzed via entropy compression.
+- **Formalized Statements:**
+  - `symmetric_lll_existence`: Finite-prefix conditional-avoidance induction proving Pr[⋂ ¬Aᵢ] > 0 whenever e · p · (d + 1) ≤ 1 (cleared integer form).
+  - `moser_tardos_entropy_compression`: Injective witness-log encoding bound proving resampling traces cannot exceed the state-space capacity.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 145. Lindsey's Lemma & Inner Product (IP₂) Communication Lower Bound
+- **Directory:** [`theorems/145-lindsey-lemma-ip-discrepancy/`](theorems/145-lindsey-lemma-ip-discrepancy/)
+- **Historical Context:** John H. Lindsey II (1964) bounded submatrix sums of Hadamard matrices by √(|A||B|N), which Chor and Goldreich (1988) used to prove linear communication and discrepancy lower bounds for Inner Product mod 2 (IP₂).
+- **Formalized Statements:**
+  - `hadamard_orthogonality` & `lindsey_lemma_hadamard`: Exact Walsh–Hadamard orthogonality and cleared-integer Lindsey bound (Σ_{A×B} H)² ≤ |A||B| · 2ⁿ.
+  - `ip2_monochromatic_rect_bound` & `ip2_comm_complexity_lower_bound`: Every monochromatic rectangle of IP₂ has size ≤ 2ⁿ, forcing deterministic communication depth ≥ n/2.
+- **Proof Architecture & Axioms:** `hadamard_orthogonality` uses `[propext, Quot.sound]`; Lindsey and IP₂ lower bounds use `[propext, Classical.choice, Quot.sound]`.
+
+### 146. Cutting Planes Proof System & Polynomial-Size PHP Refutation
+- **Directory:** [`theorems/146-cutting-planes-chvatal-gomory/`](theorems/146-cutting-planes-chvatal-gomory/)
+- **Historical Context:** Václav Chvátal (1973) and Ralph Gomory introduced integer-linear cutting-plane rules; Cook, Coullard, and Turán (1987) showed Cutting Planes refutes the Pigeonhole Principle in polynomial size, exponentially separating it from Resolution (Theorem 75).
+- **Formalized Statements:**
+  - `cp_soundness` & `cp_refutation_implies_unsat`: Semantic soundness of nonnegative linear combinations and Chvátal–Gomory division rounding over {0, 1}ⁿ.
+  - `cp_php_poly_refutation`: Explicit linear-size Cutting Planes refutation of PHP_{n}^{n+1} deriving 0 ≥ 1.
+- **Proof Architecture & Axioms:** `[propext, Classical.choice, Quot.sound]`.
+
+### 147. Extended Frege Conservativity & Tseitin Circuit Simulation
+- **Directory:** [`theorems/147-frege-extended-frege-tseitin/`](theorems/147-frege-extended-frege-tseitin/)
+- **Historical Context:** Grigori Tseitin (1968) introduced extension variables abbreviating subformulas, and Cook–Reckhow (1979) formalized Extended Frege (**eF**), which simulates arbitrary Boolean circuits with linear proof overhead.
+- **Formalized Statements:**
+  - `ef_conservativity` & `ef_soundness_over_frege`: Adding fresh Tseitin definitions *z ↔ ψ* is semantically conservative and sound over Frege derivations.
+  - `tseitin_circuit_simulation`: Every *s*-gate Boolean circuit translates into *s* extension definitions uniquely determining every gate wire.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`tseitin_circuit_simulation` uses `[propext]`; conservativity and soundness use `[propext, Quot.sound]`).
+
+### 148. Quantum No-Cloning Theorem & Exact Quantum Teleportation
+- **Directory:** [`theorems/148-no-cloning-quantum-teleportation/`](theorems/148-no-cloning-quantum-teleportation/)
+- **Historical Context:** Wootters–Zurek (1982) and Dieks (1982) proved that unknown quantum states cannot be copied by any unitary evolution; Bennett, Brassard, Crépeau, Jozsa, Peres, and Wootters (1993) showed an EPR pair plus 2 classical bits teleports an arbitrary qubit state exactly.
+- **Formalized Statements:**
+  - `inner2Q_tensor`, `no_cloning_theorem`, & `no_cloning_concrete`: Inner-product preservation forces ⟨ψ|φ⟩² = ⟨ψ|φ⟩, ruling out cloning of non-orthogonal states (instantiated on |0⟩ and |+⟩).
+  - `quantum_teleportation_exact`: Exact algebraic verification of all 4 Bell-measurement outcomes and Pauli corrections (*I, X, Z, ZX*) recovering (α, β).
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
+
+### 149. Bell–CHSH Inequality (≤ 2) & Tsirelson's Quantum Bound (≤ 2√2)
+- **Directory:** [`theorems/149-chsh-bell-tsirelson-bound/`](theorems/149-chsh-bell-tsirelson-bound/)
+- **Historical Context:** Clauser, Horne, Shimony, and Holt (1969) formulated the Bell–CHSH correlation bound ≤ 2 for local hidden-variable theories; Boris Tsirelson (1980) proved the exact quantum ceiling 2√2 via sum-of-squares decomposition.
+- **Formalized Statements:**
+  - `chsh_deterministic_bound` & `chsh_lhv_bound`: Deterministic ±1 bound |S| ≤ 2 and convex local hidden-variable average bound.
+  - `tsirelson_quantum_bound` & `tsirelson_tight_witness`: Exact squared Tsirelson bound S² ≤ 8 (i.e. |S| ≤ 2√2) via Cauchy–Schwarz and tight witness achieving S² = 8.
+- **Proof Architecture & Axioms:** `chsh_deterministic_bound` and `tsirelson_tight_witness` use **zero axioms**; `chsh_lhv_bound` and `tsirelson_quantum_bound` use `[propext, Classical.choice, Quot.sound]`.
+
+### 150. Bernstein–Vazirani Quantum Query Separation (1 vs. n Queries)
+- **Directory:** [`theorems/150-bernstein-vazirani-separation/`](theorems/150-bernstein-vazirani-separation/)
+- **Historical Context:** Ethan Bernstein and Umesh Vazirani (STOC 1993 / SIAM J. Comput. 1997) proved that a quantum computer recovers a hidden bitstring *s* ∈ {0, 1}ⁿ from an inner-product oracle in 1 query via Walsh–Hadamard interference, whereas any classical algorithm requires *n* queries.
+- **Formalized Statements:**
+  - `bv_quantum_one_query`: Exact Walsh–Hadamard interference yields amplitude 2ⁿ on |s⟩ and 0 on every y ≠ s after a single phase-oracle query.
+  - `bv_classical_query_lower_bound`: Any deterministic query tree of depth < *n* produces fewer than 2ⁿ leaves and fails to distinguish all *s* ∈ {0, 1}ⁿ.
+- **Proof Architecture & Axioms:** `bv_quantum_one_query` uses `[propext, Quot.sound]`; `bv_classical_query_lower_bound` uses `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **125/125** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
+All **150/150** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
 
 ### Computability, Logic & Formal Languages
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -1192,6 +1413,9 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] The CYK Algorithm and Parikh's Theorem (`96-cyk-and-parikhs-theorem`)
 - [x] Gödel's Speedup Theorem (`100-godels-speedup-theorem`)
 - [x] Post's Correspondence Problem ($\mathrm{MPCP} \le_m \mathrm{PCP}$ Reduction) (`125-post-correspondence-problem-undecidable`)
+- [x] Kleene's Theorem (DFA ↔ Regular Expressions ↔ ε-NFA) (`126-kleenes-theorem-dfa-regex`)
+- [x] Rabin–Scott Powerset Construction & 2ᵏ State Blowup (`127-rabin-scott-powerset-nfa-dfa`)
+- [x] Craig's Interpolation Theorem (Propositional Logic) (`128-craigs-interpolation-theorem`)
 
 ### Time, Space, Hierarchies & Structural Complexity
 - [x] 2-SAT Implication Graph Characterization (`02-2sat-implication-graph`)
@@ -1222,6 +1446,11 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Chandra–Kozen–Stockmeyer Theorem ($\mathbf{AP} = \mathbf{PSPACE}$, $\mathbf{AL} = \mathbf{P}$) (`104-chandra-kozen-stockmeyer-alternation`)
 - [x] Downey–Fellows Parameterized Complexity: $\mathbf{FPT} \iff$ Kernelization & Buss's Kernel (`105-downey-fellows-fpt-kernelization`)
 - [x] PPAD End-of-the-Line & Sperner's Lemma Core (`122-sperner-lemma-ppad`)
+- [x] Linear Speedup & Tape Compression Theorems (`129-linear-speedup-tape-compression`)
+- [x] Hopcroft–Paul–Valiant Theorem (DTIME(T) ⊆ DSPACE(T / log T) Pebbling Core) (`130-hopcroft-paul-valiant-pebbling`)
+- [x] PLS (Polynomial Local Search) & Local Max-Cut Existence (`131-pls-local-search-complexity`)
+- [x] Papadimitriou's TFNP Hierarchy (PPA, PPAD ⊆ PPA & PPP) (`132-papadimitriou-tfnp-hierarchy`)
+- [x] Approximation Algorithms & Gap-Producing Reductions (`133-approximation-gap-reductions`)
 
 ### Circuit Complexity, Non-Uniformity & Barriers
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
@@ -1246,6 +1475,10 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Nečiporuk's Formula Size Lower Bound (`109-neciporuk-formula-lower-bound`)
 - [x] Andreev's Formula Shrinkage & Universal Function Framework (`110-andreev-formula-shrinkage`)
 - [x] The Baur–Strassen Theorem (Reverse-Mode AD & Partial Derivatives) (`118-baur-strassen-theorem`)
+- [x] Lupanov's Circuit Upper Bound Framework (`134-lupanov-circuit-upper-bound`)
+- [x] Bonami–Beckner Hypercontractivity (2,4)-Inequality (`135-bonami-beckner-hypercontractivity`)
+- [x] Arrow's Impossibility Theorem & Kalai's Fourier Characterization (`136-arrows-impossibility-fourier`)
+- [x] Strassen's Matrix Multiplication Algorithm (7 Recursive Products) (`137-strassen-matrix-multiplication`)
 
 ### Randomness, Derandomization, Expanders & Counting Complexity
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
@@ -1269,6 +1502,12 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] The Leftover Hash Lemma (Universal Hashing & $L_2$ Extraction) (`119-leftover-hash-lemma`)
 - [x] Yao's Next-Bit Test Theorem (`120-yaos-next-bit-test`)
 - [x] Goldreich–Goldwasser–Micali (GGM) PRF Construction (`121-ggm-prf-construction`)
+- [x] Luby–Rackoff 3-Round Feistel PRP Construction (`138-luby-rackoff-feistel-prp`)
+- [x] Shamir's Threshold Secret Sharing (`139-shamir-secret-sharing`)
+- [x] Singleton Bound, Unique Decoding Radius & Reed–Solomon MDS Codes (`140-reed-solomon-singleton-decoding`)
+- [x] Discrete Cheeger Inequality (Spectral Gap ≤ 2h(G)) (`141-discrete-cheeger-inequality`)
+- [x] Misra–Gries Heavy Hitters & Count–Min Streaming Sketch (`143-misra-gries-count-min-streaming`)
+- [x] Lovász Local Lemma & Moser–Tardos Entropy Compression (`144-lovasz-local-lemma-moser-tardos`)
 
 ### Interactive Proofs, Zero-Knowledge & PCPs
 - [x] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test (`19-blr-linearity-testing`)
@@ -1282,6 +1521,7 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Dinur's PCP Gap Amplification Theorem (`58-dinur-pcp-gap-amplification`)
 - [x] Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample (`60-raz-parallel-repetition-core`)
 - [x] Håstad's 3-Bit PCP & Optimal 7/8 Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
+- [x] Babai's Round-Collapse Theorem (MA ⊆ AM) (`142-babai-am-round-collapse`)
 
 ### Communication, Query, Average-Case, Proof & Descriptive Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
@@ -1307,6 +1547,9 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Krajíček–Pudlák–Sgall Feasible Interpolation for Resolution (`115-feasible-interpolation-resolution`)
 - [x] Polynomial Calculus Degree Lower Bound Framework (`116-polynomial-calculus-degree-lower-bound`)
 - [x] The Cook–Reckhow Theorem (Propositional Proof Systems & $\mathbf{NP} = \mathbf{coNP}$) (`117-cook-reckhow-theorem`)
+- [x] Lindsey's Lemma & Inner Product (IP₂) Communication Lower Bound (`145-lindsey-lemma-ip-discrepancy`)
+- [x] Cutting Planes Proof System & Polynomial-Size PHP Refutation (`146-cutting-planes-chvatal-gomory`)
+- [x] Extended Frege Conservativity & Tseitin Circuit Simulation (`147-frege-extended-frege-tseitin`)
 
 ### Quantum Complexity
 - [x] Ambainis's Quantum Adversary Bound (`65-ambainis-quantum-adversary`)
@@ -1316,6 +1559,9 @@ All **125/125** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Deutsch–Jozsa & Simon's Quantum Query Separations (`89-simon-deutsch-jozsa-separations`)
 - [x] Grover's Algorithm: Reflection Dynamics & Zalka Optimality Core (`123-grover-amplitude-recurrence`)
 - [x] Holevo's Capacity Bound Core (Orthogonal State Packing & Unitary Invariance) (`124-holevo-quantum-communication-core`)
+- [x] Quantum No-Cloning Theorem & Exact Quantum Teleportation (`148-no-cloning-quantum-teleportation`)
+- [x] Bell–CHSH Inequality (≤ 2) & Tsirelson's Quantum Bound (≤ 2√2) (`149-chsh-bell-tsirelson-bound`)
+- [x] Bernstein–Vazirani Quantum Query Separation (1 vs. n Queries) (`150-bernstein-vazirani-separation`)
 
 ---
 

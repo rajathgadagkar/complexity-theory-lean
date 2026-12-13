@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\title{Theorem 131: Johnson--Papadimitriou--Yannakakis PLS and Local Search Complexity (1988)}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Polynomial Local Search (\textbf{PLS}) framework of Johnson, Papadimitriou, and Yannakakis (1988). We formally prove the guaranteed existence of local optima in finite cost-bounded neighborhood systems, the soundness of PLS-reductions, and the totality of 1-flip local Max-Cut on finite weighted graphs.
+\end{abstract}
+
+\section{The PLS Framework}
+\begin{definition}[Finite PLS Instance]
+A finite PLS instance on $N+1$ feasible solutions consists of a cost function $c : \{0,\dots,N\} \to \mathbb{N}$ and a neighborhood relation $E \subseteq \{0,\dots,N\}^2$. A solution $s$ is a \emph{local optimum} if $c(s') \le c(s)$ for every $s'$ with $(s, s') \in E$.
+\end{definition}
+
+\begin{theorem}[PLS Totality]
+Every finite nonempty PLS instance admits at least one local optimum.
+\end{theorem}
+\begin{proof}
+Since the solution space is finite, the cost function attains a finite upper bound $M = \max_s c(s)$. Proceeding by strong induction on the potential $k = M - c(s)$, either $s$ is already locally optimal or there exists a neighbor $s'$ with $c(s) < c(s') \le M$, which strictly reduces $M - c(s') < k$.
+\end{proof}
+
+\section{PLS-Reductions and Local Max-Cut}
+\begin{theorem}[PLS-Reduction Soundness]
+If a mapping $g$ between two PLS instances sends every local optimum of the target instance to a local optimum of the source instance, then PLS totality transfers cleanly across reductions without additional axioms.
+\end{theorem}
+
+\begin{theorem}[Weighted Local Max-Cut Totality]
+For every finite weighted graph on $n$ vertices, there exists a cut $S \subseteq [n]$ such that flipping any single vertex does not strictly increase the total weight of edges crossing the cut.
+\end{theorem}
+
+\section{Lean 4 Verification}
+The formalization in \texttt{Theorem.lean} compiles cleanly under \texttt{leanprover/lean4:v4.36.0} with zero external dependencies, zero \texttt{sorry}, and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with \texttt{pls\_reduction\_sound} depending on no axioms at all.
+
+\end{document}

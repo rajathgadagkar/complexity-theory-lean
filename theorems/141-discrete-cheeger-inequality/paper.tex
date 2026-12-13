@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Theorem 141: Discrete Cheeger's Inequality ($\lambda_2 / 2 \le h(G)$)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of the spectral-to-expansion direction of the Discrete Cheeger Inequality (Dodziuk~1984; Alon--Milman~1985). Using an integer-valued centered cut indicator vector, we prove exact identities for its orthogonality, $\ell_2$ norm, and Laplacian quadratic form, deriving $\lambda_2 / 2 \le h(G)$ without floating-point or real-number libraries.
+\end{abstract}
+
+\section{Formal Model and Main Results}
+
+Let $G = (\mathrm{Fin}\, n, A)$ be a finite simple undirected graph with symmetric, irreflexive adjacency predicate $A : \mathrm{Fin}\, n \to \mathrm{Fin}\, n \to \mathrm{Bool}$. For any subset $S : \mathrm{Fin}\, n \to \mathrm{Bool}$, let $|S| = \sum_v \mathbf{1}_S(v)$ and define the centered indicator vector
+\[
+f_S(v) = \begin{cases} n - |S| & \text{if } S(v) = \mathrm{true}, \\ -|S| & \text{if } S(v) = \mathrm{false}. \end{cases}
+\]
+
+\begin{lemma}[Centered Indicator Identities]
+For every graph $G$ on $n$ vertices and every cut $S : \mathrm{Fin}\, n \to \mathrm{Bool}$:
+\begin{enumerate}
+  \item $\sum_{v} f_S(v) = 0$ (\texttt{centered\_indicator\_orthog}).
+  \item $\sum_{v} f_S(v)^2 = n |S| (n - |S|)$ (\texttt{centered\_indicator\_norm\_sq}).
+  \item $\sum_{u,v} A_{u,v} (f_S(u) - f_S(v))^2 = n^2 \cdot \mathrm{cutEdgesOrdered}(G, S)$ (\texttt{centered\_indicator\_laplacian}).
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Discrete Cheeger Inequality, Easy Direction]
+Suppose $G$ is a $d$-regular graph ($d \ge 0$) whose second normalized Laplacian eigenvalue $\lambda_2 = \lambda_{\mathrm{num}} / \lambda_{\mathrm{den}}$ ($\lambda_{\mathrm{num}} \ge 0$, $\lambda_{\mathrm{den}} > 0$) satisfies
+\[
+\lambda_{\mathrm{num}} \cdot \Bigl(2d \sum_v f(v)^2\Bigr) \le \lambda_{\mathrm{den}} \sum_{u,v} A_{u,v} (f(u) - f(v))^2
+\]
+for every orthogonal integer vector $f : \mathrm{Fin}\, n \to \mathbb{Z}$. Then for every cut $S$ with $0 < |S|$ and $2|S| \le n$, letting $\mathrm{cutEdgesOrdered}(G, S) = 2 e(S, \bar{S})$,
+\[
+\lambda_{\mathrm{num}} \cdot d |S| \le 2 \lambda_{\mathrm{den}} \cdot e(S, \bar{S}),
+\qquad\text{i.e.,}\qquad \frac{\lambda_2}{2} \le h(S).
+\]
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and zero custom axioms. All three algebraic identities use only \texttt{[propext, Quot.sound]}; the final cancellation step in \texttt{cheeger\_easy\_direction} uses \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 150: Bernstein--Vazirani Algorithm --- 1 Quantum Query vs.\ $n$ Classical Queries\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Bernstein--Vazirani oracle separation (1993): a single quantum phase-oracle query recovers an arbitrary hidden string $s \in \{0, 1\}^n$ with certainty, whereas every deterministic classical query algorithm requires at least $n$ queries.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[1-Query Quantum Recovery (\texttt{bv\_quantum\_one\_query})]
+For every $n \in \mathbb{N}$ and $s, y \in \{0, 1\}^n$, the integer-scaled final amplitude of $H^{\otimes n} O_s H^{\otimes n} |0^n\rangle$ at computational basis state $|y\rangle$ is
+\[
+\sum_{x \in \{0, 1\}^n} (-1)^{\langle s, x \rangle} (-1)^{\langle x, y \rangle} = \begin{cases} 2^n & \text{if } s = y, \\ 0 & \text{if } s \ne y. \end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}[Classical $n$-Query Lower Bound (\texttt{bv\_classical\_query\_lower\_bound})]
+For every deterministic classical query decision tree $T$ of depth $q < n$ querying $f_s(x) = \langle s, x \rangle \bmod 2$, there exists a hidden string $s \in \{0, 1\}^n$ such that $T.\mathrm{run}(s) \ne s$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. \texttt{bv\_quantum\_one\_query} is 100\% constructive (\texttt{[propext, Quot.sound]}).
+
+\end{document}

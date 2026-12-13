@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 144: Lov\'asz Local Lemma \& Moser--Tardos Entropy Compression\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of both the sharp symmetric Lov\'asz Local Lemma (Erd\H{o}s--Lov\'asz 1975) with threshold $p \le d^d / (d + 1)^{d + 1}$ and the Moser--Tardos entropy-compression termination principle (2009/2010), proved purely in cleared-denominator natural-number arithmetic.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Sharp Symmetric Lov\'asz Local Lemma (\texttt{symmetric\_lll\_existence})]
+Let $A : \mathrm{Fin}\, m \to \mathrm{Fin}\, \Omega \to \mathrm{Bool}$ ($\Omega > 0$) be bad events with dependency predicate $\mathrm{dep}$ of maximum degree $d \ge 1$ such that every $A_i$ is mutually independent of every subset $T$ of its non-neighbors, and
+\[
+(d + 1)^{d + 1} \cdot |A_i| \le d^d \cdot \Omega \qquad \text{for all } i \in \mathrm{Fin}\, m.
+\]
+Then there exists $\omega \in \mathrm{Fin}\, \Omega$ such that $A_i(\omega) = \mathrm{false}$ for all $i \in \mathrm{Fin}\, m$.
+\end{theorem}
+
+\begin{theorem}[Moser--Tardos Entropy Compression (\texttt{moser\_tardos\_entropy\_compression})]
+Let $C < R$. If every non-terminating resampling execution on a random tape $r \in \mathrm{Fin}\, R$ injects into a compressed transcript space $\mathrm{Fin}\, C$, then there exists at least one random tape $r \in \mathrm{Fin}\, R$ on which the resampling algorithm terminates.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}

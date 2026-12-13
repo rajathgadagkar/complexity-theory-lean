@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Kleene's Theorem ($\mathrm{DFA} \leftrightarrow$ Regular Expressions):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of Kleene's (1956) characterization of regular languages, proving both state-elimination $\mathrm{DFA} \to \mathrm{Regex}$ and Thompson's $\mathrm{Regex} \to \varepsilon\text{-}\mathrm{NFA}$ construction completely constructively.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Kleene 1956]
+For every finite DFA $M$ over $\mathrm{Fin}\ n$ and finite alphabet $\Sigma$, there exists a regular expression $r$ such that $r.\mathrm{Matches}(w) \iff M.\mathrm{Accepts}(w)$ for all $w \in \Sigma^*$. Conversely, every regular expression $r$ is recognized by a finite $\varepsilon$-NFA.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/126-kleenes-theorem-dfa-regex/Theorem.lean} (exit code 0, zero warnings, constructive axioms \texttt{[propext, Quot.sound]}).
+
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Hopcroft--Paul--Valiant Pebbling Core ($\mathbf{DTIME}(t) \subseteq \mathbf{DSPACE}(t/\log t)$):\\A Zero-Dependency Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean 4 formalization (\texttt{leanprover/lean4:v4.36.0}) of the combinatorial DAG segment-averaging and black-pebbling space--time tradeoff underlying Hopcroft, Paul, and Valiant's (1977) theorem $\mathbf{DTIME}(t) \subseteq \mathbf{DSPACE}(t / \log t)$.
+\end{abstract}
+
+\section{Main Theorems}
+\begin{theorem}[Hopcroft--Paul--Valiant 1977 Core]
+In any bounded-indegree computation DAG partitioned into $k$ segments, averaging guarantees a light segment with at most $\lfloor E / k \rfloor$ incoming external edges. Combined with $N = \lceil T/\Delta \rceil$ blocks of size $\Delta$ and a $P$-pebble strategy satisfying $P \cdot L \le c N$, total simulation space $S = P \cdot \Delta$ satisfies $S \cdot L \le c(T + \Delta)$.
+\end{theorem}
+
+\section{Verification}
+Checked with \texttt{lean theorems/130-hopcroft-paul-valiant-pebbling/Theorem.lean} (exit code 0, zero warnings, standard axioms \texttt{[propext, Quot.sound]} / \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\end{document}
