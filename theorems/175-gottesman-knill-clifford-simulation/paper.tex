@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 175: Gottesman--Knill Theorem (Clifford Simulation in Symplectic $\mathrm{GF}(2)^{2n}$)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the symplectic stabilizer-tableau core of the Gottesman--Knill (1998) theorem: every Clifford gate ($H, S, \mathrm{CNOT}$) and arbitrary-length Clifford circuit acts as an invertible $\mathrm{GF}(2)$-linear transformation on $\mathrm{GF}(2)^{2n}$ that preserves the binary symplectic Pauli commutation form and keeps commuting $n$-generator stabilizer tableaux invariant.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Clifford Symplectic Preservation (\texttt{cliffordH\_preserves\_symp}, \texttt{cliffordS\_preserves\_symp}, \texttt{cliffordCNOT\_preserves\_symp}, \texttt{clifford\_circuit\_preserves\_symp})]
+Every Clifford gate ($H, S, \mathrm{CNOT}$) and every arbitrary-length Clifford circuit preserves the binary symplectic inner product on $\mathrm{GF}(2)^{2n}$.
+\end{theorem}
+
+\begin{theorem}[Linearity, Invertibility \& Stabilizer Invariant (\texttt{clifford\_circuit\_linear}, \texttt{clifford\_circuit\_invertible}, \texttt{stabilizer\_tableau\_invariant})]
+Every Clifford circuit is a $\mathrm{GF}(2)$-linear homomorphism on Pauli vectors, is inverted by its reversed gate list, and maps every commuting $n$-generator stabilizer tableau to a commuting stabilizer tableau.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

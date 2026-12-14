@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 165: Johnson--Lindenstrauss Rademacher Moment Core \& Concentration\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Achlioptas--Johnson--Lindenstrauss Rademacher random projection moment core: exact second moment $\mathbb{E}[Y^2] = \|x\|_2^2$, exact fourth moment $\mathbb{E}[Y^4] = 3\|x\|_2^4 - 2\|x\|_4^4$, exact variance bound $\mathrm{Var}(Y^2) \le 2\|x\|_2^4$, and cleared-integer Chebyshev norm-preservation concentration.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Exact Second \& Fourth Moments (\texttt{rademacher\_second\_moment}, \texttt{rademacher\_fourth\_moment})]
+For $Y(r, x) = \sum_{i=1}^d r_i x_i$ with $r \in \{-1, +1\}^d$,
+$\sum_r Y(r, x)^2 = 2^d \|x\|_2^2$ and $\sum_r Y(r, x)^4 = 2^d (3 \|x\|_2^4 - 2 \|x\|_4^4)$.
+\end{theorem}
+
+\begin{theorem}[Variance \& Chebyshev Norm Preservation (\texttt{rademacher\_variance\_bound}, \texttt{jl\_chebyshev\_norm\_preservation})]
+$\sum_r (Y(r,x)^2 - \|x\|_2^2)^2 \le 2 \cdot 2^d \|x\|_2^4$, and for any threshold $t \in \mathbb{Z}$, the count of Rademacher vectors with $(Y(r,x)^2 - \|x\|_2^2)^2 \ge t^2$ satisfies $\mathrm{badCount} \cdot t^2 \le 2 \cdot 2^d \|x\|_2^4$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. All four theorems are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

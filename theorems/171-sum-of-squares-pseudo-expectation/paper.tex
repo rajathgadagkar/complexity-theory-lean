@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 171: Sum-of-Squares (Positivstellensatz) Soundness \& Pseudo-Expectation Duality Barrier\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Grigoriev--Lasserre--Parrilo Sum-of-Squares (SoS / Positivstellensatz) proof system over $\{-1, +1\}^n$: refutation soundness, the degree-$d$ pseudo-expectation duality barrier, and the Grigoriev-style parity SoS degree lower bound.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[SoS Soundness \& Pseudo-Expectation Barrier (\texttt{sos\_soundness}, \texttt{sos\_pseudo\_expectation\_barrier})]
+Any Sum-of-Squares certificate $\sum_k s_k^2 + \sum_j p_j f_j = -1$ rules out all Boolean solutions; conversely, any degree-$d$ pseudo-expectation $\tilde{\mathbb{E}}$ with $\tilde{\mathbb{E}}[1] > 0$, $\tilde{\mathbb{E}}[s^2] \ge 0$, and $\tilde{\mathbb{E}}[p_j f_j] = 0$ rules out all degree-$d$ SoS refutations.
+\end{theorem}
+
+\begin{theorem}[Parity SoS Degree Lower Bound (\texttt{parity\_sos\_degree\_lower\_bound})]
+No Sum-of-Squares refutation of the parity contradiction on $\{-1, +1\}^n$ exists of degree strictly less than $n$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

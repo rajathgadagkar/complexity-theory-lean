@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 167: $k$-Wise Independent Moment \& Tail Bounds (Pairwise \& 4-Wise)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Bellare--Rompel / Schmidt--Siegel--Srinivasan $k$-wise independent tail-bound framework over finite probability spaces: general even-moment Markov inequality, exact pairwise variance additivity and Chebyshev tail bound, and the exact 4-wise independent fourth-moment bound $\mathbb{E}[(\sum X_i)^4] \le 3n^2$ with quartic tail concentration.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Pairwise Chebyshev Tail (\texttt{pairwise\_variance\_additive}, \texttt{pairwise\_chebyshev\_tail})]
+For pairwise independent zero-mean Rademacher variables $X_1, \dots, X_n$ over a finite space of size $M$, $\sum_\omega (\sum_i X_i(\omega))^2 = Mn$ and $|\{\omega : |S(\omega)| \ge |t|\}| \cdot t^2 \le Mn$.
+\end{theorem}
+
+\begin{theorem}[4-Wise Quartic Tail (\texttt{fourwise\_fourth\_moment\_bound}, \texttt{fourwise\_quartic\_tail})]
+For 4-wise independent zero-mean Rademacher variables $X_1, \dots, X_n$, $\sum_\omega S(\omega)^4 \le 3 M n^2$ and $|\{\omega : |S(\omega)| \ge |t|\}| \cdot t^4 \le 3 M n^2$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

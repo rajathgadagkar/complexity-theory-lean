@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 161: Gate-Elimination Circuit Lower Bounds (Schnorr $2n - 2$)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the gate-elimination method for fan-in-2 Boolean circuits, proving the $n - 1$ lower bound for functions depending on all $n$ variables, the general $k$-gate elimination induction principle, and Schnorr's (1974) $2n - 2$ circuit-size lower bound for the parity-conjunction family.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Essential-Variable Bound (\texttt{circuit\_size\_ge\_sub\_one})]
+Every fan-in-2 Boolean circuit computing a function that depends on all $n \ge 1$ input variables contains at least $n - 1$ gates.
+\end{theorem}
+
+\begin{theorem}[Gate-Elimination Induction \& Schnorr Bound (\texttt{gate\_elimination\_induction}, \texttt{schnorr\_2n\_minus\_2\_lower\_bound})]
+Any family closed under $k$-gate-eliminating single-variable restrictions from $n$ to $n - 1$ down to base $n_0$ requires circuit size at least $k(n - n_0)$; in particular, $k = 2, n_0 = 1$ yields the $2n - 2$ lower bound.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 163: Hamming Sphere-Packing \& Gilbert--Varshamov Coding Bounds\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the two fundamental volume bounds of coding theory over $\{0, 1\}^n$: the Hamming sphere-packing upper bound $M \cdot V(n, t) \le 2^n$ (1950) and the Gilbert--Varshamov greedy existence lower bound $M \cdot V(n, d - 1) \ge 2^n$ (1952/1957).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Hamming Sphere-Packing Bound (\texttt{hamming\_sphere\_packing\_bound})]
+Every binary code $C \subseteq \{0, 1\}^n$ of size $M$ and minimum Hamming distance $\ge 2t + 1$ satisfies $M \cdot \sum_{j=0}^t \binom{n}{j} \le 2^n$.
+\end{theorem}
+
+\begin{theorem}[Gilbert--Varshamov Bound (\texttt{gilbert\_varshamov\_bound})]
+Whenever $(M - 1) \cdot \sum_{j=0}^{d-1} \binom{n}{j} < 2^n$ (with $d \ge 1$), there exists a binary code of length $n$, size $M$, and minimum Hamming distance at least $d$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

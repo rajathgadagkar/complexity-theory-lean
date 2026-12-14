@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 160: Minsky--Papert Perceptrons Theorem (Parity PTF Degree $\ge n$)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Minsky--Papert (1969) Perceptrons Theorem: 2-bit XOR is not linearly separable, and every polynomial threshold function (PTF) computing $n$-bit parity requires degree at least $n$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[XOR Non-Separability (\texttt{xor2\_not\_ltf})]
+No linear threshold function over $\{-1, +1\}^2$ computes 2-bit $\mathrm{XOR}$.
+\end{theorem}
+
+\begin{theorem}[Minsky--Papert Degree Lower Bound (\texttt{parity\_ptf\_degree\_lower\_bound})]
+Every multilinear polynomial threshold function $p : \{-1, +1\}^n \to \mathbb{Z}$ with $p(x)\cdot \prod_{i=1}^n x_i > 0$ for all $x \in \{-1,+1\}^n$ must contain the full degree-$n$ monomial $\prod_{i=1}^n x_i$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. All theorems are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

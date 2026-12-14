@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 173: Superdense Coding \& Bell-Basis Orthonormality\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Bennett--Wiesner (1992) Superdense Coding protocol using exact $\sqrt{2}$-scaled integer amplitudes: exact orthonormality of the four Bell states, bijection between Alice's single-qubit Pauli encodings and the Bell basis, deterministic recovery of both classical bits by Bob's $(H \otimes I)\cdot\mathrm{CNOT}$ decoder, and exact unitarity of the decoding map.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Bell-Basis Orthonormality \& Superdense Coding (\texttt{bell\_basis\_orthonormal}, \texttt{alice\_pauli\_produces\_bell}, \texttt{superdense\_coding\_exact})]
+The four Bell states are mutually orthogonal of squared norm $2$, Alice's single-qubit Pauli encoding maps $(b_1, b_2) \in \{0,1\}^2$ bijectively onto the Bell basis, and Bob's decoder $(\sqrt{2} H \otimes I) \cdot \mathrm{CNOT}$ recovers $2 \cdot |b_1 b_2\rangle$ deterministically for all four messages.
+\end{theorem}
+
+\begin{theorem}[Unitarity of Decoding (\texttt{bobDecode\_scales\_inner})]
+For all 2-qubit states $u, v$, $\langle \mathrm{bobDecode}(u), \mathrm{bobDecode}(v) \rangle = 2 \langle u, v \rangle$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. All four theorems are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

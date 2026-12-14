@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 172: Ehrenfeucht--Fra\"{\i}ss\'e Games, Hanf Locality \& Graph Connectivity $\notin \mathrm{FO}$\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Ehrenfeucht--Fra\"{\i}ss\'e theorem for first-order logic over graphs and a Hanf-local Duplicator winning strategy between $C_{2m}$ and $C_m \sqcup C_m$, proving Fagin's classic descriptive complexity theorem that graph connectivity is not definable in First-Order Logic ($\mathrm{CONN} \notin \mathrm{FO}$).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Ehrenfeucht--Fra\"{\i}ss\'e Theorem (\texttt{ef\_game\_preserves\_fo})]
+If Duplicator wins the $r$-round EF game on $(G_1, \rho_1)$ and $(G_2, \rho_2)$, then $(G_1, \rho_1)$ and $(G_2, \rho_2)$ satisfy the exact same first-order formulas of quantifier rank at most $r$.
+\end{theorem}
+
+\begin{theorem}[Graph Connectivity $\notin \mathrm{FO}$ (\texttt{cycle\_ef\_duplicator\_wins}, \texttt{conn\_not\_fo\_definable})]
+For every first-order sentence $\varphi$ over graphs, there exists $m \ge 3$ such that $C_{2m}$ is connected, $C_m \sqcup C_m$ is disconnected, and $C_{2m} \models \varphi \iff C_m \sqcup C_m \models \varphi$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

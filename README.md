@@ -156,6 +156,31 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 148 | **Quantum No-Cloning Theorem & Exact Quantum Teleportation** (Wootters–Zurek 1982, Bennett et al. 1993) | [`Theorem.lean`](theorems/148-no-cloning-quantum-teleportation/Theorem.lean) | [`proof.md`](theorems/148-no-cloning-quantum-teleportation/proof.md) | [`audit.md`](theorems/148-no-cloning-quantum-teleportation/audit.md) | [`paper.tex`](theorems/148-no-cloning-quantum-teleportation/paper.tex) · [`paper.pdf`](theorems/148-no-cloning-quantum-teleportation/paper.pdf) |
 | 149 | **Bell–CHSH Inequality (≤ 2) & Tsirelson's Quantum Bound (≤ 2√2)** (CHSH 1969, Tsirelson 1980) | [`Theorem.lean`](theorems/149-chsh-bell-tsirelson-bound/Theorem.lean) | [`proof.md`](theorems/149-chsh-bell-tsirelson-bound/proof.md) | [`audit.md`](theorems/149-chsh-bell-tsirelson-bound/audit.md) | [`paper.tex`](theorems/149-chsh-bell-tsirelson-bound/paper.tex) · [`paper.pdf`](theorems/149-chsh-bell-tsirelson-bound/paper.pdf) |
 | 150 | **Bernstein–Vazirani Quantum Query Separation (1 vs. n Queries)** (Bernstein–Vazirani 1993/1997) | [`Theorem.lean`](theorems/150-bernstein-vazirani-separation/Theorem.lean) | [`proof.md`](theorems/150-bernstein-vazirani-separation/proof.md) | [`audit.md`](theorems/150-bernstein-vazirani-separation/audit.md) | [`paper.tex`](theorems/150-bernstein-vazirani-separation/paper.tex) · [`paper.pdf`](theorems/150-bernstein-vazirani-separation/paper.pdf) |
+| 151 | **Löb's Theorem & Gödel's Second Incompleteness Theorem** (Gödel 1931, Hilbert–Bernays 1939, Löb 1955) | [`Theorem.lean`](theorems/151-lob-godel-second-incompleteness/Theorem.lean) | [`proof.md`](theorems/151-lob-godel-second-incompleteness/proof.md) | [`audit.md`](theorems/151-lob-godel-second-incompleteness/audit.md) | [`paper.tex`](theorems/151-lob-godel-second-incompleteness/paper.tex) · [`paper.pdf`](theorems/151-lob-godel-second-incompleteness/paper.pdf) |
+| 152 | **Ackermann Function & Primitive Recursive Separation** (Ackermann 1928, Péter 1935) | [`Theorem.lean`](theorems/152-ackermann-primitive-recursive-separation/Theorem.lean) | [`proof.md`](theorems/152-ackermann-primitive-recursive-separation/proof.md) | [`audit.md`](theorems/152-ackermann-primitive-recursive-separation/audit.md) | [`paper.tex`](theorems/152-ackermann-primitive-recursive-separation/paper.tex) · [`paper.pdf`](theorems/152-ackermann-primitive-recursive-separation/paper.pdf) |
+| 153 | **Propositional Compactness & König's Lemma Core** (König 1927, Gödel 1930, Malcev 1936) | [`Theorem.lean`](theorems/153-propositional-compactness-konig/Theorem.lean) | [`proof.md`](theorems/153-propositional-compactness-konig/proof.md) | [`audit.md`](theorems/153-propositional-compactness-konig/audit.md) | [`paper.tex`](theorems/153-propositional-compactness-konig/paper.tex) · [`paper.pdf`](theorems/153-propositional-compactness-konig/paper.pdf) |
+| 154 | **Translational Lemma & Hierarchy Collapse** (Ruby–Fischer 1965, Book 1972) | [`Theorem.lean`](theorems/154-translational-lemma-hierarchy-collapse/Theorem.lean) | [`proof.md`](theorems/154-translational-lemma-hierarchy-collapse/proof.md) | [`audit.md`](theorems/154-translational-lemma-hierarchy-collapse/audit.md) | [`paper.tex`](theorems/154-translational-lemma-hierarchy-collapse/paper.tex) · [`paper.pdf`](theorems/154-translational-lemma-hierarchy-collapse/paper.pdf) |
+| 155 | **Book's Tally Language Theorem** (Book 1974) | [`Theorem.lean`](theorems/155-books-tally-language-theorem/Theorem.lean) | [`proof.md`](theorems/155-books-tally-language-theorem/proof.md) | [`audit.md`](theorems/155-books-tally-language-theorem/audit.md) | [`paper.tex`](theorems/155-books-tally-language-theorem/paper.tex) · [`paper.pdf`](theorems/155-books-tally-language-theorem/paper.pdf) |
+| 156 | **Karp's 3-SAT → Subset-Sum → Partition Reductions** (Karp 1972) | [`Theorem.lean`](theorems/156-karp-subset-sum-partition/Theorem.lean) | [`proof.md`](theorems/156-karp-subset-sum-partition/proof.md) | [`audit.md`](theorems/156-karp-subset-sum-partition/audit.md) | [`paper.tex`](theorems/156-karp-subset-sum-partition/paper.tex) · [`paper.pdf`](theorems/156-karp-subset-sum-partition/paper.pdf) |
+| 157 | **Comparison Sorting Lower Bound & Adversary Bound** (Ford–Johnson 1959, Knuth 1973) | [`Theorem.lean`](theorems/157-comparison-sorting-lower-bound/Theorem.lean) | [`proof.md`](theorems/157-comparison-sorting-lower-bound/proof.md) | [`audit.md`](theorems/157-comparison-sorting-lower-bound/audit.md) | [`paper.tex`](theorems/157-comparison-sorting-lower-bound/paper.tex) · [`paper.pdf`](theorems/157-comparison-sorting-lower-bound/paper.pdf) |
+| 158 | **Fine-Grained APSP ↔ Min-Plus Product ↔ Negative Triangle Equivalence** (Williams–Williams 2010/2018) | [`Theorem.lean`](theorems/158-apsp-negative-triangle-equivalence/Theorem.lean) | [`proof.md`](theorems/158-apsp-negative-triangle-equivalence/proof.md) | [`audit.md`](theorems/158-apsp-negative-triangle-equivalence/audit.md) | [`paper.tex`](theorems/158-apsp-negative-triangle-equivalence/paper.tex) · [`paper.pdf`](theorems/158-apsp-negative-triangle-equivalence/paper.pdf) |
+| 159 | **Post's Functional Completeness Theorem & Maximal Clones** (Post 1921/1941) | [`Theorem.lean`](theorems/159-posts-functional-completeness/Theorem.lean) | [`proof.md`](theorems/159-posts-functional-completeness/proof.md) | [`audit.md`](theorems/159-posts-functional-completeness/audit.md) | [`paper.tex`](theorems/159-posts-functional-completeness/paper.tex) · [`paper.pdf`](theorems/159-posts-functional-completeness/paper.pdf) |
+| 160 | **Minsky–Papert Perceptrons Theorem (Parity PTF Degree ≥ n)** (Minsky–Papert 1969) | [`Theorem.lean`](theorems/160-minsky-papert-perceptrons/Theorem.lean) | [`proof.md`](theorems/160-minsky-papert-perceptrons/proof.md) | [`audit.md`](theorems/160-minsky-papert-perceptrons/audit.md) | [`paper.tex`](theorems/160-minsky-papert-perceptrons/paper.tex) · [`paper.pdf`](theorems/160-minsky-papert-perceptrons/paper.pdf) |
+| 161 | **Gate-Elimination Circuit Lower Bounds (Schnorr 2n − 2)** (Schnorr 1974, Paul 1977) | [`Theorem.lean`](theorems/161-gate-elimination-circuit-lower-bound/Theorem.lean) | [`proof.md`](theorems/161-gate-elimination-circuit-lower-bound/proof.md) | [`audit.md`](theorems/161-gate-elimination-circuit-lower-bound/audit.md) | [`paper.tex`](theorems/161-gate-elimination-circuit-lower-bound/paper.tex) · [`paper.pdf`](theorems/161-gate-elimination-circuit-lower-bound/paper.pdf) |
+| 162 | **Ben-Or–Cleve Algebraic Formulas via 3×3 Iterated Matrix Products** (Ben-Or–Cleve 1992) | [`Theorem.lean`](theorems/162-ben-or-cleve-algebraic-formulas/Theorem.lean) | [`proof.md`](theorems/162-ben-or-cleve-algebraic-formulas/proof.md) | [`audit.md`](theorems/162-ben-or-cleve-algebraic-formulas/audit.md) | [`paper.tex`](theorems/162-ben-or-cleve-algebraic-formulas/paper.tex) · [`paper.pdf`](theorems/162-ben-or-cleve-algebraic-formulas/paper.pdf) |
+| 163 | **Hamming Sphere-Packing & Gilbert–Varshamov Coding Bounds** (Hamming 1950, Gilbert 1952, Varshamov 1957) | [`Theorem.lean`](theorems/163-hamming-gilbert-varshamov-bounds/Theorem.lean) | [`proof.md`](theorems/163-hamming-gilbert-varshamov-bounds/proof.md) | [`audit.md`](theorems/163-hamming-gilbert-varshamov-bounds/audit.md) | [`paper.tex`](theorems/163-hamming-gilbert-varshamov-bounds/paper.tex) · [`paper.pdf`](theorems/163-hamming-gilbert-varshamov-bounds/paper.pdf) |
+| 164 | **Plotkin Bound & Walsh–Hadamard Code Tightness** (Plotkin 1960) | [`Theorem.lean`](theorems/164-plotkin-bound-hadamard-codes/Theorem.lean) | [`proof.md`](theorems/164-plotkin-bound-hadamard-codes/proof.md) | [`audit.md`](theorems/164-plotkin-bound-hadamard-codes/audit.md) | [`paper.tex`](theorems/164-plotkin-bound-hadamard-codes/paper.tex) · [`paper.pdf`](theorems/164-plotkin-bound-hadamard-codes/paper.pdf) |
+| 165 | **Johnson–Lindenstrauss Rademacher Moment Core & Concentration** (Johnson–Lindenstrauss 1984, Achlioptas 2003) | [`Theorem.lean`](theorems/165-johnson-lindenstrauss-moment-core/Theorem.lean) | [`proof.md`](theorems/165-johnson-lindenstrauss-moment-core/proof.md) | [`audit.md`](theorems/165-johnson-lindenstrauss-moment-core/audit.md) | [`paper.tex`](theorems/165-johnson-lindenstrauss-moment-core/paper.tex) · [`paper.pdf`](theorems/165-johnson-lindenstrauss-moment-core/paper.pdf) |
+| 166 | **Blum–Micali PRG Length Extension via Hybrid Argument** (Blum–Micali 1984) | [`Theorem.lean`](theorems/166-blum-micali-prg-extension/Theorem.lean) | [`proof.md`](theorems/166-blum-micali-prg-extension/proof.md) | [`audit.md`](theorems/166-blum-micali-prg-extension/audit.md) | [`paper.tex`](theorems/166-blum-micali-prg-extension/paper.tex) · [`paper.pdf`](theorems/166-blum-micali-prg-extension/paper.pdf) |
+| 167 | **k-Wise Independent Moment & Tail Bounds (Pairwise & 4-Wise)** (Bellare–Rompel 1994, Schmidt–Siegel–Srinivasan 1995) | [`Theorem.lean`](theorems/167-kwise-independent-tail-bounds/Theorem.lean) | [`proof.md`](theorems/167-kwise-independent-tail-bounds/proof.md) | [`audit.md`](theorems/167-kwise-independent-tail-bounds/audit.md) | [`paper.tex`](theorems/167-kwise-independent-tail-bounds/paper.tex) · [`paper.pdf`](theorems/167-kwise-independent-tail-bounds/paper.pdf) |
+| 168 | **Schnorr Sigma Protocol (Completeness, Special Soundness & Perfect HVZK)** (Schnorr 1989/1991) | [`Theorem.lean`](theorems/168-schnorr-sigma-protocol-hvzk/Theorem.lean) | [`proof.md`](theorems/168-schnorr-sigma-protocol-hvzk/proof.md) | [`audit.md`](theorems/168-schnorr-sigma-protocol-hvzk/audit.md) | [`paper.tex`](theorems/168-schnorr-sigma-protocol-hvzk/paper.tex) · [`paper.pdf`](theorems/168-schnorr-sigma-protocol-hvzk/paper.pdf) |
+| 169 | **Pointcheval–Stern / Bellare–Neven Forking & Heavy-Row Splitting Lemma** (Pointcheval–Stern 1996/2000, Bellare–Neven 2006) | [`Theorem.lean`](theorems/169-forking-heavy-row-splitting-lemma/Theorem.lean) | [`proof.md`](theorems/169-forking-heavy-row-splitting-lemma/proof.md) | [`audit.md`](theorems/169-forking-heavy-row-splitting-lemma/audit.md) | [`paper.tex`](theorems/169-forking-heavy-row-splitting-lemma/paper.tex) · [`paper.pdf`](theorems/169-forking-heavy-row-splitting-lemma/paper.pdf) |
+| 170 | **Nullstellensatz Proof System (Soundness & Parity Degree Lower Bound)** (Beame–Impagliazzo–Krajíček–Pitassi–Pudlák 1994/1996) | [`Theorem.lean`](theorems/170-nullstellensatz-proof-system/Theorem.lean) | [`proof.md`](theorems/170-nullstellensatz-proof-system/proof.md) | [`audit.md`](theorems/170-nullstellensatz-proof-system/audit.md) | [`paper.tex`](theorems/170-nullstellensatz-proof-system/paper.tex) · [`paper.pdf`](theorems/170-nullstellensatz-proof-system/paper.pdf) |
+| 171 | **Sum-of-Squares (Positivstellensatz) Soundness & Pseudo-Expectation Duality Barrier** (Shor 1987, Grigoriev 2001, Lasserre 2001, Parrilo 2000) | [`Theorem.lean`](theorems/171-sum-of-squares-pseudo-expectation/Theorem.lean) | [`proof.md`](theorems/171-sum-of-squares-pseudo-expectation/proof.md) | [`audit.md`](theorems/171-sum-of-squares-pseudo-expectation/audit.md) | [`paper.tex`](theorems/171-sum-of-squares-pseudo-expectation/paper.tex) · [`paper.pdf`](theorems/171-sum-of-squares-pseudo-expectation/paper.pdf) |
+| 172 | **Ehrenfeucht–Fraïssé Games, Hanf Locality & Graph Connectivity ∉ FO** (Hanf 1965, Fagin 1975) | [`Theorem.lean`](theorems/172-hanf-locality-connectivity-not-fo/Theorem.lean) | [`proof.md`](theorems/172-hanf-locality-connectivity-not-fo/proof.md) | [`audit.md`](theorems/172-hanf-locality-connectivity-not-fo/audit.md) | [`paper.tex`](theorems/172-hanf-locality-connectivity-not-fo/paper.tex) · [`paper.pdf`](theorems/172-hanf-locality-connectivity-not-fo/paper.pdf) |
+| 173 | **Superdense Coding & Bell-Basis Orthonormality** (Bennett–Wiesner 1992) | [`Theorem.lean`](theorems/173-superdense-coding-bell-basis/Theorem.lean) | [`proof.md`](theorems/173-superdense-coding-bell-basis/proof.md) | [`audit.md`](theorems/173-superdense-coding-bell-basis/audit.md) | [`paper.tex`](theorems/173-superdense-coding-bell-basis/paper.tex) · [`paper.pdf`](theorems/173-superdense-coding-bell-basis/paper.pdf) |
+| 174 | **Shor's Order-Finding-to-Factoring Reduction & QFT Interference Core** (Shor 1994/1997) | [`Theorem.lean`](theorems/174-shor-order-finding-factoring-core/Theorem.lean) | [`proof.md`](theorems/174-shor-order-finding-factoring-core/proof.md) | [`audit.md`](theorems/174-shor-order-finding-factoring-core/audit.md) | [`paper.tex`](theorems/174-shor-order-finding-factoring-core/paper.tex) · [`paper.pdf`](theorems/174-shor-order-finding-factoring-core/paper.pdf) |
+| 175 | **Gottesman–Knill Theorem (Clifford Simulation in Symplectic GF(2)^{2n})** (Gottesman 1998, Aaronson–Gottesman 2004) | [`Theorem.lean`](theorems/175-gottesman-knill-clifford-simulation/Theorem.lean) | [`proof.md`](theorems/175-gottesman-knill-clifford-simulation/proof.md) | [`audit.md`](theorems/175-gottesman-knill-clifford-simulation/audit.md) | [`paper.tex`](theorems/175-gottesman-knill-clifford-simulation/paper.tex) · [`paper.pdf`](theorems/175-gottesman-knill-clifford-simulation/paper.pdf) |
 
 ---
 
@@ -1393,11 +1418,186 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `bv_classical_query_lower_bound`: Any deterministic query tree of depth < *n* produces fewer than 2ⁿ leaves and fails to distinguish all *s* ∈ {0, 1}ⁿ.
 - **Proof Architecture & Axioms:** `bv_quantum_one_query` uses `[propext, Quot.sound]`; `bv_classical_query_lower_bound` uses `[propext, Classical.choice, Quot.sound]`.
 
+### 151. Löb's Theorem & Gödel's Second Incompleteness Theorem
+- **Directory:** [`theorems/151-lob-godel-second-incompleteness/`](theorems/151-lob-godel-second-incompleteness/)
+- **Historical Context:** Kurt Gödel (1931) proved that no consistent system representing arithmetic can prove its own consistency; Martin Löb (1955) generalized this via Hilbert–Bernays–Löb derivability conditions to show that ⊢ (Prov(⌜φ⌝) → φ) implies ⊢ φ.
+- **Formalized Statements:**
+  - `lob_theorem`, `godel_second_incompleteness`, & `henkin_sentence_provable`: Diagonal fixed-point derivation of Löb's rule, unprovability of Con(T) in consistent systems, and provability of Henkin sentences.
+- **Proof Architecture & Axioms:** **100% constructive**: all 3 theorems depend on **zero Lean axioms**.
+
+### 152. Ackermann Function & Primitive Recursive Separation
+- **Directory:** [`theorems/152-ackermann-primitive-recursive-separation/`](theorems/152-ackermann-primitive-recursive-separation/)
+- **Historical Context:** Wilhelm Ackermann (1928) and Rózsa Péter (1935) constructed a total computable function that grows strictly faster than every primitive recursive function, proving PR ⊊ Total Computable.
+- **Formalized Statements:**
+  - `ack_strict_mono_right`, `ack_mono_left`, `primRec_dominated`, & `ack_diag_not_primRec`: Structural induction bounding every *k*-ary primitive recursive function by a fixed Ackermann level `ack c`, separating the diagonal `n ↦ ack n n` from PR.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
+
+### 153. Propositional Compactness & König's Lemma Core
+- **Directory:** [`theorems/153-propositional-compactness-konig/`](theorems/153-propositional-compactness-konig/)
+- **Historical Context:** Dénes König (1927) proved that every infinite finitely branching tree contains an infinite path; applied to the binary assignment tree, this yields the Propositional Compactness Theorem: a countable formula set is satisfiable iff every finite prefix is satisfiable.
+- **Formalized Statements:**
+  - `konig_binary_lemma` & `propositional_compactness`: Classical infinite-branch extraction on binary trees and semantic satisfaction of all formulas along the resulting valuation.
+- **Proof Architecture & Axioms:** Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 154. Translational Lemma & Hierarchy Collapse
+- **Directory:** [`theorems/154-translational-lemma-hierarchy-collapse/`](theorems/154-translational-lemma-hierarchy-collapse/)
+- **Historical Context:** Padding arguments and the Translational Lemma (Ruby–Fischer 1965, Book 1972) transfer equality upward across complexity classes: if **P** = **NP**, then **E** = **NE** and **EXP** = **NEXP**.
+- **Formalized Statements:**
+  - `unpadWord_padWord`, `p_eq_np_implies_e_eq_ne`, & `p_eq_np_implies_exp_eq_nexp`: Invertible binary padding transferring deterministic simulations upward to linear-exponential and exponential time.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` (`unpadWord_padWord` uses `[propext]`; collapse theorems use `[propext, Quot.sound]`).
+
+### 155. Book's Tally Language Theorem
+- **Directory:** [`theorems/155-books-tally-language-theorem/`](theorems/155-books-tally-language-theorem/)
+- **Historical Context:** Ronald V. Book (1974) proved that **E** = **NE** if and only if every tally language in **NP** lies in **P**, linking unary **NP** sets to exponential-time nondeterminism.
+- **Formalized Statements:**
+  - `tally_subset_ppoly`, `binToNatAux_injective`, `tallyOf_isTally`, & `book_tally_iff_e_eq_ne`: Bijective binary-to-unary encoding and exact bidirectional equivalence between **TALLY** ∩ **NP** ⊆ **P** and **E** = **NE**.
+- **Proof Architecture & Axioms:** Encoding/inclusion theorems use `[propext]` / `[propext, Quot.sound]`; `book_tally_iff_e_eq_ne` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 156. Karp's 3-SAT → Subset-Sum → Partition Reductions
+- **Directory:** [`theorems/156-karp-subset-sum-partition/`](theorems/156-karp-subset-sum-partition/)
+- **Historical Context:** Richard Karp (1972) proved Subset-Sum and Partition **NP**-complete via base-10 carry-free digit gadgets encoding 3-SAT variable assignments and clause slack numbers.
+- **Formalized Statements:**
+  - `subsetSum_iff_partition` & `sat3_iff_karp_subsetSum`: Exact bidirectional equivalences for Subset-Sum ↔ Partition and Karp's base-10 carry-free 3-SAT → Subset-Sum reduction.
+- **Proof Architecture & Axioms:** Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 157. Comparison Sorting Lower Bound & Adversary Bound
+- **Directory:** [`theorems/157-comparison-sorting-lower-bound/`](theorems/157-comparison-sorting-lower-bound/)
+- **Historical Context:** Any comparison-based sorting algorithm must distinguish all *n*! permutations using binary comparisons, forcing height ≥ ⌈log₂(n!)⌉ = Ω(n log n); finding the maximum requires at least *n* − 1 comparisons by an adversary knockout argument.
+- **Formalized Statements:**
+  - `comparison_sorting_lower_bound`, `half_pow_le_factorial`, & `max_finding_adversary_lower_bound`: Decision-tree leaf bound `n! ≤ 2^h`, elementary `(n/2)^(n/2) ≤ n!` bound, and tournament adversary bound `n - 1`.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 158. Fine-Grained APSP ↔ Min-Plus Product ↔ Negative Triangle Equivalence
+- **Directory:** [`theorems/158-apsp-negative-triangle-equivalence/`](theorems/158-apsp-negative-triangle-equivalence/)
+- **Historical Context:** Virginia Vassilevska Williams and Ryan Williams (FOCS 2010 / JACM 2018) proved that All-Pairs Shortest Paths (APSP), Min-Plus Matrix Multiplication, and Negative Triangle detection are subcubically equivalent.
+- **Formalized Statements:**
+  - `minPlusProd_assoc`, `hasNegTriangle_iff_minPlus`, & `minPlusProd_eq_layered_apsp`: Associativity of min-plus tropical product, exact Negative Triangle ↔ Min-Plus diagonal characterization, and 3-layer DAG APSP embedding.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 159. Post's Functional Completeness Theorem & Maximal Clones
+- **Directory:** [`theorems/159-posts-functional-completeness/`](theorems/159-posts-functional-completeness/)
+- **Historical Context:** Emil Post (1921, 1941) classified all clones of Boolean functions and proved that a gate basis is functionally complete iff it escapes all five maximal clones (T₀, T₁, self-dual, monotone, affine).
+- **Formalized Statements:**
+  - `post_necessity`, `nand_escapes_all_five`, `nor_escapes_all_five`, `nand_functionally_complete`, & `nor_functionally_complete`: Preservation of all five clones under composition, explicit escape witnesses for NAND and NOR, and constructive completeness of `{NAND}` and `{NOR}`.
+- **Proof Architecture & Axioms:** Escape and completeness theorems are constructive (`[propext, Quot.sound]`); `post_necessity` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 160. Minsky–Papert Perceptrons Theorem (Parity PTF Degree ≥ n)
+- **Directory:** [`theorems/160-minsky-papert-perceptrons/`](theorems/160-minsky-papert-perceptrons/)
+- **Historical Context:** Marvin Minsky and Seymour Papert (1969) proved that single-layer perceptrons cannot compute XOR and that any polynomial threshold function (PTF) sign-representing PARITYₙ requires degree at least *n*.
+- **Formalized Statements:**
+  - `xor2_not_ltf`, `monoChar_ortho_parity`, & `parity_ptf_degree_lower_bound`: Linear-inequality refutation of XOR₂, orthogonality of degree-< *n* monomials to PARITYₙ over `{-1, 1}ⁿ`, and degree ≥ *n* PTF lower bound.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`[propext, Quot.sound]`).
+
+### 161. Gate-Elimination Circuit Lower Bounds (Schnorr 2n − 2)
+- **Directory:** [`theorems/161-gate-elimination-circuit-lower-bound/`](theorems/161-gate-elimination-circuit-lower-bound/)
+- **Historical Context:** Claus-Peter Schnorr (1974) introduced gate elimination over the full binary basis B₂, fixing input variables to eliminate ≥ 2 gates per step and proving the 2n − 2 circuit size lower bound.
+- **Formalized Statements:**
+  - `circuit_input_wires_bound`, `circuit_size_ge_sub_one`, `gate_elimination_induction`, & `schnorr_2n_minus_2_lower_bound`: Wire-counting lower bound, inductive gate-elimination framework, and Schnorr's `2n - 2` bound for 2-eliminable families.
+- **Proof Architecture & Axioms:** Base and inductive elimination theorems use `[propext, Quot.sound]`; wire-counting uses `[propext, Classical.choice, Quot.sound]`.
+
+### 162. Ben-Or–Cleve Algebraic Formulas via 3×3 Iterated Matrix Products
+- **Directory:** [`theorems/162-ben-or-cleve-algebraic-formulas/`](theorems/162-ben-or-cleve-algebraic-formulas/)
+- **Historical Context:** Michael Ben-Or and Richard Cleve (SIAM J. Comput. 1992) proved that any depth-*d* algebraic formula over a ring is computed by a 3×3 iterated matrix product of length ≤ 4ᵈ using elementary-matrix commutators.
+- **Formalized Statements:**
+  - `commutator_identity`, `ben_or_cleve_correct`, & `ben_or_cleve_length`: Exact 3×3 commutator identity `[E_{12}(a), E_{23}(b)] = E_{13}(ab)` over any commutative ring and inductive formula compilation with length ≤ 4ᵈ.
+- **Proof Architecture & Axioms:** `ben_or_cleve_length` uses `[propext, Quot.sound]`; commutator and correctness use `[propext, Classical.choice, Quot.sound]`.
+
+### 163. Hamming Sphere-Packing & Gilbert–Varshamov Coding Bounds
+- **Directory:** [`theorems/163-hamming-gilbert-varshamov-bounds/`](theorems/163-hamming-gilbert-varshamov-bounds/)
+- **Historical Context:** Richard Hamming (1950) proved the universal sphere-packing upper bound |C| · Vol(n, t) ≤ 2ⁿ for distance-(2t+1) binary codes, while Edgar Gilbert (1952) and Rom Varshamov (1957) proved the greedy existential lower bound |C| · Vol(n, d−1) ≥ 2ⁿ.
+- **Formalized Statements:**
+  - `hamming_sphere_packing_bound` & `gilbert_varshamov_bound`: Disjoint Hamming-ball packing upper bound and greedy maximal-code covering lower bound over `{0, 1}ⁿ`.
+- **Proof Architecture & Axioms:** Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 164. Plotkin Bound & Walsh–Hadamard Code Tightness
+- **Directory:** [`theorems/164-plotkin-bound-hadamard-codes/`](theorems/164-plotkin-bound-hadamard-codes/)
+- **Historical Context:** Morris Plotkin (1960) proved via double-counting pairwise Hamming distances that any binary code of minimum distance *d* with 2d > n has size |C| ≤ ⌊2d / (2d − n)⌋, matched tightly by Walsh–Hadamard codes at d = n/2.
+- **Formalized Statements:**
+  - `plotkin_double_count`, `plotkin_bound`, & `hadamard_code_exact_distance`: Exact coordinate-column double-counting identity, Plotkin's integer bound `M(M-1)·2d ≤ M²·n`, and exact `2^(k-1)` distance of Walsh–Hadamard codes.
+- **Proof Architecture & Axioms:** `hadamard_code_exact_distance` uses `[propext, Quot.sound]`; double-counting and Plotkin bound use `[propext, Classical.choice, Quot.sound]`.
+
+### 165. Johnson–Lindenstrauss Rademacher Moment Core & Concentration
+- **Directory:** [`theorems/165-johnson-lindenstrauss-moment-core/`](theorems/165-johnson-lindenstrauss-moment-core/)
+- **Historical Context:** The Johnson–Lindenstrauss Lemma (1984) and Achlioptas's Rademacher projection (2003) preserve Euclidean norms via random ±1 linear sketches whose second moment is unbiased and whose fourth moment is bounded by 3‖x‖₂⁴.
+- **Formalized Statements:**
+  - `rademacher_second_moment`, `rademacher_fourth_moment`, `rademacher_variance_bound`, & `jl_chebyshev_norm_preservation`: Exact integer second/fourth moments over `{-1, 1}ⁿ`, variance bound `Var ≤ 2‖x‖₂⁴`, and Chebyshev norm-preservation tail.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
+
+### 166. Blum–Micali PRG Length Extension via Hybrid Argument
+- **Directory:** [`theorems/166-blum-micali-prg-extension/`](theorems/166-blum-micali-prg-extension/)
+- **Historical Context:** Manuel Blum and Silvio Micali (1984) showed that iterating a 1-bit stretching pseudorandom generator *m* times extends it to an *m*-bit PRG with distinguishing advantage amplified by at most a factor of *m*.
+- **Formalized Statements:**
+  - `hybrid_zero_eq_prg`, `hybrid_m_eq_uniform`, `hybrid_step_eq_onebit_dist`, & `blum_micali_prg_extension`: Hybrid distribution endpoints, one-step distinguisher reduction, and *m*-step hybrid triangle bound.
+- **Proof Architecture & Axioms:** Endpoint and step identities use `[propext, Quot.sound]`; `blum_micali_prg_extension` uses `[propext, Classical.choice, Quot.sound]`.
+
+### 167. k-Wise Independent Moment & Tail Bounds (Pairwise & 4-Wise)
+- **Directory:** [`theorems/167-kwise-independent-tail-bounds/`](theorems/167-kwise-independent-tail-bounds/)
+- **Historical Context:** Limited *k*-wise independence yields polynomial concentration without full independence: pairwise independence suffices for Chebyshev's inequality, while 4-wise independence yields quartic `O(1/t⁴)` tail bounds.
+- **Formalized Statements:**
+  - `even_moment_markov_tail`, `pairwise_variance_additive`, `pairwise_chebyshev_tail`, `fourwise_fourth_moment_bound`, & `fourwise_quartic_tail`: Integer even-moment Markov inequality, pairwise variance additivity/Chebyshev tail, and 4-wise fourth-moment quartic tail.
+- **Proof Architecture & Axioms:** Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 168. Schnorr Sigma Protocol (Completeness, Special Soundness & Perfect HVZK)
+- **Directory:** [`theorems/168-schnorr-sigma-protocol-hvzk/`](theorems/168-schnorr-sigma-protocol-hvzk/)
+- **Historical Context:** Claus-Peter Schnorr (1989, 1991) introduced the canonical 3-move Sigma protocol for discrete logarithms, satisfying completeness, 2-transcript special soundness, and perfect honest-verifier zero-knowledge (HVZK).
+- **Formalized Statements:**
+  - `schnorr_completeness`, `schnorr_special_soundness`, & `schnorr_hvzk_perfect`: Algebraic verification over prime-order groups, witness extraction from two accepting transcripts with distinct challenges, and exact bijection between real and simulated transcripts.
+- **Proof Architecture & Axioms:** `schnorr_completeness` uses `[propext, Quot.sound]`; soundness and perfect HVZK use `[propext, Classical.choice, Quot.sound]`.
+
+### 169. Pointcheval–Stern / Bellare–Neven Forking & Heavy-Row Splitting Lemma
+- **Directory:** [`theorems/169-forking-heavy-row-splitting-lemma/`](theorems/169-forking-heavy-row-splitting-lemma/)
+- **Historical Context:** The Splitting Lemma and General Forking Lemma (Pointcheval–Stern 1996, Bellare–Neven 2006) prove that rewinding a successful prover or forger on a fresh challenge produces two distinct accepting transcripts with probability ≥ ε² − ε/|H|.
+- **Formalized Statements:**
+  - `heavy_mass_lower_bound`, `heavy_row_exists`, `cauchy_schwarz_nat`, & `forking_cauchy_schwarz`: Heavy-row mass lower bound, existence of a row with ≥ ε/2 success rate, and exact integer Cauchy–Schwarz forking bound `R·(Σ aᵢ)² ≤ R·Σ aᵢ²`.
+- **Proof Architecture & Axioms:** Heavy-row mass and Cauchy–Schwarz use `[propext, Quot.sound]`; existence and forking bound use `[propext, Classical.choice, Quot.sound]`.
+
+### 170. Nullstellensatz Proof System (Soundness & Parity Degree Lower Bound)
+- **Directory:** [`theorems/170-nullstellensatz-proof-system/`](theorems/170-nullstellensatz-proof-system/)
+- **Historical Context:** Beame et al. (1994/1996) introduced the algebraic Nullstellensatz propositional proof system, where degree-*d* refutations are ruled out by *d*-designs (linear functionals annihilating low-degree axiom multiples while mapping 1 to a nonzero value).
+- **Formalized Statements:**
+  - `nullstellensatz_soundness`, `nullstellensatz_design_barrier`, & `parity_nullstellensatz_degree_lower_bound`: Semantic soundness, design-functional barrier, and degree lower bound for mod-2 parity constraints.
+- **Proof Architecture & Axioms:** `nullstellensatz_design_barrier` uses `[propext, Quot.sound]`; soundness and parity lower bound use `[propext, Classical.choice, Quot.sound]`.
+
+### 171. Sum-of-Squares (Positivstellensatz) Soundness & Pseudo-Expectation Duality Barrier
+- **Directory:** [`theorems/171-sum-of-squares-pseudo-expectation/`](theorems/171-sum-of-squares-pseudo-expectation/)
+- **Historical Context:** The Sum-of-Squares (SoS) / Positivstellensatz proof system certifies polynomial infeasibility via sums of squares and ideal combinations, with degree lower bounds witnessed by dual degree-*d* pseudo-expectation functionals (Grigoriev 2001).
+- **Formalized Statements:**
+  - `sos_soundness`, `sos_pseudo_expectation_barrier`, & `parity_sos_degree_lower_bound`: Soundness of SoS refutations, exact pseudo-expectation duality barrier, and SoS degree lower bound for parity.
+- **Proof Architecture & Axioms:** Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### 172. Ehrenfeucht–Fraïssé Games, Hanf Locality & Graph Connectivity ∉ FO
+- **Directory:** [`theorems/172-hanf-locality-connectivity-not-fo/`](theorems/172-hanf-locality-connectivity-not-fo/)
+- **Historical Context:** William Hanf (1965) and Ronald Fagin (1975) showed that first-order logic on graphs is purely local: Duplicator wins the *k*-round Ehrenfeucht–Fraïssé game between a long cycle C_{2N} and two disjoint cycles C_N ⊔ C_N for N > 2ᵏ, proving Graph Connectivity ∉ **FO**.
+- **Formalized Statements:**
+  - `ef_game_preserves_fo`, `cycle_is_connected`, `disjoint_cycles_not_connected`, `cycle_ef_duplicator_wins`, & `conn_not_fo_definable`: EF soundness, cycle connectivity vs. two-cycle disconnectivity, explicit distance-preserving Duplicator strategy, and non-definability of Connectivity in **FO**.
+- **Proof Architecture & Axioms:** `ef_game_preserves_fo` and `conn_not_fo_definable` use `[propext, Classical.choice, Quot.sound]`; connectivity separation uses `[propext, Quot.sound]`.
+
+### 173. Superdense Coding & Bell-Basis Orthonormality
+- **Directory:** [`theorems/173-superdense-coding-bell-basis/`](theorems/173-superdense-coding-bell-basis/)
+- **Historical Context:** Charles Bennett and Stephen Wiesner (1992) showed that sharing a single EPR Bell pair allows Alice to transmit 2 classical bits by applying one of four single-qubit Pauli gates (*I, X, Z, ZX*) and sending just 1 qubit to Bob.
+- **Formalized Statements:**
+  - `bell_basis_orthonormal`, `alice_pauli_produces_bell`, `superdense_coding_exact`, & `bobDecode_scales_inner`: Exact orthogonality of the 4 Bell states, Pauli-to-Bell mapping, exact 2-bit recovery via CNOT + H decoding, and unitary inner-product preservation.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 4 theorems (`[propext, Quot.sound]`).
+
+### 174. Shor's Order-Finding-to-Factoring Reduction & QFT Interference Core
+- **Directory:** [`theorems/174-shor-order-finding-factoring-core/`](theorems/174-shor-order-finding-factoring-core/)
+- **Historical Context:** Peter Shor (FOCS 1994 / SIAM J. Comput. 1997) reduced integer factoring to multiplicative order finding and solved period finding exponentially faster via Quantum Fourier Transform (QFT) constructive/destructive interference.
+- **Formalized Statements:**
+  - `shor_nontrivial_factor`, `CommRing.qft_constructive_interference`, & `CommRing.qft_destructive_interference`: Exact factor extraction `1 < gcd(a^(r/2) ± 1, N) < N` for even order *r* with `a^(r/2) ≢ −1 (mod N)`, concrete `N = 15` witness, and exact QFT geometric-series interference.
+- **Proof Architecture & Axioms:** **100% constructive**: zero `Classical.choice` across all 3 theorems (`qft_constructive_interference` uses `[propext]`; factoring and destructive interference use `[propext, Quot.sound]`).
+
+### 175. Gottesman–Knill Theorem (Clifford Simulation in Symplectic GF(2)^{2n})
+- **Directory:** [`theorems/175-gottesman-knill-clifford-simulation/`](theorems/175-gottesman-knill-clifford-simulation/)
+- **Historical Context:** Daniel Gottesman (1998) and Scott Aaronson–Daniel Gottesman (2004) proved that quantum circuits composed of Clifford gates (H, S, CNOT) act as symplectic linear transformations over GF(2)^{2n}, enabling polynomial-time classical stabilizer-tableau simulation.
+- **Formalized Statements:**
+  - `cliffordH_preserves_symp`, `cliffordS_preserves_symp`, `cliffordCNOT_preserves_symp`, `clifford_circuit_preserves_symp`, `clifford_circuit_linear`, `clifford_circuit_invertible`, & `stabilizer_tableau_invariant`: Symplectic inner-product preservation, GF(2)-linearity, invertibility, and commuting-tableau invariance for arbitrary Clifford circuits.
+- **Proof Architecture & Axioms:** H, S, linearity, and invertibility use `[propext]` / `[propext, Quot.sound]`; CNOT and circuit tableau invariance use `[propext, Classical.choice, Quot.sound]`.
+
 ---
 
 ## Formalization Roadmap
 
-All **150/150** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
+All **175/175** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
 
 ### Computability, Logic & Formal Languages
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -1416,6 +1616,9 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Kleene's Theorem (DFA ↔ Regular Expressions ↔ ε-NFA) (`126-kleenes-theorem-dfa-regex`)
 - [x] Rabin–Scott Powerset Construction & 2ᵏ State Blowup (`127-rabin-scott-powerset-nfa-dfa`)
 - [x] Craig's Interpolation Theorem (Propositional Logic) (`128-craigs-interpolation-theorem`)
+- [x] Löb's Theorem & Gödel's Second Incompleteness Theorem (`151-lob-godel-second-incompleteness`)
+- [x] Ackermann Function & Primitive Recursive Separation (`152-ackermann-primitive-recursive-separation`)
+- [x] Propositional Compactness & König's Lemma Core (`153-propositional-compactness-konig`)
 
 ### Time, Space, Hierarchies & Structural Complexity
 - [x] 2-SAT Implication Graph Characterization (`02-2sat-implication-graph`)
@@ -1451,6 +1654,11 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] PLS (Polynomial Local Search) & Local Max-Cut Existence (`131-pls-local-search-complexity`)
 - [x] Papadimitriou's TFNP Hierarchy (PPA, PPAD ⊆ PPA & PPP) (`132-papadimitriou-tfnp-hierarchy`)
 - [x] Approximation Algorithms & Gap-Producing Reductions (`133-approximation-gap-reductions`)
+- [x] Translational Lemma & Hierarchy Collapse (`154-translational-lemma-hierarchy-collapse`)
+- [x] Book's Tally Language Theorem (`155-books-tally-language-theorem`)
+- [x] Karp's 3-SAT → Subset-Sum → Partition Reductions (`156-karp-subset-sum-partition`)
+- [x] Comparison Sorting Lower Bound & Adversary Bound (`157-comparison-sorting-lower-bound`)
+- [x] Fine-Grained APSP ↔ Min-Plus Product ↔ Negative Triangle Equivalence (`158-apsp-negative-triangle-equivalence`)
 
 ### Circuit Complexity, Non-Uniformity & Barriers
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
@@ -1479,6 +1687,10 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Bonami–Beckner Hypercontractivity (2,4)-Inequality (`135-bonami-beckner-hypercontractivity`)
 - [x] Arrow's Impossibility Theorem & Kalai's Fourier Characterization (`136-arrows-impossibility-fourier`)
 - [x] Strassen's Matrix Multiplication Algorithm (7 Recursive Products) (`137-strassen-matrix-multiplication`)
+- [x] Post's Functional Completeness Theorem & Maximal Clones (`159-posts-functional-completeness`)
+- [x] Minsky–Papert Perceptrons Theorem (Parity PTF Degree ≥ n) (`160-minsky-papert-perceptrons`)
+- [x] Gate-Elimination Circuit Lower Bounds (Schnorr 2n − 2) (`161-gate-elimination-circuit-lower-bound`)
+- [x] Ben-Or–Cleve Algebraic Formulas via 3×3 Iterated Matrix Products (`162-ben-or-cleve-algebraic-formulas`)
 
 ### Randomness, Derandomization, Expanders & Counting Complexity
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
@@ -1508,6 +1720,11 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Discrete Cheeger Inequality (Spectral Gap ≤ 2h(G)) (`141-discrete-cheeger-inequality`)
 - [x] Misra–Gries Heavy Hitters & Count–Min Streaming Sketch (`143-misra-gries-count-min-streaming`)
 - [x] Lovász Local Lemma & Moser–Tardos Entropy Compression (`144-lovasz-local-lemma-moser-tardos`)
+- [x] Hamming Sphere-Packing & Gilbert–Varshamov Coding Bounds (`163-hamming-gilbert-varshamov-bounds`)
+- [x] Plotkin Bound & Walsh–Hadamard Code Tightness (`164-plotkin-bound-hadamard-codes`)
+- [x] Johnson–Lindenstrauss Rademacher Moment Core & Concentration (`165-johnson-lindenstrauss-moment-core`)
+- [x] Blum–Micali PRG Length Extension via Hybrid Argument (`166-blum-micali-prg-extension`)
+- [x] k-Wise Independent Moment & Tail Bounds (Pairwise & 4-Wise) (`167-kwise-independent-tail-bounds`)
 
 ### Interactive Proofs, Zero-Knowledge & PCPs
 - [x] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test (`19-blr-linearity-testing`)
@@ -1522,6 +1739,8 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Raz's Parallel Repetition Framework & Fortnow–Feige–Lovász Counterexample (`60-raz-parallel-repetition-core`)
 - [x] Håstad's 3-Bit PCP & Optimal 7/8 Max-3SAT Inapproximability (`70-hastad-3bit-pcp-max3sat`)
 - [x] Babai's Round-Collapse Theorem (MA ⊆ AM) (`142-babai-am-round-collapse`)
+- [x] Schnorr Sigma Protocol (Completeness, Special Soundness & Perfect HVZK) (`168-schnorr-sigma-protocol-hvzk`)
+- [x] Pointcheval–Stern / Bellare–Neven Forking & Heavy-Row Splitting Lemma (`169-forking-heavy-row-splitting-lemma`)
 
 ### Communication, Query, Average-Case, Proof & Descriptive Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
@@ -1550,6 +1769,9 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Lindsey's Lemma & Inner Product (IP₂) Communication Lower Bound (`145-lindsey-lemma-ip-discrepancy`)
 - [x] Cutting Planes Proof System & Polynomial-Size PHP Refutation (`146-cutting-planes-chvatal-gomory`)
 - [x] Extended Frege Conservativity & Tseitin Circuit Simulation (`147-frege-extended-frege-tseitin`)
+- [x] Nullstellensatz Proof System (Soundness & Parity Degree Lower Bound) (`170-nullstellensatz-proof-system`)
+- [x] Sum-of-Squares (Positivstellensatz) Soundness & Pseudo-Expectation Duality Barrier (`171-sum-of-squares-pseudo-expectation`)
+- [x] Ehrenfeucht–Fraïssé Games, Hanf Locality & Graph Connectivity ∉ FO (`172-hanf-locality-connectivity-not-fo`)
 
 ### Quantum Complexity
 - [x] Ambainis's Quantum Adversary Bound (`65-ambainis-quantum-adversary`)
@@ -1562,6 +1784,9 @@ All **150/150** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Quantum No-Cloning Theorem & Exact Quantum Teleportation (`148-no-cloning-quantum-teleportation`)
 - [x] Bell–CHSH Inequality (≤ 2) & Tsirelson's Quantum Bound (≤ 2√2) (`149-chsh-bell-tsirelson-bound`)
 - [x] Bernstein–Vazirani Quantum Query Separation (1 vs. n Queries) (`150-bernstein-vazirani-separation`)
+- [x] Superdense Coding & Bell-Basis Orthonormality (`173-superdense-coding-bell-basis`)
+- [x] Shor's Order-Finding-to-Factoring Reduction & QFT Interference Core (`174-shor-order-finding-factoring-core`)
+- [x] Gottesman–Knill Theorem (Clifford Simulation in Symplectic GF(2)^{2n}) (`175-gottesman-knill-clifford-simulation`)
 
 ---
 

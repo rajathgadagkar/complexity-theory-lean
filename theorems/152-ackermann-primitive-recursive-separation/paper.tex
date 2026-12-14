@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 152: Ackermann Function \& Primitive Recursive Separation\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Ackermann--P\'eter function and $k$-ary primitive recursive functions, proving that every primitive recursive function is strictly dominated by a fixed rank of the Ackermann function and hence the diagonal Ackermann function is not primitive recursive.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Ackermann Domination (\texttt{primRec\_dominated})]
+For every $k$-ary primitive recursive function $f \in \mathrm{PR}_k$, there exists $c \in \mathbb{N}$ such that $f(x_0, \dots, x_{k-1}) < \mathrm{ack}(c, \sum_{i < k} x_i)$ for all $x \in \mathbb{N}^k$.
+\end{theorem}
+
+\begin{theorem}[Primitive Recursive Separation (\texttt{ack\_diag\_not\_primRec})]
+For every $f \in \mathrm{PR}_1$, there exists $n \in \mathbb{N}$ with $f(n) \ne \mathrm{ack}(n, n)$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. All main theorems are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

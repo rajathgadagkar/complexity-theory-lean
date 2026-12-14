@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 168: Schnorr Sigma Protocol (Completeness, Special Soundness \& Perfect HVZK)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Claus-Peter Schnorr's (1989/1991) 3-round $\Sigma$-protocol for knowledge of a discrete logarithm in an abstract cyclic group of prime order $q$, proving exact completeness, 2-special soundness (witness extraction via modular inversion mod $q$), and perfect honest-verifier zero-knowledge (bijective transcript simulation).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Completeness \& 2-Special Soundness (\texttt{schnorr\_completeness}, \texttt{schnorr\_special\_soundness})]
+In any cyclic group of prime order $q$, the honest Schnorr prover always passes verification, and any two accepting transcripts $(a, e_1, z_1), (a, e_2, z_2)$ with $e_1 \ne e_2 \pmod q$ constructively extract $x^*$ satisfying $g^{x^*} = h$.
+\end{theorem}
+
+\begin{theorem}[Perfect Honest-Verifier Zero-Knowledge (\texttt{schnorr\_hvzk\_accepts}, \texttt{schnorr\_hvzk\_perfect})]
+For every challenge $e \in \mathbb{Z}_q$, the simulator outputs an accepting transcript whose distribution over uniform $z \in \mathbb{Z}_q$ is in exact bijection with the honest transcript distribution over uniform $r \in \mathbb{Z}_q$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 154: Translational Lemma \& Hierarchy Collapse\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Ruby--Fischer--Book Translational (Padding) Lemma, featuring an exact prefix-free unary padding coder/decoder and full proofs that $\mathrm{P} = \mathrm{NP} \implies \mathrm{E} = \mathrm{NE}$ and $\mathrm{P} = \mathrm{NP} \implies \mathrm{EXP} = \mathrm{NEXP}$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Translational Lemma (\texttt{translational\_lemma})]
+If $\mathrm{NTIME}(f) \subseteq \mathrm{DTIME}(f')$ and $T(n) \le f(n + 1 + p(n))$ for all $n$, then $\mathrm{NTIME}(T) \subseteq \mathrm{DTIME}(n \mapsto f'(n + 1 + p(n)))$.
+\end{theorem}
+
+\begin{theorem}[Upward Collapse Corollaries (\texttt{p\_eq\_np\_implies\_e\_eq\_ne}, \texttt{p\_eq\_np\_implies\_exp\_eq\_nexp})]
+If $\mathrm{P} = \mathrm{NP}$, then $\mathrm{E} = \mathrm{NE}$ and $\mathrm{EXP} = \mathrm{NEXP}$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. \texttt{translational\_lemma} uses zero axioms; the corollaries are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

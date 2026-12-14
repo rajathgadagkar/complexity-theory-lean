@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 156: Karp's 3-SAT $\to$ Subset-Sum $\to$ Partition Reductions\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Richard Karp's (1972) polynomial-time many-one reductions from 3-SAT to Subset-Sum (via non-carrying base-10 positional encoding) and from Subset-Sum to Partition.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Subset-Sum to Partition (\texttt{subsetSum\_iff\_partition})]
+For any list of nonnegative integers $xs$ with sum $S$ and target $t \le S$, $xs$ has a subset summing to $t$ if and only if $xs \mathbin{\Vert} [S + 1 - t,\, t + 1]$ admits an equal-sum partition.
+\end{theorem}
+
+\begin{theorem}[Karp's 3-SAT to Subset-Sum Reduction (\texttt{sat3\_iff\_karp\_subsetSum})]
+Every 3-CNF formula $\varphi$ over $n$ variables and $m$ clauses is satisfiable if and only if its carry-free base-$10$ Karp Subset-Sum instance admits a subset matching the target.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. Both theorems depend only on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\end{document}

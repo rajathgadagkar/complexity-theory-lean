@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 166: Blum--Micali PRG Length Extension via Hybrid Argument\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Blum--Micali--Goldreich length-extension theorem for pseudorandom generators: iterating a 1-bit-stretching PRG $G : S \to \{0, 1\} \times S$ yields an $m$-bit generator whose distinguishing advantage against any distinguisher $D$ is bounded by $m \cdot \varepsilon$ via a telescoping hybrid argument.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Hybrid Endpoints \& Step Reduction (\texttt{hybrid\_zero\_eq\_prg}, \texttt{hybrid\_m\_eq\_uniform}, \texttt{hybrid\_step\_eq\_onebit\_dist})]
+The hybrid sequence $H_0, \dots, H_m$ interpolates between $\mathrm{iterPRG}_m(U_S)$ ($H_0$) and $U_m$ ($H_m$), and each adjacent gap $|H_k - H_{k+1}|$ equals the advantage of an explicit 1-bit distinguisher against $G$.
+\end{theorem}
+
+\begin{theorem}[Blum--Micali PRG Extension (\texttt{blum\_micali\_prg\_extension})]
+If every 1-bit distinguisher has advantage at most $\varepsilon$ against $G$, then every distinguisher against the $m$-bit iterated generator $\mathrm{iterPRG}_m$ has advantage at most $m \cdot \varepsilon$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

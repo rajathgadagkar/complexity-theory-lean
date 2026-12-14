@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 157: Information-Theoretic Comparison Sorting Lower Bound \& Adversary Bound\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the information-theoretic decision-tree lower bound for comparison sorting ($2^d \ge n!$, yielding $(n/2)^{n/2} \le n!$) together with the $n - 1$ adversary lower bound for finding the maximum.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Comparison Sorting Lower Bound (\texttt{comparison\_sorting\_lower\_bound})]
+Every comparison decision tree of depth $d$ that correctly sorts all $n!$ permutations satisfies $n! \le 2^d$.
+\end{theorem}
+
+\begin{theorem}[Factorial Growth Bound (\texttt{half\_pow\_le\_factorial})]
+For every $n \in \mathbb{N}$, $\lfloor n/2 \rfloor^{\lfloor n/2 \rfloor} \le n!$.
+\end{theorem}
+
+\begin{theorem}[Maximum-Finding Adversary Bound (\texttt{max\_finding\_adversary\_lower\_bound})]
+Every comparison tree finding the maximum of $n \ge 1$ elements has depth at least $n - 1$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. All three theorems are constructive (\texttt{[propext, Quot.sound]}).
+
+
+\end{document}

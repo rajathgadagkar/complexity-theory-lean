@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 153: Propositional Compactness \& K\"onig's Lemma Core\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of K\"onig's Infinity Lemma for binary trees (1927) and the Propositional Compactness Theorem for countable families of propositional formulas (G\"odel 1930, Malcev 1936).
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[K\"onig's Infinity Lemma (\texttt{konig\_binary\_lemma})]
+If $T \subseteq \{0, 1\}^*$ is prefix-closed and contains a string of every finite length $n \in \mathbb{N}$, then there exists $f : \mathbb{N} \to \{0, 1\}$ such that $(f(0), \dots, f(n-1)) \in T$ for all $n$.
+\end{theorem}
+
+\begin{theorem}[Propositional Compactness (\texttt{propositional\_compactness})]
+A countable family $\Gamma : \mathbb{N} \to \mathrm{PForm}$ is simultaneously satisfiable if and only if every finite initial segment $\Gamma(0), \dots, \Gamma(N-1)$ is satisfiable.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. Both theorems depend only on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 170: Nullstellensatz Proof System (Soundness \& Parity Degree Lower Bound)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Beame--Impagliazzo--Kraj\'{\i}\v{c}ek--Pitassi--Pudl\'ak (1994) Nullstellensatz algebraic proof system over $\mathbb{Z}[x_1, \dots, x_n] / (x_i^2 - 1)$: exact refutation soundness, the linear-functional design barrier, and the degree-$n$ lower bound for refuting $\prod_{i=1}^n x_i = -1$ via a degree-$(n-1)$ pseudo-expectation.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Nullstellensatz Soundness \& Design Barrier (\texttt{nullstellensatz\_soundness}, \texttt{nullstellensatz\_design\_barrier})]
+Any Nullstellensatz certificate $\sum_j p_j f_j = 1$ certifies unsatisfiability over $\{-1, +1\}^n$; conversely, any linear functional $L$ with $L(1) \ne 0$ that annihilates all degree-$\le d$ ideal combinations rules out all degree-$\le d$ Nullstellensatz refutations.
+\end{theorem}
+
+\begin{theorem}[Parity Degree Lower Bound (\texttt{parity\_nullstellensatz\_degree\_lower\_bound})]
+No Nullstellensatz refutation of the parity constraint $\prod_{i=1}^n x_i = -1$ over $\{-1, +1\}^n$ exists below degree $n$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

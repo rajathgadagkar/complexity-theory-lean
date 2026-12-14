@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 169: Pointcheval--Stern / Bellare--Neven Forking \& Heavy-Row Splitting Lemma\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Pointcheval--Stern (1996) Heavy-Row Splitting Lemma and the Bellare--Neven (2006) Cauchy--Schwarz Forking Lemma for rewinding-based cryptographic security reductions.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Heavy-Row Splitting Lemma (\texttt{heavy\_mass\_lower\_bound}, \texttt{heavy\_row\_exists})]
+In an $R \times C$ Boolean matrix with $T$ accepting entries, rows of weight at least $\tau$ contain at least $T - R(\tau - 1)$ accepting entries, and at least one such row exists whenever $T \ge R\tau$ ($R \ge 1$).
+\end{theorem}
+
+\begin{theorem}[Bellare--Neven Forking Inequality (\texttt{cauchy\_schwarz\_nat}, \texttt{forking\_cauchy\_schwarz})]
+For every $R \times C$ acceptance matrix with row weights $w(r)$ and total mass $T = \sum_r w(r)$,
+$R \cdot \sum_r w(r)(w(r) - 1) + R \cdot T \ge T^2$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

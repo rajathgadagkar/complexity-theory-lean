@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 162: Ben-Or--Cleve Algebraic Formulas via $3\times 3$ Iterated Matrix Products\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Ben-Or--Cleve (1992) theorem: every arithmetic formula of depth $d$ over $\mathbb{Z}$ compiles into an iterated product of at most $4^d$ elementary $3\times 3$ shear matrices.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Commutator Identity (\texttt{commutator\_identity})]
+For pairwise distinct $p, k, q \in \{0, 1, 2\}$ and all $a, b \in \mathbb{Z}$,
+$E(p, k, a) E(k, q, b) E(p, k, -a) E(k, q, -b) = E(p, q, ab)$.
+\end{theorem}
+
+\begin{theorem}[Ben-Or--Cleve Compilation (\texttt{ben\_or\_cleve\_correct}, \texttt{ben\_or\_cleve\_length})]
+Every arithmetic formula $\varphi$ of depth $d$ compiles into a list of at most $4^d$ elementary $3 \times 3$ matrices whose iterated product equals $I_3 + (s \cdot \varphi(x)) e_{p,q}$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

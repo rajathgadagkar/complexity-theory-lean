@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 151: L\"ob's Theorem \& G\"odel's Second Incompleteness Theorem\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Hilbert--Bernays--L\"ob provability logic framework, proving L\"ob's Theorem (1955), G\"odel's Second Incompleteness Theorem (1931), and the provability of Henkin sentences with zero axioms.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[L\"ob's Theorem (\texttt{lob\_theorem})]
+In any provability system satisfying the Hilbert--Bernays--L\"ob derivability conditions and the diagonal lemma, if $T \vdash (\Box P \to P)$ then $T \vdash P$.
+\end{theorem}
+
+\begin{theorem}[G\"odel's Second Incompleteness Theorem (\texttt{godel\_second\_incompleteness})]
+If $T \nvdash \bot$, then $T \nvdash (\Box \bot \to \bot)$.
+\end{theorem}
+
+\begin{theorem}[Henkin's Theorem (\texttt{henkin\_sentence\_provable})]
+If $T \vdash (\Box H \to H)$, then $T \vdash H$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero \texttt{sorry}, and zero axioms across all three main theorems.
+
+
+\end{document}

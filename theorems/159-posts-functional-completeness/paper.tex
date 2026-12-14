@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 159: Post's Functional Completeness Theorem \& Maximal Clones\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Emil Post's (1921/1941) five maximal Boolean clones ($T_0, T_1, M, S, L$), proving clone closure (necessity), escape of NAND and NOR from all five classes, and constructive functional completeness of both NAND and NOR.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Post Necessity (\texttt{post\_necessity})]
+No set of binary Boolean connectives contained inside any of the five Post maximal clones $T_0, T_1, M, S, L$ is functionally complete.
+\end{theorem}
+
+\begin{theorem}[Completeness of NAND and NOR (\texttt{nand\_functionally\_complete}, \texttt{nor\_functionally\_complete})]
+Both $\mathrm{NAND}$ and $\mathrm{NOR}$ lie outside all five maximal clones, and every $(n+1)$-ary Boolean function is representable by a pure $\mathrm{NAND}$ formula and by a pure $\mathrm{NOR}$ formula.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

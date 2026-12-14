@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 158: Fine-Grained APSP $\leftrightarrow$ Min-Plus Product $\leftrightarrow$ Negative Triangle Equivalence\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the Williams--Williams (2010/2018) fine-grained complexity equivalence between All-Pairs Shortest Paths (APSP), Min-Plus Matrix Multiplication, and Negative Triangle Detection.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Min-Plus Associativity \& Negative Triangle (\texttt{minPlusProd\_assoc}, \texttt{hasNegTriangle\_iff\_minPlus})]
+Min-plus matrix multiplication is associative, and a graph $W$ contains a negative triangle if and only if there exist $i, k$ with $(W \star W)_{ik} + W_{ki} < 0$.
+\end{theorem}
+
+\begin{theorem}[Layered APSP \& Subcubic Equivalence (\texttt{minPlusProd\_eq\_layered\_apsp}, \texttt{subcubic\_equivalence})]
+Min-plus product reduces exactly to 3-layer APSP, and truly subcubic algorithms for APSP, Min-Plus Product, and Negative Triangle are mutually equivalent.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. \texttt{subcubic\_equivalence} depends on zero axioms.
+
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 155: Book's Tally Language Theorem\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Ronald Book's (1974) Tally Language Theorem: every tally language lies in $\mathrm{P}/\mathrm{poly}$, and $\mathrm{E} = \mathrm{NE}$ if and only if every tally language in $\mathrm{NP}$ lies in $\mathrm{P}$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Tally Languages in $\mathrm{P}/\mathrm{poly}$ (\texttt{tally\_subset\_ppoly})]
+Every tally language $T \subseteq \{1\}^*$ is decidable in $\mathrm{P}/\mathrm{poly}$ using $1$ bit of advice per input length.
+\end{theorem}
+
+\begin{theorem}[Book's Tally Theorem (\texttt{book\_tally\_iff\_e\_eq\_ne})]
+$\mathrm{E} = \mathrm{NE}$ if and only if every tally language in $\mathrm{NP}$ belongs to $\mathrm{P}$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}. \texttt{book\_tally\_iff\_e\_eq\_ne} depends solely on \texttt{[propext]}.
+
+
+\end{document}

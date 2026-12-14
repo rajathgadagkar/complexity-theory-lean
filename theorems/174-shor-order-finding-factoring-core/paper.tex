@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 174: Shor's Order-Finding-to-Factoring Reduction \& QFT Interference Core\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of the two algebraic pillars of Peter Shor's (1994) quantum factoring algorithm: the order-finding-to-factoring reduction extracting strict nontrivial factors via $\gcd(a^{r/2} \pm 1, N)$, a verified factoring of $N = 15$, and exact constructive/destructive Quantum Fourier Transform geometric interference over an arbitrary commutative ring.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Shor's Order-to-Factoring Reduction (\texttt{shor\_nontrivial\_factor}, \texttt{shor\_factor\_15})]
+Whenever $N \ge 2$ and $a^{2k} \equiv 1 \pmod N$ with $a^k \not\equiv \pm 1 \pmod N$, both $\gcd(a^k - 1, N)$ and $\gcd(a^k + 1, N)$ are strict nontrivial divisors of $N$.
+\end{theorem}
+
+\begin{theorem}[QFT Interference Core (\texttt{qft\_constructive\_interference}, \texttt{qft\_destructive\_interference})]
+In any commutative ring with $\omega^M = 1$, $\sum_{j=0}^{M-1} (\omega^k)^j = M \cdot 1$ whenever $\omega^k = 1$, and $(\omega^k - 1) \cdot \sum_{j=0}^{M-1} (\omega^k)^j = 0$ for all $k$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}

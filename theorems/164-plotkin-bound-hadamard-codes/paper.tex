@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 164: Plotkin Bound \& Walsh--Hadamard Code Tightness\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency Lean~4 formalization of Morris Plotkin's (1960) double-counting upper bound $M(2d - n) \le 2d$ for binary codes with $2d \ge n$, together with the exact $2^{k-1}$ pairwise distance of the Walsh--Hadamard code demonstrating tightness at $d = n / 2$.
+\end{abstract}
+
+\section{Main Theorems}
+
+\begin{theorem}[Plotkin Bound (\texttt{plotkin\_double\_count}, \texttt{plotkin\_bound})]
+Every binary code of length $n$, size $M \ge 1$, and minimum distance $d$ satisfies $2M(M-1)d \le M^2 n$, and hence $M(2d - n) \le 2d$ whenever $2d \ge n$.
+\end{theorem}
+
+\begin{theorem}[Walsh--Hadamard Tightness (\texttt{hadamard\_code\_exact\_distance})]
+For every $k \ge 1$ and distinct $u \ne v \in \{0, 1\}^k$, the Walsh--Hadamard codewords $x \mapsto \langle u, x \rangle \bmod 2$ and $x \mapsto \langle v, x \rangle \bmod 2$ differ on exactly $2^{k-1}$ inputs in $\{0, 1\}^k$.
+\end{theorem}
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies and zero \texttt{sorry}.
+
+
+\end{document}
