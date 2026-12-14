@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 184: Monotone Karchmer--Wigderson Games (Monotone Formula Depth = Monotone KW Communication)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Monotone Karchmer--Wigderson Games (Monotone Formula Depth = Monotone KW Communication) (Karchmer--Wigderson 1988). Mauricio Karchmer and Avi Wigderson (STOC 1988) proved that the minimum depth of a monotone Boolean formula computing a monotone function \texttt{f} equals the deterministic communication complexity of the monotone KW relation \texttt{KW\_f\textasciicircum{}+}.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize monotone Boolean formulas and deterministic monotone Karchmer--Wigderson communication protocols, proving both directions of the exact depth-communication equivalence: \texttt{monotone\_formula\_to\_kw\_protocol} (depth-\texttt{d} formula yields \texttt{d}-round protocol) and \texttt{kw\_protocol\_to\_monotone\_formula} (\texttt{d}-round protocol yields depth-\texttt{d} formula), combined in \texttt{monotone\_karchmer\_wigderson\_equivalence}.
+
+\section{Proof Architecture}
+
+Structural induction translates AND/OR gates into Bob/Alice single-bit messages preserving \texttt{(f(x)=1, f(y)=0)}, and conversely compiles each protocol node into a monotone AND/OR gate with exact depth preservation.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

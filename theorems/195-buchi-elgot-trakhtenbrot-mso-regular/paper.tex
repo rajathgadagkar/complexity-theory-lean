@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 195: Büchi--Elgot--Trakhtenbrot Core (DFA Acceptance Defined in Existential MSO Logic)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Büchi--Elgot--Trakhtenbrot Core (DFA Acceptance Defined in Existential MSO Logic) (Büchi 1960, Elgot 1961, Trakhtenbrot 1961). J. Richard Büchi (1960), Calvin C. Elgot (1961), and Boris A. Trakhtenbrot (1961) independently proved that a language of finite words is regular if and only if it is definable in Monadic Second-Order (MSO) logic.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize DFAs, MSO logic over finite word positions, and an explicit syntactic translation \texttt{dfaToEMSO}, proving syntactic Existential MSO membership (\texttt{dfaToEMSO\_is\_emso}) and exact semantic equivalence (\texttt{buchi\_elgot\_trakhtenbrot\_dfa\_to\_emso}: \texttt{M.accepts w = true <-> evalMSO w fo so (dfaToEMSO M)}).
+
+\section{Proof Architecture}
+
+The EMSO sentence existentially quantifies \texttt{q} monadic state-partition sets \texttt{X\_0, ..., X\_\{q-1\}} and enforces covering, disjointness, start state at \texttt{0}, transition consistency along \texttt{y = x + 1}, and acceptance at \texttt{|w|}; induction along \texttt{0..|w|} proves uniqueness of the run.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

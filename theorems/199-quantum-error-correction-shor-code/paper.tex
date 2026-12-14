@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 199: Quantum Error Correction: 3-Qubit Bit/Phase-Flip Codes \& 9-Qubit Shor Code Core\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Quantum Error Correction: 3-Qubit Bit/Phase-Flip Codes \& 9-Qubit Shor Code Core (Shor 1995). Peter W. Shor (Phys. Rev. A 1995) discovered the first quantum error-correcting code, concatenating the 3-qubit bit-flip and 3-qubit phase-flip repetition codes into a 9-qubit code that corrects arbitrary single-qubit Pauli errors (\texttt{I, X, Y, Z}).
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize 3-qubit and 9-qubit quantum state spaces over exact Gaussian integers \texttt{$\mathbb{Z}$[i]}, proving exact recovery for the 3-qubit bit-flip code (\texttt{bitflip\_code\_corrects\_any\_single\_X}), the 3-qubit phase-flip code (\texttt{phaseflip\_code\_corrects\_any\_single\_Z}), and Shor's 9-qubit concatenated code (\texttt{shor\_code\_corrects\_any\_single\_pauli}: exact restoration of \texttt{8 $\cdot$ encodeShor $\alpha$ $\beta$}, up to global phase \texttt{i} for \texttt{Y = i X Z}, for every \texttt{E $\in$ \{I, X, Z, Y\}} on every qubit \texttt{(b, j) $\in$ Fin 3 $\times$ Fin 3}).
+
+\section{Proof Architecture}
+
+Stage 1 applies intra-block bit-flip syndrome recovery across each 3-qubit block, reducing any single-qubit \texttt{X}/\texttt{Z}/\texttt{Y} error to an inter-block phase error on the 3-block logical state, which Stage 2 corrects via Hadamard-conjugated phase-flip recovery.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

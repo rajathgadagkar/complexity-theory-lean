@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 188: Hoeffding-Style Integer MGF Concentration for Bounded Independent Sums\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Hoeffding-Style Integer MGF Concentration for Bounded Independent Sums (Hoeffding 1963). Wassily Hoeffding (1963) proved exponential concentration bounds for sums of independent bounded random variables via the Cramér--Chernoff moment-generating-function (MGF) method.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize exact integer-arithmetic Cramér--Chernoff concentration over finite product spaces: exponential Markov inequality (\texttt{exp\_markov\_bound}), MGF factorization for independent sums (\texttt{mgf\_independent\_product}), exact integer MGF upper bound for symmetric Rademacher variables (\texttt{rademacher\_mgf\_bound}), and the resulting Hoeffding-style exponential tail bound (\texttt{hoeffding\_rademacher\_tail}).
+
+\section{Proof Architecture}
+
+Replacing real exponentials with exact rational/integer powers \texttt{(1 + $\lambda$)\textasciicircum{}k} and \texttt{(1 - $\lambda$)\textasciicircum{}k} preserves exact MGF factorization across independent coordinates and yields a clean, zero-dependency exponential tail bound.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

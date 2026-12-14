@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 196: Randomized Query Complexity Lower Bound for PARITY (Yao's Minimax Core)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Randomized Query Complexity Lower Bound for PARITY (Yao's Minimax Core) (Yao 1977). Andrew C. Yao (FOCS 1977) introduced the minimax principle for randomized complexity, implying that any randomized query algorithm computing \texttt{PARITY\_n} with error \texttt{< 1/2} must make at least \texttt{n} queries in the worst case.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize Boolean decision trees, \texttt{PARITY\_n}, and finite randomized query algorithms, proving that every deterministic decision tree of depth \texttt{< n} errs on exact half of \texttt{\{0, 1\}\textasciicircum{}n} (\texttt{parity\_shallow\_tree\_half\_error}: \texttt{2 * errCount = 2\textasciicircum{}n}) and Yao's Minimax Lower Bound (\texttt{yao\_minimax\_randomized\_parity\_lower\_bound}: every randomized algorithm of depth \texttt{< n} has an input with error rate \texttt{>= 1/2}).
+
+\section{Proof Architecture}
+
+Flipping the first unqueried coordinate \texttt{freeVar(x)} defines a fixed-point-free involution on \texttt{\{0, 1\}\textasciicircum{}n} that preserves the tree's output while flipping \texttt{PARITY\_n}; double-counting across trees and inputs yields Yao's minimax bound.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 200: Quantum Phase Estimation (QPE) Exact Dyadic Eigenphase Recovery\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Quantum Phase Estimation (QPE) Exact Dyadic Eigenphase Recovery (Kitaev 1995, CEMM 1998). Alexei Kitaev (1995) and Richard Cleve, Artur Ekert, Chiara Macchiavello, and Michele Mosca (1998) formulated Quantum Phase Estimation (QPE), using controlled-\texttt{U\textasciicircum{}\{2\textasciicircum{}j\}} phase kickback and the inverse Quantum Fourier Transform to recover eigenphases with exponentially high precision.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize abstract integral domains equipped with a primitive \texttt{N}-th root of unity (\texttt{PrimitiveRootRing}), proving the discrete geometric sum identity (\texttt{geometric\_sum\_root\_of\_unity}), QFT unitarity/orthogonality (\texttt{qft\_unitarity\_orthogonality}), exact dyadic eigenphase recovery (\texttt{qpe\_dyadic\_exact\_recovery}: amplitude \texttt{2\textasciicircum{}t} at \texttt{y = m} and \texttt{0} at every \texttt{y != m}), and a concrete verified \texttt{N = 4} instance over \texttt{$\mathbb{Z}$[i]} (\texttt{gaussIntRoot4}).
+
+\section{Proof Architecture}
+
+Telescoping \texttt{(x - 1) * $\sum$\_\{k=0\}\textasciicircum{}\{N-1\} x\textasciicircum{}k = x\textasciicircum{}N - 1 = 0} over an integral domain forces off-diagonal QFT/QPE amplitudes to vanish whenever \texttt{$\omega$\textasciicircum{}\{m - y\} != 1}, while diagonal terms sum to \texttt{N $\cdot$ 1}.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

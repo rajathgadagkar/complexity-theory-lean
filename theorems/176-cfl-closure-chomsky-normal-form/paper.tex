@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 176: Context-Free Languages: Closure Properties \& Chomsky Normal Form\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Context-Free Languages: Closure Properties \& Chomsky Normal Form (Chomsky 1959). Noam Chomsky (1959) established the normal-form theory of context-free grammars, showing that CFLs are closed under union, concatenation, and Kleene star and that every nonempty-word CFG admits an equivalent Chomsky Normal Form grammar whose derivations of length-n strings have exact parse-tree size 2n - 1.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize context-free grammars and their derivation relations, proving closure of CFLs under union (\texttt{cfl\_closure\_union}), concatenation (\texttt{cfl\_closure\_concat}), and Kleene star (\texttt{cfl\_closure\_star}), together with the exact Chomsky Normal Form derivation-length identity (\texttt{cnf\_derivation\_length\_exact}: every CNF derivation of a terminal word of length n >= 1 uses exactly 2n - 1 rule applications).
+
+\section{Proof Architecture}
+
+Tagged disjoint-union nonterminal renaming separates grammars cleanly for union, concatenation, and star; structural induction on CNF parse trees gives the exact \texttt{2 * w.length - 1} rule count.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

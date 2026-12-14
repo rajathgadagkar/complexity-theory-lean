@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 194: 1-out-of-2 Oblivious Transfer \& Yao's Garbled Gate Correctness Core\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of 1-out-of-2 Oblivious Transfer \& Yao's Garbled Gate Correctness Core (Even--Goldreich--Lempel 1985, Yao 1986). Shimon Even, Oded Goldreich, and Abraham Lempel (1985) formalized 1-out-of-2 Oblivious Transfer (OT), and Andrew C. Yao (FOCS 1986) introduced garbled circuits for secure two-party computation.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize Diffie--Hellman-style 1-out-of-2 OT over prime-order groups and OTP-encrypted Yao garbled gates, proving OT Correctness (\texttt{ot\_correctness}), Perfect Receiver Privacy (\texttt{ot\_receiver\_perfect\_privacy}), Sender Trapdoor Extraction (\texttt{ot\_sender\_trapdoor\_extraction}), Yao Garbled Gate Correctness (\texttt{yao\_garbled\_gate\_correct}), and Inactive-Row Perfect Secrecy (\texttt{yao\_inactive\_row\_perfect\_secrecy}).
+
+\section{Proof Architecture}
+
+In OT, the receiver blinds \texttt{h} by \texttt{g\textasciicircum{}r} on the chosen branch so both \texttt{b=0} and \texttt{b=1} induce identical uniform distributions; in Yao's gate, XOR masking with independent wire labels decrypts the active row exactly while leaving the three inactive rows perfectly uniform.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

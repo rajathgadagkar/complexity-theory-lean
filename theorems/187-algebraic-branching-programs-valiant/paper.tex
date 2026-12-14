@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 187: Algebraic Branching Programs (ABPs) \& Valiant's Formula-to-ABP Simulation\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Algebraic Branching Programs (ABPs) \& Valiant's Formula-to-ABP Simulation (Valiant 1979). Leslie G. Valiant (STOC 1979) introduced Algebraic Branching Programs (ABPs) and proved that every algebraic formula of size \texttt{s} can be simulated by an ABP with at most \texttt{s + 1} vertices via series-parallel composition.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize layered/acyclic Algebraic Branching Programs over an arbitrary commutative ring and algebraic formulas, proving series composition (\texttt{evalABP\_series}), parallel composition (\texttt{evalABP\_parallel}), exact formula-to-ABP semantic equivalence (\texttt{valiant\_formula\_to\_abp\_correct}), and the linear vertex bound (\texttt{valiant\_formula\_to\_abp\_size}).
+
+\section{Proof Architecture}
+
+Recursively compiling constants/variables into 2-vertex single edges, additions into parallel \texttt{s}-\texttt{t} merges, and multiplications into series concatenations yields exact path-sum equality with size bounded linearly by formula size.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

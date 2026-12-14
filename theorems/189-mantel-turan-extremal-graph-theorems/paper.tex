@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 189: Mantel's \& Turán's Extremal Graph Theorems\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Mantel's \& Turán's Extremal Graph Theorems (Mantel 1907, Turán 1941). Willem Mantel (1907) proved that every triangle-free graph on \texttt{n} vertices has at most \texttt{$\lfloor$n$^2$/4$\rfloor$} edges, and Pál Turán (1941) generalized this to \texttt{K\_\{r+1\}}-free graphs, proving \texttt{2r $\cdot$ |E| <= (r - 1) $\cdot$ n$^2$}.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize finite simple graphs, triangle-freeness, and \texttt{K\_\{r+1\}}-freeness, proving Mantel's Theorem (\texttt{mantel\_theorem}: \texttt{4 * edgeCount <= n * n}) and Turán's Theorem (\texttt{turan\_theorem}: \texttt{2 * r * edgeCount <= (r - 1) * n * n} for every \texttt{K\_\{r+1\}}-free graph on \texttt{n} vertices).
+
+\section{Proof Architecture}
+
+Mantel follows directly from summing \texttt{deg(u) + deg(v) <= n} over edges via Cauchy--Schwarz; Turán is proved by induction on \texttt{r} splitting vertices into the maximum-degree neighborhood \texttt{N(v)} (which is \texttt{K\_r}-free) and its complement.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

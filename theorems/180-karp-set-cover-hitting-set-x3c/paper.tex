@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 180: Karp's Set Cover, Hitting Set Duality \& Exact Cover Reductions\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Karp's Set Cover, Hitting Set Duality \& Exact Cover Reductions (Karp 1972). Richard Karp (1972) established the NP-completeness of Set Cover, Hitting Set, and Exact Cover by 3-Sets (X3C) as foundational combinatorial covering problems.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize exact bidirectional reductions connecting hypergraph covering problems: Set Cover $\leftrightarrow$ Hitting Set hypergraph transpose duality (\texttt{setCover\_iff\_hittingSet\_dual}), Vertex Cover $\to$ Set Cover (\texttt{vertexCover\_iff\_setCover}), and Exact Cover by 3-Sets $\to$ Set Cover at the tight threshold \texttt{k = n/3} (\texttt{x3c\_iff\_setCover\_exact}).
+
+\section{Proof Architecture}
+
+Incidence transposition maps sets to elements and elements to star-sets, while cardinality counting on 3-element subsets forces any \texttt{n/3}-set cover of an \texttt{n}-element universe to be pairwise disjoint.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

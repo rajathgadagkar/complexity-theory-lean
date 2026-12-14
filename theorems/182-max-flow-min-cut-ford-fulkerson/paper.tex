@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 182: Max-Flow Min-Cut Theorem (Ford--Fulkerson Augmenting-Path Core)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Max-Flow Min-Cut Theorem (Ford--Fulkerson Augmenting-Path Core) (Ford--Fulkerson 1956). Lester R. Ford Jr. and Delbert R. Fulkerson (1956) proved that the maximum s-t flow value in any capacitated network equals the minimum capacity of an s-t cut, characterized by the absence of residual augmenting paths.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize capacitated flow networks, valid s-t flows, s-t cuts, and residual graphs, proving the Flow-Cut Conservation Identity (\texttt{flow\_value\_eq\_net\_cut}), Weak Duality (\texttt{flow\_le\_cut\_capacity}), and the Ford--Fulkerson Augmenting-Path Min-Cut Theorem (\texttt{no\_augmenting\_path\_implies\_max\_flow\_eq\_min\_cut}: when \texttt{t} is unreachable from \texttt{s} in the residual graph, the reachable set \texttt{S} is a saturated min-cut with \texttt{flowValue = cutCapacity S}).
+
+\section{Proof Architecture}
+
+Summing flow conservation over any s-t cut \texttt{S} cancels internal edges; when \texttt{t} is unreachable from \texttt{s} in the residual graph, every forward edge across \texttt{S} is saturated and every backward edge carries zero flow.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

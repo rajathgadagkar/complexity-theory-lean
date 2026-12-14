@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 197: DPLL Soundness, Completeness \& Equivalence to Tree-Like Resolution\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of DPLL Soundness, Completeness \& Equivalence to Tree-Like Resolution (DPLL 1962). Martin Davis, George Logemann, and Donald Loveland (1962) introduced the DPLL backtracking SAT procedure with unit propagation, whose unsatisfiability traces correspond directly to tree-like resolution refutations.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize CNF formulas, tree-like resolution derivations, and the DPLL procedure with unit propagation and branching, proving Resolution Soundness (\texttt{resTree\_sound}), DPLL Soundness (\texttt{dpll\_sound}), constructive Resolution Refutation Extraction (\texttt{dpll\_unsat\_extracts\_resolution}), and full 3-way equivalence (\texttt{dpll\_complete\_iff\_sat}: DPLL returns \texttt{none} iff \texttt{F} is UNSAT iff \texttt{F} has a tree-like resolution refutation).
+
+\section{Proof Architecture}
+
+Lifting resolution trees across variable restrictions turns each unit-propagation step into a resolution with the unit axiom and each branching step into a resolution combining the \texttt{v = true} and \texttt{v = false} refutations.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

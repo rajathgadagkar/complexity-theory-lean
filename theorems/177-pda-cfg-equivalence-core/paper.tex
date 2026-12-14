@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 177: Pushdown Automata (PDA) $\leftrightarrow$ Context-Free Grammar Equivalence Core\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Pushdown Automata (PDA) $\leftrightarrow$ Context-Free Grammar Equivalence Core (Chomsky 1962, Evey 1963). Noam Chomsky (1962) and R. James Evey (1963) proved that Pushdown Automata accepting by empty stack recognize the exact same class of languages as Context-Free Grammars.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize empty-stack Pushdown Automata and the canonical single-state CFG-to-PDA simulation (\texttt{cfgToPDA}), proving both soundness (\texttt{cfg\_to\_pda\_sound}: every leftmost CFG derivation is simulated by an accepting PDA run) and completeness (\texttt{cfg\_to\_pda\_complete}: every accepting PDA run extracts a valid CFG derivation), yielding the exact equivalence \texttt{cfg\_pda\_equivalence}.
+
+\section{Proof Architecture}
+
+The single-state PDA pushes right-hand sides on nonterminal tops and matches input symbols on terminal tops; mutual induction on derivation steps and stack-emptying runs establishes bidirectional simulation.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

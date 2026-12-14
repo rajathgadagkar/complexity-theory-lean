@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 186: Alon's Combinatorial Nullstellensatz (Non-Vanishing Theorem on Finite Grids)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Alon's Combinatorial Nullstellensatz (Non-Vanishing Theorem on Finite Grids) (Alon 1999). Noga Alon (1999) proved the Combinatorial Nullstellensatz: if a multivariate polynomial over an integral domain has a nonzero maximal-degree monomial \texttt{$\prod$ x\_i\textasciicircum{}\{t\_i\}} and each grid set \texttt{S\_i} has size \texttt{> t\_i}, then the polynomial cannot vanish on the entire Cartesian grid \texttt{$\prod$ S\_i}.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize abstract integral domains and sparse multivariate polynomials (\texttt{MPoly R n}), proving univariate non-vanishing (\texttt{univariate\_nonvanishing}: a nonzero degree-\texttt{d} polynomial cannot vanish on \texttt{d + 1} distinct points) and Alon's full Multivariate Non-Vanishing Theorem (\texttt{alon\_combinatorial\_nullstellensatz}).
+
+\section{Proof Architecture}
+
+Univariate root factoring over an integral domain bounds the number of roots by the degree; induction on the number of variables \texttt{n} decomposes \texttt{f} by powers of \texttt{x\_0}, using the leading coefficient's inductive non-vanishing point to yield a nonzero univariate slice.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

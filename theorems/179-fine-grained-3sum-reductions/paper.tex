@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 179: Fine-Grained 3-SUM Reductions (3-SUM $\leftrightarrow$ 3-Array 3-SUM $\leftrightarrow$ Target-Sum)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Fine-Grained 3-SUM Reductions (3-SUM $\leftrightarrow$ 3-Array 3-SUM $\leftrightarrow$ Target-Sum) (Gajentaan--Overmars 1995, Pătraşcu 2010). Anka Gajentaan and Mark Overmars (1995) introduced 3-SUM-hardness in computational geometry, and Mihai Pătraşcu (STOC 2010) established fine-grained reductions linking 3-SUM, 3-Array 3-SUM, and Target-Sum.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize exact integer-arithmetic fine-grained reductions between 3-SUM, 3-Array 3-SUM, and Target-Sum: \texttt{threeSum\_iff\_threeArray} (exact equivalence via disjoint high-order tag offsets), \texttt{targetSum\_iff\_threeArray\_zero} (exact shift reduction), and \texttt{threeArray\_reduction\_size} (exact linear instance-size preservation).
+
+\section{Proof Architecture}
+
+Tagging the three arrays with modularly separated residue offsets (\texttt{8*a + 1}, \texttt{8*b + 2}, \texttt{8*c - 3}) prevents cross-array false positives while preserving linear array size.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 185: Constant-Depth Threshold Circuits (TC$^0$): Symmetric Functions \& PARITY via Majority Gates\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Constant-Depth Threshold Circuits (TC$^0$): Symmetric Functions \& PARITY via Majority Gates (Chandra--Stockmeyer--Vishkin 1984). Ashok K. Chandra, Larry Stockmeyer, and Uzi Vishkin (SIAM J. Comput. 1984) proved that constant-depth polynomial-size threshold circuits (TC$^0$) compute all symmetric Boolean functions---including PARITY---separating TC$^0$ strictly from AC$^0$.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize depth-2 linear threshold circuits over \texttt{\{0, 1\}\textasciicircum{}n}, proving exact indicator construction (\texttt{exactWeight\_depth2\_threshold}), universal symmetric-function simulation (\texttt{symmetric\_in\_depth2\_tc0}), and explicit depth-2 polynomial-size threshold circuits for \texttt{PARITY\_n} (\texttt{parity\_in\_depth2\_tc0}).
+
+\section{Proof Architecture}
+
+Each Hamming weight \texttt{k} is isolated by the difference of two threshold gates \texttt{[wt(x) >= k]} and \texttt{[wt(x) >= k + 1]}; summing over the accepting weight profile yields a depth-2 threshold circuit for every symmetric function.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

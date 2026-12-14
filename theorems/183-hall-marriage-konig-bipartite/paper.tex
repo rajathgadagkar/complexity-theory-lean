@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 183: Hall's Marriage Theorem \& König's Bipartite Matching--Vertex Cover Duality\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Hall's Marriage Theorem \& König's Bipartite Matching--Vertex Cover Duality (Hall 1935, König 1931). Philip Hall (1935) characterized the existence of left-saturating matchings in bipartite graphs via the neighborhood condition \texttt{|N(S)| >= |S|}, and Dénes König (1931) proved that maximum matching size equals minimum vertex cover size in bipartite graphs.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize bipartite graphs, matchings, and vertex covers, proving Hall's Necessity (\texttt{hall\_necessity}), Hall's Marriage Theorem (\texttt{hall\_marriage\_theorem}: \texttt{|N(S)| >= |S|} for all subsets \texttt{S} implies a left-saturating matching), König Weak Duality (\texttt{konig\_weak\_duality}), and König's Min-Max Theorem (\texttt{konig\_bipartite\_duality}).
+
+\section{Proof Architecture}
+
+Augmenting-path alternating-tree exploration either extends a matching by one edge or produces a tight subset violating Hall's condition (for Hall) and an exact minimum vertex cover of size \texttt{|M|} (for König).
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

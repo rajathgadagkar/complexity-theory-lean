@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 192: Pedersen Commitment Scheme (Perfect Hiding \& Discrete-Log Binding)\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Pedersen Commitment Scheme (Perfect Hiding \& Discrete-Log Binding) (Pedersen 1991). Torben Pryds Pedersen (CRYPTO 1991) introduced the homomorphic commitment scheme \texttt{Com(m, r) = g\textasciicircum{}m h\textasciicircum{}r} over a prime-order cyclic group, simultaneously achieving information-theoretic perfect hiding and computational binding under the Discrete Logarithm assumption.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize prime-order cyclic groups and Pedersen commitments, proving Unique Randomness (\texttt{pedersen\_unique\_randomness}), Information-Theoretic Perfect Hiding (\texttt{pedersen\_perfect\_hiding}: every commitment value is hit by exactly one randomness \texttt{r} for every message \texttt{m}), and Discrete-Log Binding Extraction (\texttt{pedersen\_binding\_extracts\_dlog}: any opening collision \texttt{(m$_1$, r$_1$) != (m$_2$, r$_2$)} explicitly extracts \texttt{x} with \texttt{h = g\textasciicircum{}x}).
+
+\section{Proof Architecture}
+
+Invertibility modulo prime \texttt{q} yields both the unique randomness \texttt{r} for any \texttt{(m, C)} (perfect hiding) and the exact discrete logarithm \texttt{x = (m$_1$ - m$_2$) * (r$_2$ - r$_1$)$^{-1}$ mod q} from any binding collision.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

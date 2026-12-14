@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 178: Horn-SAT Unit-Propagation Completeness \& Minimal Model Characterization\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Horn-SAT Unit-Propagation Completeness \& Minimal Model Characterization (Dowling--Gallier 1984). William F. Dowling and Jean H. Gallier (1984) proved that Horn satisfiability is decidable in linear time via forward-chaining unit propagation, which computes the unique componentwise minimal satisfying model whenever the formula is satisfiable.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize Horn clauses and monotone forward-chaining unit propagation (\texttt{hornClosure}), proving soundness (\texttt{horn\_propagation\_sound}), completeness (\texttt{horn\_sat\_iff\_no\_contradiction}), and the unique minimal-model theorem (\texttt{horn\_minimal\_model}: every satisfying assignment dominates the propagated model pointwise).
+
+\section{Proof Architecture}
+
+Monotone fixed-point iteration over Boolean valuations guarantees that every forced positive variable holds in every model, so the closure either satisfies all clauses (and is pointwise minimal) or falsifies a pure-negative clause (certifying UNSAT).
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 181: Linear Programming Weak Duality \& Complementary Slackness\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Linear Programming Weak Duality \& Complementary Slackness (von Neumann 1947, Gale--Kuhn--Tucker 1951). John von Neumann (1947) and David Gale, Harold W. Kuhn, and Albert W. Tucker (1951) established linear programming duality and the complementary slackness optimality criteria.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize exact integer-valued primal-dual linear programs (\texttt{c\textasciicircum{}T x} subject to \texttt{A x <= b, x >= 0} and dual \texttt{b\textasciicircum{}T y} subject to \texttt{A\textasciicircum{}T y >= c, y >= 0}), proving Weak Duality (\texttt{lp\_weak\_duality}: \texttt{c\textasciicircum{}T x <= b\textasciicircum{}T y}), Zero-Gap Optimality (\texttt{lp\_zero\_gap\_optimal}), and the exact Complementary Slackness characterization (\texttt{lp\_complementary\_slackness\_iff}).
+
+\section{Proof Architecture}
+
+Double-summation interchange \texttt{y\textasciicircum{}T (A x) = (A\textasciicircum{}T y)\textasciicircum{}T x} expresses the duality gap \texttt{b\textasciicircum{}T y - c\textasciicircum{}T x} as a sum of nonnegative products \texttt{(b\_i - (Ax)\_i) y\_i + ((A\textasciicircum{}T y)\_j - c\_j) x\_j}, which vanishes iff every term vanishes.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

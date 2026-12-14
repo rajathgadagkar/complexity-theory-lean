@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 193: Cramer--Damgård--Schoenmakers (CDS) OR-Composition of Sigma Protocols\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Cramer--Damgård--Schoenmakers (CDS) OR-Composition of Sigma Protocols (CDS 1994). Ronald Cramer, Ivan Damgård, and Berry Schoenmakers (CRYPTO 1994) showed how to compose any two Sigma protocols into a witness-indistinguishable Sigma protocol proving knowledge of a witness to \texttt{x$_0$} OR \texttt{x$_1$} via XOR challenge splitting \texttt{e$_0$ $\oplus$ e$_1$ = e}.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize abstract Sigma protocols and the CDS OR-composition, proving Left and Right Completeness (\texttt{cds\_or\_completeness\_left}, \texttt{cds\_or\_completeness\_right}), 2-Transcript Special Soundness (\texttt{cds\_or\_special\_soundness}), Honest-Verifier Zero-Knowledge (\texttt{cds\_or\_hvzk\_simulator\_valid}), and Perfect Witness Indistinguishability (\texttt{cds\_or\_witness\_indistinguishability}).
+
+\section{Proof Architecture}
+
+The real prover simulates the unknown branch with a random challenge \texttt{e\_\{1-b\}} and solves the real branch for \texttt{e\_b = e $\oplus$ e\_\{1-b\}}; in any two accepting transcripts with \texttt{e != e'}, at least one branch has distinct challenges, allowing extraction.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

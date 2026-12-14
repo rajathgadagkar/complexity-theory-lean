@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 198: Clifford+T Gate Algebra over $\mathbb{Z}$[$\sqrt{2}$, i] \& Non-Cliffordness of the T Gate\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Clifford+T Gate Algebra over $\mathbb{Z}$[$\sqrt{2}$, i] \& Non-Cliffordness of the T Gate (Boykin et al. 1999). P. Oscar Boykin, Tal Mor, Matthew Pulver, Vwani Roychowdhury, and Farrokh Vatan (FOCS 1999) established the Clifford+T universal gate set over the cyclotomic ring \texttt{$\mathbb{Z}$[$\omega$]} (\texttt{$\omega$ = e\textasciicircum{}\{i$\pi$/4\}}), where \texttt{T} supplies the essential non-Clifford resource beyond Gottesman--Knill.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize the exact cyclotomic ring \texttt{$\mathbb{Z}$[$\omega$]} (\texttt{$\omega$\textasciicircum{}4 = -1}, \texttt{i = $\omega$\textasciicircum{}2}, \texttt{$\sqrt{2}$ = $\omega$ - $\omega$\textasciicircum{}3}) and 2$\times$2 gate matrices, proving \texttt{zomega\_fundamental\_relations}, \texttt{pauli\_group\_algebra}, \texttt{clifford\_conjugation\_closure} (exact conjugation of all Paulis by \texttt{S} and scaled Hadamard \texttt{H$_2$}), \texttt{t\_gate\_relations} (\texttt{T T$^\dagger$ = I}, \texttt{T$^2$ = S}), and \texttt{t\_gate\_is\_not\_clifford} (\texttt{T X T$^\dagger$ != c $\cdot$ P} for all scalars \texttt{c $\in$ $\mathbb{Z}$[$\omega$]} and all Paulis \texttt{P $\in$ \{I, X, Y, Z\}}).
+
+\section{Proof Architecture}
+
+Exact integer arithmetic in \texttt{$\mathbb{Z}$[$\omega$]} verifies all Pauli and Clifford identities by computation, while comparing the off-diagonal coordinates of \texttt{T X T$^\dagger$} against \texttt{c $\cdot$ P} yields an integer contradiction for every Pauli \texttt{P}.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

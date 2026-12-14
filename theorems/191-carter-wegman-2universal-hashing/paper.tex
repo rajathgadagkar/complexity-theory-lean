@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Theorem 191: Carter--Wegman 2-Universal Hashing \& Expected Collision Bound\\
+\large Zero-Dependency Pure Lean 4 Formalization}
+\author{Rajath Gadagkar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-dependency Lean~4 formalization of Carter--Wegman 2-Universal Hashing \& Expected Collision Bound (Carter--Wegman 1979). J. Lawrence Carter and Mark N. Wegman (JCSS 1979) introduced 2-universal hash families and proved that the affine-mod-prime family \texttt{h\_\{a,b\}(x) = ((ax + b) mod p) mod m} achieves collision probability \texttt{<= 1/m}, yielding low expected collisions and collision-free hashing for \texttt{|S|$^2$ < m}.
+\end{abstract}
+
+\section{Formalized Results}
+
+We formalize abstract 2-universal hash families and the concrete Carter--Wegman prime family, proving the Expected Collision Bound (\texttt{expected\_collisions\_bound}), the FKS Collision-Free Key Existence Lemma (\texttt{exists\_injective\_hash\_when\_small}), and 2-universality of \texttt{h\_\{a,b\}} (\texttt{cw\_prime\_is\_2universal}).
+
+\section{Proof Architecture}
+
+For distinct \texttt{x, y $\in$ Fin p}, the map \texttt{(a, b) $\mapsto$ (ax+b mod p, ay+b mod p)} injects \texttt{cwKeys p} into distinct pairs \texttt{r != s}, and each fixed \texttt{r} has at most \texttt{(p - 1) / m} distinct residues \texttt{s} with \texttt{s $\equiv$ r (mod m)}.
+
+\section{Lean 4 Verification}
+
+Verified in pure Lean~4 (\texttt{leanprover/lean4:v4.36.0}) with zero external dependencies, zero Mathlib, zero \texttt{sorry}, and zero custom axioms.
+
+\end{document}

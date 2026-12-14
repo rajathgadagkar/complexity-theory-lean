@@ -181,6 +181,31 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
 | 173 | **Superdense Coding & Bell-Basis Orthonormality** (Bennett–Wiesner 1992) | [`Theorem.lean`](theorems/173-superdense-coding-bell-basis/Theorem.lean) | [`proof.md`](theorems/173-superdense-coding-bell-basis/proof.md) | [`audit.md`](theorems/173-superdense-coding-bell-basis/audit.md) | [`paper.tex`](theorems/173-superdense-coding-bell-basis/paper.tex) · [`paper.pdf`](theorems/173-superdense-coding-bell-basis/paper.pdf) |
 | 174 | **Shor's Order-Finding-to-Factoring Reduction & QFT Interference Core** (Shor 1994/1997) | [`Theorem.lean`](theorems/174-shor-order-finding-factoring-core/Theorem.lean) | [`proof.md`](theorems/174-shor-order-finding-factoring-core/proof.md) | [`audit.md`](theorems/174-shor-order-finding-factoring-core/audit.md) | [`paper.tex`](theorems/174-shor-order-finding-factoring-core/paper.tex) · [`paper.pdf`](theorems/174-shor-order-finding-factoring-core/paper.pdf) |
 | 175 | **Gottesman–Knill Theorem (Clifford Simulation in Symplectic GF(2)^{2n})** (Gottesman 1998, Aaronson–Gottesman 2004) | [`Theorem.lean`](theorems/175-gottesman-knill-clifford-simulation/Theorem.lean) | [`proof.md`](theorems/175-gottesman-knill-clifford-simulation/proof.md) | [`audit.md`](theorems/175-gottesman-knill-clifford-simulation/audit.md) | [`paper.tex`](theorems/175-gottesman-knill-clifford-simulation/paper.tex) · [`paper.pdf`](theorems/175-gottesman-knill-clifford-simulation/paper.pdf) |
+| 176 | **Context-Free Languages: Closure Properties & Chomsky Normal Form** (Chomsky 1959) | [`Theorem.lean`](theorems/176-cfl-closure-chomsky-normal-form/Theorem.lean) | [`proof.md`](theorems/176-cfl-closure-chomsky-normal-form/proof.md) | [`audit.md`](theorems/176-cfl-closure-chomsky-normal-form/audit.md) | [`paper.tex`](theorems/176-cfl-closure-chomsky-normal-form/paper.tex) · [`paper.pdf`](theorems/176-cfl-closure-chomsky-normal-form/paper.pdf) |
+| 177 | **Pushdown Automata (PDA) ↔ Context-Free Grammar Equivalence Core** (Chomsky 1962, Evey 1963) | [`Theorem.lean`](theorems/177-pda-cfg-equivalence-core/Theorem.lean) | [`proof.md`](theorems/177-pda-cfg-equivalence-core/proof.md) | [`audit.md`](theorems/177-pda-cfg-equivalence-core/audit.md) | [`paper.tex`](theorems/177-pda-cfg-equivalence-core/paper.tex) · [`paper.pdf`](theorems/177-pda-cfg-equivalence-core/paper.pdf) |
+| 178 | **Horn-SAT Unit-Propagation Completeness & Minimal Model Characterization** (Dowling–Gallier 1984) | [`Theorem.lean`](theorems/178-horn-sat-unit-propagation/Theorem.lean) | [`proof.md`](theorems/178-horn-sat-unit-propagation/proof.md) | [`audit.md`](theorems/178-horn-sat-unit-propagation/audit.md) | [`paper.tex`](theorems/178-horn-sat-unit-propagation/paper.tex) · [`paper.pdf`](theorems/178-horn-sat-unit-propagation/paper.pdf) |
+| 179 | **Fine-Grained 3-SUM Reductions (3-SUM ↔ 3-Array 3-SUM ↔ Target-Sum)** (Gajentaan–Overmars 1995, Pătraşcu 2010) | [`Theorem.lean`](theorems/179-fine-grained-3sum-reductions/Theorem.lean) | [`proof.md`](theorems/179-fine-grained-3sum-reductions/proof.md) | [`audit.md`](theorems/179-fine-grained-3sum-reductions/audit.md) | [`paper.tex`](theorems/179-fine-grained-3sum-reductions/paper.tex) · [`paper.pdf`](theorems/179-fine-grained-3sum-reductions/paper.pdf) |
+| 180 | **Karp's Set Cover, Hitting Set Duality & Exact Cover Reductions** (Karp 1972) | [`Theorem.lean`](theorems/180-karp-set-cover-hitting-set-x3c/Theorem.lean) | [`proof.md`](theorems/180-karp-set-cover-hitting-set-x3c/proof.md) | [`audit.md`](theorems/180-karp-set-cover-hitting-set-x3c/audit.md) | [`paper.tex`](theorems/180-karp-set-cover-hitting-set-x3c/paper.tex) · [`paper.pdf`](theorems/180-karp-set-cover-hitting-set-x3c/paper.pdf) |
+| 181 | **Linear Programming Weak Duality & Complementary Slackness** (von Neumann 1947, Gale–Kuhn–Tucker 1951) | [`Theorem.lean`](theorems/181-lp-weak-duality-complementary-slackness/Theorem.lean) | [`proof.md`](theorems/181-lp-weak-duality-complementary-slackness/proof.md) | [`audit.md`](theorems/181-lp-weak-duality-complementary-slackness/audit.md) | [`paper.tex`](theorems/181-lp-weak-duality-complementary-slackness/paper.tex) · [`paper.pdf`](theorems/181-lp-weak-duality-complementary-slackness/paper.pdf) |
+| 182 | **Max-Flow Min-Cut Theorem (Ford–Fulkerson Augmenting-Path Core)** (Ford–Fulkerson 1956) | [`Theorem.lean`](theorems/182-max-flow-min-cut-ford-fulkerson/Theorem.lean) | [`proof.md`](theorems/182-max-flow-min-cut-ford-fulkerson/proof.md) | [`audit.md`](theorems/182-max-flow-min-cut-ford-fulkerson/audit.md) | [`paper.tex`](theorems/182-max-flow-min-cut-ford-fulkerson/paper.tex) · [`paper.pdf`](theorems/182-max-flow-min-cut-ford-fulkerson/paper.pdf) |
+| 183 | **Hall's Marriage Theorem & König's Bipartite Matching–Vertex Cover Duality** (Hall 1935, König 1931) | [`Theorem.lean`](theorems/183-hall-marriage-konig-bipartite/Theorem.lean) | [`proof.md`](theorems/183-hall-marriage-konig-bipartite/proof.md) | [`audit.md`](theorems/183-hall-marriage-konig-bipartite/audit.md) | [`paper.tex`](theorems/183-hall-marriage-konig-bipartite/paper.tex) · [`paper.pdf`](theorems/183-hall-marriage-konig-bipartite/paper.pdf) |
+| 184 | **Monotone Karchmer–Wigderson Games (Monotone Formula Depth = Monotone KW Communication)** (Karchmer–Wigderson 1988) | [`Theorem.lean`](theorems/184-monotone-karchmer-wigderson-games/Theorem.lean) | [`proof.md`](theorems/184-monotone-karchmer-wigderson-games/proof.md) | [`audit.md`](theorems/184-monotone-karchmer-wigderson-games/audit.md) | [`paper.tex`](theorems/184-monotone-karchmer-wigderson-games/paper.tex) · [`paper.pdf`](theorems/184-monotone-karchmer-wigderson-games/paper.pdf) |
+| 185 | **Constant-Depth Threshold Circuits (TC⁰): Symmetric Functions & PARITY via Majority Gates** (Chandra–Stockmeyer–Vishkin 1984) | [`Theorem.lean`](theorems/185-tc0-threshold-circuits-symmetric-parity/Theorem.lean) | [`proof.md`](theorems/185-tc0-threshold-circuits-symmetric-parity/proof.md) | [`audit.md`](theorems/185-tc0-threshold-circuits-symmetric-parity/audit.md) | [`paper.tex`](theorems/185-tc0-threshold-circuits-symmetric-parity/paper.tex) · [`paper.pdf`](theorems/185-tc0-threshold-circuits-symmetric-parity/paper.pdf) |
+| 186 | **Alon's Combinatorial Nullstellensatz (Non-Vanishing Theorem on Finite Grids)** (Alon 1999) | [`Theorem.lean`](theorems/186-alon-combinatorial-nullstellensatz/Theorem.lean) | [`proof.md`](theorems/186-alon-combinatorial-nullstellensatz/proof.md) | [`audit.md`](theorems/186-alon-combinatorial-nullstellensatz/audit.md) | [`paper.tex`](theorems/186-alon-combinatorial-nullstellensatz/paper.tex) · [`paper.pdf`](theorems/186-alon-combinatorial-nullstellensatz/paper.pdf) |
+| 187 | **Algebraic Branching Programs (ABPs) & Valiant's Formula-to-ABP Simulation** (Valiant 1979) | [`Theorem.lean`](theorems/187-algebraic-branching-programs-valiant/Theorem.lean) | [`proof.md`](theorems/187-algebraic-branching-programs-valiant/proof.md) | [`audit.md`](theorems/187-algebraic-branching-programs-valiant/audit.md) | [`paper.tex`](theorems/187-algebraic-branching-programs-valiant/paper.tex) · [`paper.pdf`](theorems/187-algebraic-branching-programs-valiant/paper.pdf) |
+| 188 | **Hoeffding-Style Integer MGF Concentration for Bounded Independent Sums** (Hoeffding 1963) | [`Theorem.lean`](theorems/188-hoeffding-integer-mgf-concentration/Theorem.lean) | [`proof.md`](theorems/188-hoeffding-integer-mgf-concentration/proof.md) | [`audit.md`](theorems/188-hoeffding-integer-mgf-concentration/audit.md) | [`paper.tex`](theorems/188-hoeffding-integer-mgf-concentration/paper.tex) · [`paper.pdf`](theorems/188-hoeffding-integer-mgf-concentration/paper.pdf) |
+| 189 | **Mantel's & Turán's Extremal Graph Theorems** (Mantel 1907, Turán 1941) | [`Theorem.lean`](theorems/189-mantel-turan-extremal-graph-theorems/Theorem.lean) | [`proof.md`](theorems/189-mantel-turan-extremal-graph-theorems/proof.md) | [`audit.md`](theorems/189-mantel-turan-extremal-graph-theorems/audit.md) | [`paper.tex`](theorems/189-mantel-turan-extremal-graph-theorems/paper.tex) · [`paper.pdf`](theorems/189-mantel-turan-extremal-graph-theorems/paper.pdf) |
+| 190 | **Ramsey's Theorem & the Erdős–Szekeres Binomial Upper Bound** (Ramsey 1930, Erdős–Szekeres 1935) | [`Theorem.lean`](theorems/190-ramsey-erdos-szekeres-bound/Theorem.lean) | [`proof.md`](theorems/190-ramsey-erdos-szekeres-bound/proof.md) | [`audit.md`](theorems/190-ramsey-erdos-szekeres-bound/audit.md) | [`paper.tex`](theorems/190-ramsey-erdos-szekeres-bound/paper.tex) · [`paper.pdf`](theorems/190-ramsey-erdos-szekeres-bound/paper.pdf) |
+| 191 | **Carter–Wegman 2-Universal Hashing & Expected Collision Bound** (Carter–Wegman 1979) | [`Theorem.lean`](theorems/191-carter-wegman-2universal-hashing/Theorem.lean) | [`proof.md`](theorems/191-carter-wegman-2universal-hashing/proof.md) | [`audit.md`](theorems/191-carter-wegman-2universal-hashing/audit.md) | [`paper.tex`](theorems/191-carter-wegman-2universal-hashing/paper.tex) · [`paper.pdf`](theorems/191-carter-wegman-2universal-hashing/paper.pdf) |
+| 192 | **Pedersen Commitment Scheme (Perfect Hiding & Discrete-Log Binding)** (Pedersen 1991) | [`Theorem.lean`](theorems/192-pedersen-commitment-hiding-binding/Theorem.lean) | [`proof.md`](theorems/192-pedersen-commitment-hiding-binding/proof.md) | [`audit.md`](theorems/192-pedersen-commitment-hiding-binding/audit.md) | [`paper.tex`](theorems/192-pedersen-commitment-hiding-binding/paper.tex) · [`paper.pdf`](theorems/192-pedersen-commitment-hiding-binding/paper.pdf) |
+| 193 | **Cramer–Damgård–Schoenmakers (CDS) OR-Composition of Sigma Protocols** (CDS 1994) | [`Theorem.lean`](theorems/193-cds-sigma-or-composition/Theorem.lean) | [`proof.md`](theorems/193-cds-sigma-or-composition/proof.md) | [`audit.md`](theorems/193-cds-sigma-or-composition/audit.md) | [`paper.tex`](theorems/193-cds-sigma-or-composition/paper.tex) · [`paper.pdf`](theorems/193-cds-sigma-or-composition/paper.pdf) |
+| 194 | **1-out-of-2 Oblivious Transfer & Yao's Garbled Gate Correctness Core** (Even–Goldreich–Lempel 1985, Yao 1986) | [`Theorem.lean`](theorems/194-oblivious-transfer-yao-garbled-gate/Theorem.lean) | [`proof.md`](theorems/194-oblivious-transfer-yao-garbled-gate/proof.md) | [`audit.md`](theorems/194-oblivious-transfer-yao-garbled-gate/audit.md) | [`paper.tex`](theorems/194-oblivious-transfer-yao-garbled-gate/paper.tex) · [`paper.pdf`](theorems/194-oblivious-transfer-yao-garbled-gate/paper.pdf) |
+| 195 | **Büchi–Elgot–Trakhtenbrot Core (DFA Acceptance Defined in Existential MSO Logic)** (Büchi 1960, Elgot 1961, Trakhtenbrot 1961) | [`Theorem.lean`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/Theorem.lean) | [`proof.md`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/proof.md) | [`audit.md`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/audit.md) | [`paper.tex`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/paper.tex) · [`paper.pdf`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/paper.pdf) |
+| 196 | **Randomized Query Complexity Lower Bound for PARITY (Yao's Minimax Core)** (Yao 1977) | [`Theorem.lean`](theorems/196-randomized-query-parity-lower-bound/Theorem.lean) | [`proof.md`](theorems/196-randomized-query-parity-lower-bound/proof.md) | [`audit.md`](theorems/196-randomized-query-parity-lower-bound/audit.md) | [`paper.tex`](theorems/196-randomized-query-parity-lower-bound/paper.tex) · [`paper.pdf`](theorems/196-randomized-query-parity-lower-bound/paper.pdf) |
+| 197 | **DPLL Soundness, Completeness & Equivalence to Tree-Like Resolution** (DPLL 1962) | [`Theorem.lean`](theorems/197-dpll-soundness-completeness-resolution/Theorem.lean) | [`proof.md`](theorems/197-dpll-soundness-completeness-resolution/proof.md) | [`audit.md`](theorems/197-dpll-soundness-completeness-resolution/audit.md) | [`paper.tex`](theorems/197-dpll-soundness-completeness-resolution/paper.tex) · [`paper.pdf`](theorems/197-dpll-soundness-completeness-resolution/paper.pdf) |
+| 198 | **Clifford+T Gate Algebra over ℤ[√2, i] & Non-Cliffordness of the T Gate** (Boykin et al. 1999) | [`Theorem.lean`](theorems/198-clifford-t-gate-algebra-non-clifford/Theorem.lean) | [`proof.md`](theorems/198-clifford-t-gate-algebra-non-clifford/proof.md) | [`audit.md`](theorems/198-clifford-t-gate-algebra-non-clifford/audit.md) | [`paper.tex`](theorems/198-clifford-t-gate-algebra-non-clifford/paper.tex) · [`paper.pdf`](theorems/198-clifford-t-gate-algebra-non-clifford/paper.pdf) |
+| 199 | **Quantum Error Correction: 3-Qubit Bit/Phase-Flip Codes & 9-Qubit Shor Code Core** (Shor 1995) | [`Theorem.lean`](theorems/199-quantum-error-correction-shor-code/Theorem.lean) | [`proof.md`](theorems/199-quantum-error-correction-shor-code/proof.md) | [`audit.md`](theorems/199-quantum-error-correction-shor-code/audit.md) | [`paper.tex`](theorems/199-quantum-error-correction-shor-code/paper.tex) · [`paper.pdf`](theorems/199-quantum-error-correction-shor-code/paper.pdf) |
+| 200 | **Quantum Phase Estimation (QPE) Exact Dyadic Eigenphase Recovery** (Kitaev 1995, CEMM 1998) | [`Theorem.lean`](theorems/200-quantum-phase-estimation-dyadic/Theorem.lean) | [`proof.md`](theorems/200-quantum-phase-estimation-dyadic/proof.md) | [`audit.md`](theorems/200-quantum-phase-estimation-dyadic/audit.md) | [`paper.tex`](theorems/200-quantum-phase-estimation-dyadic/paper.tex) · [`paper.pdf`](theorems/200-quantum-phase-estimation-dyadic/paper.pdf) |
 
 ---
 
@@ -1593,11 +1618,186 @@ A modular, zero-dependency **Lean 4** library of machine-checked proofs in **com
   - `cliffordH_preserves_symp`, `cliffordS_preserves_symp`, `cliffordCNOT_preserves_symp`, `clifford_circuit_preserves_symp`, `clifford_circuit_linear`, `clifford_circuit_invertible`, & `stabilizer_tableau_invariant`: Symplectic inner-product preservation, GF(2)-linearity, invertibility, and commuting-tableau invariance for arbitrary Clifford circuits.
 - **Proof Architecture & Axioms:** H, S, linearity, and invertibility use `[propext]` / `[propext, Quot.sound]`; CNOT and circuit tableau invariance use `[propext, Classical.choice, Quot.sound]`.
 
+### 176. Context-Free Languages: Closure Properties & Chomsky Normal Form
+- **Directory:** [`theorems/176-cfl-closure-chomsky-normal-form/`](theorems/176-cfl-closure-chomsky-normal-form/)
+- **Historical Context:** Noam Chomsky (1959) established the normal-form theory of context-free grammars, showing that CFLs are closed under union, concatenation, and Kleene star and that every nonempty-word CFG admits an equivalent Chomsky Normal Form grammar whose derivations of length-n strings have exact parse-tree size 2n - 1.
+- **Formalized Statements:**
+  - We formalize context-free grammars and their derivation relations, proving closure of CFLs under union (`cfl_closure_union`), concatenation (`cfl_closure_concat`), and Kleene star (`cfl_closure_star`), together with the exact Chomsky Normal Form derivation-length identity (`cnf_derivation_length_exact`: every CNF derivation of a terminal word of length n >= 1 uses exactly 2n - 1 rule applications).
+- **Proof Architecture & Axioms:** Tagged disjoint-union nonterminal renaming separates grammars cleanly for union, concatenation, and star; structural induction on CNF parse trees gives the exact `2 * w.length - 1` rule count. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 177. Pushdown Automata (PDA) ↔ Context-Free Grammar Equivalence Core
+- **Directory:** [`theorems/177-pda-cfg-equivalence-core/`](theorems/177-pda-cfg-equivalence-core/)
+- **Historical Context:** Noam Chomsky (1962) and R. James Evey (1963) proved that Pushdown Automata accepting by empty stack recognize the exact same class of languages as Context-Free Grammars.
+- **Formalized Statements:**
+  - We formalize empty-stack Pushdown Automata and the canonical single-state CFG-to-PDA simulation (`cfgToPDA`), proving both soundness (`cfg_to_pda_sound`: every leftmost CFG derivation is simulated by an accepting PDA run) and completeness (`cfg_to_pda_complete`: every accepting PDA run extracts a valid CFG derivation), yielding the exact equivalence `cfg_pda_equivalence`.
+- **Proof Architecture & Axioms:** The single-state PDA pushes right-hand sides on nonterminal tops and matches input symbols on terminal tops; mutual induction on derivation steps and stack-emptying runs establishes bidirectional simulation. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 178. Horn-SAT Unit-Propagation Completeness & Minimal Model Characterization
+- **Directory:** [`theorems/178-horn-sat-unit-propagation/`](theorems/178-horn-sat-unit-propagation/)
+- **Historical Context:** William F. Dowling and Jean H. Gallier (1984) proved that Horn satisfiability is decidable in linear time via forward-chaining unit propagation, which computes the unique componentwise minimal satisfying model whenever the formula is satisfiable.
+- **Formalized Statements:**
+  - We formalize Horn clauses and monotone forward-chaining unit propagation (`hornClosure`), proving soundness (`horn_propagation_sound`), completeness (`horn_sat_iff_no_contradiction`), and the unique minimal-model theorem (`horn_minimal_model`: every satisfying assignment dominates the propagated model pointwise).
+- **Proof Architecture & Axioms:** Monotone fixed-point iteration over Boolean valuations guarantees that every forced positive variable holds in every model, so the closure either satisfies all clauses (and is pointwise minimal) or falsifies a pure-negative clause (certifying UNSAT). **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 179. Fine-Grained 3-SUM Reductions (3-SUM ↔ 3-Array 3-SUM ↔ Target-Sum)
+- **Directory:** [`theorems/179-fine-grained-3sum-reductions/`](theorems/179-fine-grained-3sum-reductions/)
+- **Historical Context:** Anka Gajentaan and Mark Overmars (1995) introduced 3-SUM-hardness in computational geometry, and Mihai Pătraşcu (STOC 2010) established fine-grained reductions linking 3-SUM, 3-Array 3-SUM, and Target-Sum.
+- **Formalized Statements:**
+  - We formalize exact integer-arithmetic fine-grained reductions between 3-SUM, 3-Array 3-SUM, and Target-Sum: `threeSum_iff_threeArray` (exact equivalence via disjoint high-order tag offsets), `targetSum_iff_threeArray_zero` (exact shift reduction), and `threeArray_reduction_size` (exact linear instance-size preservation).
+- **Proof Architecture & Axioms:** Tagging the three arrays with modularly separated residue offsets (`8*a + 1`, `8*b + 2`, `8*c - 3`) prevents cross-array false positives while preserving linear array size. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 180. Karp's Set Cover, Hitting Set Duality & Exact Cover Reductions
+- **Directory:** [`theorems/180-karp-set-cover-hitting-set-x3c/`](theorems/180-karp-set-cover-hitting-set-x3c/)
+- **Historical Context:** Richard Karp (1972) established the NP-completeness of Set Cover, Hitting Set, and Exact Cover by 3-Sets (X3C) as foundational combinatorial covering problems.
+- **Formalized Statements:**
+  - We formalize exact bidirectional reductions connecting hypergraph covering problems: Set Cover ↔ Hitting Set hypergraph transpose duality (`setCover_iff_hittingSet_dual`), Vertex Cover → Set Cover (`vertexCover_iff_setCover`), and Exact Cover by 3-Sets → Set Cover at the tight threshold `k = n/3` (`x3c_iff_setCover_exact`).
+- **Proof Architecture & Axioms:** Incidence transposition maps sets to elements and elements to star-sets, while cardinality counting on 3-element subsets forces any `n/3`-set cover of an `n`-element universe to be pairwise disjoint. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 181. Linear Programming Weak Duality & Complementary Slackness
+- **Directory:** [`theorems/181-lp-weak-duality-complementary-slackness/`](theorems/181-lp-weak-duality-complementary-slackness/)
+- **Historical Context:** John von Neumann (1947) and David Gale, Harold W. Kuhn, and Albert W. Tucker (1951) established linear programming duality and the complementary slackness optimality criteria.
+- **Formalized Statements:**
+  - We formalize exact integer-valued primal-dual linear programs (`c^T x` subject to `A x <= b, x >= 0` and dual `b^T y` subject to `A^T y >= c, y >= 0`), proving Weak Duality (`lp_weak_duality`: `c^T x <= b^T y`), Zero-Gap Optimality (`lp_zero_gap_optimal`), and the exact Complementary Slackness characterization (`lp_complementary_slackness_iff`).
+- **Proof Architecture & Axioms:** Double-summation interchange `y^T (A x) = (A^T y)^T x` expresses the duality gap `b^T y - c^T x` as a sum of nonnegative products `(b_i - (Ax)_i) y_i + ((A^T y)_j - c_j) x_j`, which vanishes iff every term vanishes. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 182. Max-Flow Min-Cut Theorem (Ford–Fulkerson Augmenting-Path Core)
+- **Directory:** [`theorems/182-max-flow-min-cut-ford-fulkerson/`](theorems/182-max-flow-min-cut-ford-fulkerson/)
+- **Historical Context:** Lester R. Ford Jr. and Delbert R. Fulkerson (1956) proved that the maximum s-t flow value in any capacitated network equals the minimum capacity of an s-t cut, characterized by the absence of residual augmenting paths.
+- **Formalized Statements:**
+  - We formalize capacitated flow networks, valid s-t flows, s-t cuts, and residual graphs, proving the Flow-Cut Conservation Identity (`flow_value_eq_net_cut`), Weak Duality (`flow_le_cut_capacity`), and the Ford–Fulkerson Augmenting-Path Min-Cut Theorem (`no_augmenting_path_implies_max_flow_eq_min_cut`: when `t` is unreachable from `s` in the residual graph, the reachable set `S` is a saturated min-cut with `flowValue = cutCapacity S`).
+- **Proof Architecture & Axioms:** Summing flow conservation over any s-t cut `S` cancels internal edges; when `t` is unreachable from `s` in the residual graph, every forward edge across `S` is saturated and every backward edge carries zero flow. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 183. Hall's Marriage Theorem & König's Bipartite Matching–Vertex Cover Duality
+- **Directory:** [`theorems/183-hall-marriage-konig-bipartite/`](theorems/183-hall-marriage-konig-bipartite/)
+- **Historical Context:** Philip Hall (1935) characterized the existence of left-saturating matchings in bipartite graphs via the neighborhood condition `|N(S)| >= |S|`, and Dénes König (1931) proved that maximum matching size equals minimum vertex cover size in bipartite graphs.
+- **Formalized Statements:**
+  - We formalize bipartite graphs, matchings, and vertex covers, proving Hall's Necessity (`hall_necessity`), Hall's Marriage Theorem (`hall_marriage_theorem`: `|N(S)| >= |S|` for all subsets `S` implies a left-saturating matching), König Weak Duality (`konig_weak_duality`), and König's Min-Max Theorem (`konig_bipartite_duality`).
+- **Proof Architecture & Axioms:** Augmenting-path alternating-tree exploration either extends a matching by one edge or produces a tight subset violating Hall's condition (for Hall) and an exact minimum vertex cover of size `|M|` (for König). Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 184. Monotone Karchmer–Wigderson Games (Monotone Formula Depth = Monotone KW Communication)
+- **Directory:** [`theorems/184-monotone-karchmer-wigderson-games/`](theorems/184-monotone-karchmer-wigderson-games/)
+- **Historical Context:** Mauricio Karchmer and Avi Wigderson (STOC 1988) proved that the minimum depth of a monotone Boolean formula computing a monotone function `f` equals the deterministic communication complexity of the monotone KW relation `KW_f^+`.
+- **Formalized Statements:**
+  - We formalize monotone Boolean formulas and deterministic monotone Karchmer–Wigderson communication protocols, proving both directions of the exact depth-communication equivalence: `monotone_formula_to_kw_protocol` (depth-`d` formula yields `d`-round protocol) and `kw_protocol_to_monotone_formula` (`d`-round protocol yields depth-`d` formula), combined in `monotone_karchmer_wigderson_equivalence`.
+- **Proof Architecture & Axioms:** Structural induction translates AND/OR gates into Bob/Alice single-bit messages preserving `(f(x)=1, f(y)=0)`, and conversely compiles each protocol node into a monotone AND/OR gate with exact depth preservation. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 185. Constant-Depth Threshold Circuits (TC⁰): Symmetric Functions & PARITY via Majority Gates
+- **Directory:** [`theorems/185-tc0-threshold-circuits-symmetric-parity/`](theorems/185-tc0-threshold-circuits-symmetric-parity/)
+- **Historical Context:** Ashok K. Chandra, Larry Stockmeyer, and Uzi Vishkin (SIAM J. Comput. 1984) proved that constant-depth polynomial-size threshold circuits (TC⁰) compute all symmetric Boolean functions—including PARITY—separating TC⁰ strictly from AC⁰.
+- **Formalized Statements:**
+  - We formalize depth-2 linear threshold circuits over `{0, 1}^n`, proving exact indicator construction (`exactWeight_depth2_threshold`), universal symmetric-function simulation (`symmetric_in_depth2_tc0`), and explicit depth-2 polynomial-size threshold circuits for `PARITY_n` (`parity_in_depth2_tc0`).
+- **Proof Architecture & Axioms:** Each Hamming weight `k` is isolated by the difference of two threshold gates `[wt(x) >= k]` and `[wt(x) >= k + 1]`; summing over the accepting weight profile yields a depth-2 threshold circuit for every symmetric function. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 186. Alon's Combinatorial Nullstellensatz (Non-Vanishing Theorem on Finite Grids)
+- **Directory:** [`theorems/186-alon-combinatorial-nullstellensatz/`](theorems/186-alon-combinatorial-nullstellensatz/)
+- **Historical Context:** Noga Alon (1999) proved the Combinatorial Nullstellensatz: if a multivariate polynomial over an integral domain has a nonzero maximal-degree monomial `∏ x_i^{t_i}` and each grid set `S_i` has size `> t_i`, then the polynomial cannot vanish on the entire Cartesian grid `∏ S_i`.
+- **Formalized Statements:**
+  - We formalize abstract integral domains and sparse multivariate polynomials (`MPoly R n`), proving univariate non-vanishing (`univariate_nonvanishing`: a nonzero degree-`d` polynomial cannot vanish on `d + 1` distinct points) and Alon's full Multivariate Non-Vanishing Theorem (`alon_combinatorial_nullstellensatz`).
+- **Proof Architecture & Axioms:** Univariate root factoring over an integral domain bounds the number of roots by the degree; induction on the number of variables `n` decomposes `f` by powers of `x_0`, using the leading coefficient's inductive non-vanishing point to yield a nonzero univariate slice. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 187. Algebraic Branching Programs (ABPs) & Valiant's Formula-to-ABP Simulation
+- **Directory:** [`theorems/187-algebraic-branching-programs-valiant/`](theorems/187-algebraic-branching-programs-valiant/)
+- **Historical Context:** Leslie G. Valiant (STOC 1979) introduced Algebraic Branching Programs (ABPs) and proved that every algebraic formula of size `s` can be simulated by an ABP with at most `s + 1` vertices via series-parallel composition.
+- **Formalized Statements:**
+  - We formalize layered/acyclic Algebraic Branching Programs over an arbitrary commutative ring and algebraic formulas, proving series composition (`evalABP_series`), parallel composition (`evalABP_parallel`), exact formula-to-ABP semantic equivalence (`valiant_formula_to_abp_correct`), and the linear vertex bound (`valiant_formula_to_abp_size`).
+- **Proof Architecture & Axioms:** Recursively compiling constants/variables into 2-vertex single edges, additions into parallel `s`-`t` merges, and multiplications into series concatenations yields exact path-sum equality with size bounded linearly by formula size. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 188. Hoeffding-Style Integer MGF Concentration for Bounded Independent Sums
+- **Directory:** [`theorems/188-hoeffding-integer-mgf-concentration/`](theorems/188-hoeffding-integer-mgf-concentration/)
+- **Historical Context:** Wassily Hoeffding (1963) proved exponential concentration bounds for sums of independent bounded random variables via the Cramér–Chernoff moment-generating-function (MGF) method.
+- **Formalized Statements:**
+  - We formalize exact integer-arithmetic Cramér–Chernoff concentration over finite product spaces: exponential Markov inequality (`exp_markov_bound`), MGF factorization for independent sums (`mgf_independent_product`), exact integer MGF upper bound for symmetric Rademacher variables (`rademacher_mgf_bound`), and the resulting Hoeffding-style exponential tail bound (`hoeffding_rademacher_tail`).
+- **Proof Architecture & Axioms:** Replacing real exponentials with exact rational/integer powers `(1 + λ)^k` and `(1 - λ)^k` preserves exact MGF factorization across independent coordinates and yields a clean, zero-dependency exponential tail bound. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 189. Mantel's & Turán's Extremal Graph Theorems
+- **Directory:** [`theorems/189-mantel-turan-extremal-graph-theorems/`](theorems/189-mantel-turan-extremal-graph-theorems/)
+- **Historical Context:** Willem Mantel (1907) proved that every triangle-free graph on `n` vertices has at most `⌊n²/4⌋` edges, and Pál Turán (1941) generalized this to `K_{r+1}`-free graphs, proving `2r · |E| <= (r - 1) · n²`.
+- **Formalized Statements:**
+  - We formalize finite simple graphs, triangle-freeness, and `K_{r+1}`-freeness, proving Mantel's Theorem (`mantel_theorem`: `4 * edgeCount <= n * n`) and Turán's Theorem (`turan_theorem`: `2 * r * edgeCount <= (r - 1) * n * n` for every `K_{r+1}`-free graph on `n` vertices).
+- **Proof Architecture & Axioms:** Mantel follows directly from summing `deg(u) + deg(v) <= n` over edges via Cauchy–Schwarz; Turán is proved by induction on `r` splitting vertices into the maximum-degree neighborhood `N(v)` (which is `K_r`-free) and its complement. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 190. Ramsey's Theorem & the Erdős–Szekeres Binomial Upper Bound
+- **Directory:** [`theorems/190-ramsey-erdos-szekeres-bound/`](theorems/190-ramsey-erdos-szekeres-bound/)
+- **Historical Context:** Frank P. Ramsey (1930) proved that every sufficiently large 2-colored complete graph contains a monochromatic clique, and Paul Erdős and George Szekeres (1935) established the explicit binomial upper bound `R(s, t) <= C(s + t - 2, s - 1)`.
+- **Formalized Statements:**
+  - We formalize 2-edge-colorings of `Fin n`, monochromatic cliques, and binomial coefficients, proving the pigeonhole neighborhood recurrence (`ramsey_recurrence`) and the full Erdős–Szekeres Ramsey Theorem (`ramsey_erdos_szekeres_bound`: every 2-coloring of `Fin (choose (s + t - 2) (s - 1))` contains either a red `s`-clique or a blue `t`-clique).
+- **Proof Architecture & Axioms:** Double induction on `s + t` picks a pivot vertex and applies the pigeonhole principle to its red and blue neighborhoods, using Pascal's identity `C(s+t-2, s-1) = C(s+t-3, s-2) + C(s+t-3, s-1)` to recurse on the larger color class. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 191. Carter–Wegman 2-Universal Hashing & Expected Collision Bound
+- **Directory:** [`theorems/191-carter-wegman-2universal-hashing/`](theorems/191-carter-wegman-2universal-hashing/)
+- **Historical Context:** J. Lawrence Carter and Mark N. Wegman (JCSS 1979) introduced 2-universal hash families and proved that the affine-mod-prime family `h_{a,b}(x) = ((ax + b) mod p) mod m` achieves collision probability `<= 1/m`, yielding low expected collisions and collision-free hashing for `|S|² < m`.
+- **Formalized Statements:**
+  - We formalize abstract 2-universal hash families and the concrete Carter–Wegman prime family, proving the Expected Collision Bound (`expected_collisions_bound`), the FKS Collision-Free Key Existence Lemma (`exists_injective_hash_when_small`), and 2-universality of `h_{a,b}` (`cw_prime_is_2universal`).
+- **Proof Architecture & Axioms:** For distinct `x, y ∈ Fin p`, the map `(a, b) ↦ (ax+b mod p, ay+b mod p)` injects `cwKeys p` into distinct pairs `r != s`, and each fixed `r` has at most `(p - 1) / m` distinct residues `s` with `s ≡ r (mod m)`. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 192. Pedersen Commitment Scheme (Perfect Hiding & Discrete-Log Binding)
+- **Directory:** [`theorems/192-pedersen-commitment-hiding-binding/`](theorems/192-pedersen-commitment-hiding-binding/)
+- **Historical Context:** Torben Pryds Pedersen (CRYPTO 1991) introduced the homomorphic commitment scheme `Com(m, r) = g^m h^r` over a prime-order cyclic group, simultaneously achieving information-theoretic perfect hiding and computational binding under the Discrete Logarithm assumption.
+- **Formalized Statements:**
+  - We formalize prime-order cyclic groups and Pedersen commitments, proving Unique Randomness (`pedersen_unique_randomness`), Information-Theoretic Perfect Hiding (`pedersen_perfect_hiding`: every commitment value is hit by exactly one randomness `r` for every message `m`), and Discrete-Log Binding Extraction (`pedersen_binding_extracts_dlog`: any opening collision `(m₁, r₁) != (m₂, r₂)` explicitly extracts `x` with `h = g^x`).
+- **Proof Architecture & Axioms:** Invertibility modulo prime `q` yields both the unique randomness `r` for any `(m, C)` (perfect hiding) and the exact discrete logarithm `x = (m₁ - m₂) * (r₂ - r₁)⁻¹ mod q` from any binding collision. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 193. Cramer–Damgård–Schoenmakers (CDS) OR-Composition of Sigma Protocols
+- **Directory:** [`theorems/193-cds-sigma-or-composition/`](theorems/193-cds-sigma-or-composition/)
+- **Historical Context:** Ronald Cramer, Ivan Damgård, and Berry Schoenmakers (CRYPTO 1994) showed how to compose any two Sigma protocols into a witness-indistinguishable Sigma protocol proving knowledge of a witness to `x₀` OR `x₁` via XOR challenge splitting `e₀ ⊕ e₁ = e`.
+- **Formalized Statements:**
+  - We formalize abstract Sigma protocols and the CDS OR-composition, proving Left and Right Completeness (`cds_or_completeness_left`, `cds_or_completeness_right`), 2-Transcript Special Soundness (`cds_or_special_soundness`), Honest-Verifier Zero-Knowledge (`cds_or_hvzk_simulator_valid`), and Perfect Witness Indistinguishability (`cds_or_witness_indistinguishability`).
+- **Proof Architecture & Axioms:** The real prover simulates the unknown branch with a random challenge `e_{1-b}` and solves the real branch for `e_b = e ⊕ e_{1-b}`; in any two accepting transcripts with `e != e'`, at least one branch has distinct challenges, allowing extraction. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 194. 1-out-of-2 Oblivious Transfer & Yao's Garbled Gate Correctness Core
+- **Directory:** [`theorems/194-oblivious-transfer-yao-garbled-gate/`](theorems/194-oblivious-transfer-yao-garbled-gate/)
+- **Historical Context:** Shimon Even, Oded Goldreich, and Abraham Lempel (1985) formalized 1-out-of-2 Oblivious Transfer (OT), and Andrew C. Yao (FOCS 1986) introduced garbled circuits for secure two-party computation.
+- **Formalized Statements:**
+  - We formalize Diffie–Hellman-style 1-out-of-2 OT over prime-order groups and OTP-encrypted Yao garbled gates, proving OT Correctness (`ot_correctness`), Perfect Receiver Privacy (`ot_receiver_perfect_privacy`), Sender Trapdoor Extraction (`ot_sender_trapdoor_extraction`), Yao Garbled Gate Correctness (`yao_garbled_gate_correct`), and Inactive-Row Perfect Secrecy (`yao_inactive_row_perfect_secrecy`).
+- **Proof Architecture & Axioms:** In OT, the receiver blinds `h` by `g^r` on the chosen branch so both `b=0` and `b=1` induce identical uniform distributions; in Yao's gate, XOR masking with independent wire labels decrypts the active row exactly while leaving the three inactive rows perfectly uniform. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 195. Büchi–Elgot–Trakhtenbrot Core (DFA Acceptance Defined in Existential MSO Logic)
+- **Directory:** [`theorems/195-buchi-elgot-trakhtenbrot-mso-regular/`](theorems/195-buchi-elgot-trakhtenbrot-mso-regular/)
+- **Historical Context:** J. Richard Büchi (1960), Calvin C. Elgot (1961), and Boris A. Trakhtenbrot (1961) independently proved that a language of finite words is regular if and only if it is definable in Monadic Second-Order (MSO) logic.
+- **Formalized Statements:**
+  - We formalize DFAs, MSO logic over finite word positions, and an explicit syntactic translation `dfaToEMSO`, proving syntactic Existential MSO membership (`dfaToEMSO_is_emso`) and exact semantic equivalence (`buchi_elgot_trakhtenbrot_dfa_to_emso`: `M.accepts w = true <-> evalMSO w fo so (dfaToEMSO M)`).
+- **Proof Architecture & Axioms:** The EMSO sentence existentially quantifies `q` monadic state-partition sets `X_0, ..., X_{q-1}` and enforces covering, disjointness, start state at `0`, transition consistency along `y = x + 1`, and acceptance at `|w|`; induction along `0..|w|` proves uniqueness of the run. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 196. Randomized Query Complexity Lower Bound for PARITY (Yao's Minimax Core)
+- **Directory:** [`theorems/196-randomized-query-parity-lower-bound/`](theorems/196-randomized-query-parity-lower-bound/)
+- **Historical Context:** Andrew C. Yao (FOCS 1977) introduced the minimax principle for randomized complexity, implying that any randomized query algorithm computing `PARITY_n` with error `< 1/2` must make at least `n` queries in the worst case.
+- **Formalized Statements:**
+  - We formalize Boolean decision trees, `PARITY_n`, and finite randomized query algorithms, proving that every deterministic decision tree of depth `< n` errs on exact half of `{0, 1}^n` (`parity_shallow_tree_half_error`: `2 * errCount = 2^n`) and Yao's Minimax Lower Bound (`yao_minimax_randomized_parity_lower_bound`: every randomized algorithm of depth `< n` has an input with error rate `>= 1/2`).
+- **Proof Architecture & Axioms:** Flipping the first unqueried coordinate `freeVar(x)` defines a fixed-point-free involution on `{0, 1}^n` that preserves the tree's output while flipping `PARITY_n`; double-counting across trees and inputs yields Yao's minimax bound. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 197. DPLL Soundness, Completeness & Equivalence to Tree-Like Resolution
+- **Directory:** [`theorems/197-dpll-soundness-completeness-resolution/`](theorems/197-dpll-soundness-completeness-resolution/)
+- **Historical Context:** Martin Davis, George Logemann, and Donald Loveland (1962) introduced the DPLL backtracking SAT procedure with unit propagation, whose unsatisfiability traces correspond directly to tree-like resolution refutations.
+- **Formalized Statements:**
+  - We formalize CNF formulas, tree-like resolution derivations, and the DPLL procedure with unit propagation and branching, proving Resolution Soundness (`resTree_sound`), DPLL Soundness (`dpll_sound`), constructive Resolution Refutation Extraction (`dpll_unsat_extracts_resolution`), and full 3-way equivalence (`dpll_complete_iff_sat`: DPLL returns `none` iff `F` is UNSAT iff `F` has a tree-like resolution refutation).
+- **Proof Architecture & Axioms:** Lifting resolution trees across variable restrictions turns each unit-propagation step into a resolution with the unit axiom and each branching step into a resolution combining the `v = true` and `v = false` refutations. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
+### 198. Clifford+T Gate Algebra over ℤ[√2, i] & Non-Cliffordness of the T Gate
+- **Directory:** [`theorems/198-clifford-t-gate-algebra-non-clifford/`](theorems/198-clifford-t-gate-algebra-non-clifford/)
+- **Historical Context:** P. Oscar Boykin, Tal Mor, Matthew Pulver, Vwani Roychowdhury, and Farrokh Vatan (FOCS 1999) established the Clifford+T universal gate set over the cyclotomic ring `ℤ[ω]` (`ω = e^{iπ/4}`), where `T` supplies the essential non-Clifford resource beyond Gottesman–Knill.
+- **Formalized Statements:**
+  - We formalize the exact cyclotomic ring `ℤ[ω]` (`ω^4 = -1`, `i = ω^2`, `√2 = ω - ω^3`) and 2×2 gate matrices, proving `zomega_fundamental_relations`, `pauli_group_algebra`, `clifford_conjugation_closure` (exact conjugation of all Paulis by `S` and scaled Hadamard `H₂`), `t_gate_relations` (`T T† = I`, `T² = S`), and `t_gate_is_not_clifford` (`T X T† != c • P` for all scalars `c ∈ ℤ[ω]` and all Paulis `P ∈ {I, X, Y, Z}`).
+- **Proof Architecture & Axioms:** Exact integer arithmetic in `ℤ[ω]` verifies all Pauli and Clifford identities by computation, while comparing the off-diagonal coordinates of `T X T†` against `c • P` yields an integer contradiction for every Pauli `P`. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 199. Quantum Error Correction: 3-Qubit Bit/Phase-Flip Codes & 9-Qubit Shor Code Core
+- **Directory:** [`theorems/199-quantum-error-correction-shor-code/`](theorems/199-quantum-error-correction-shor-code/)
+- **Historical Context:** Peter W. Shor (Phys. Rev. A 1995) discovered the first quantum error-correcting code, concatenating the 3-qubit bit-flip and 3-qubit phase-flip repetition codes into a 9-qubit code that corrects arbitrary single-qubit Pauli errors (`I, X, Y, Z`).
+- **Formalized Statements:**
+  - We formalize 3-qubit and 9-qubit quantum state spaces over exact Gaussian integers `ℤ[i]`, proving exact recovery for the 3-qubit bit-flip code (`bitflip_code_corrects_any_single_X`), the 3-qubit phase-flip code (`phaseflip_code_corrects_any_single_Z`), and Shor's 9-qubit concatenated code (`shor_code_corrects_any_single_pauli`: exact restoration of `8 • encodeShor α β`, up to global phase `i` for `Y = i X Z`, for every `E ∈ {I, X, Z, Y}` on every qubit `(b, j) ∈ Fin 3 × Fin 3`).
+- **Proof Architecture & Axioms:** Stage 1 applies intra-block bit-flip syndrome recovery across each 3-qubit block, reducing any single-qubit `X`/`Z`/`Y` error to an inter-block phase error on the 3-block logical state, which Stage 2 corrects via Hadamard-conjugated phase-flip recovery. **100% constructive**: zero `Classical.choice` (`[propext, Quot.sound]` or axiom-free).
+
+### 200. Quantum Phase Estimation (QPE) Exact Dyadic Eigenphase Recovery
+- **Directory:** [`theorems/200-quantum-phase-estimation-dyadic/`](theorems/200-quantum-phase-estimation-dyadic/)
+- **Historical Context:** Alexei Kitaev (1995) and Richard Cleve, Artur Ekert, Chiara Macchiavello, and Michele Mosca (1998) formulated Quantum Phase Estimation (QPE), using controlled-`U^{2^j}` phase kickback and the inverse Quantum Fourier Transform to recover eigenphases with exponentially high precision.
+- **Formalized Statements:**
+  - We formalize abstract integral domains equipped with a primitive `N`-th root of unity (`PrimitiveRootRing`), proving the discrete geometric sum identity (`geometric_sum_root_of_unity`), QFT unitarity/orthogonality (`qft_unitarity_orthogonality`), exact dyadic eigenphase recovery (`qpe_dyadic_exact_recovery`: amplitude `2^t` at `y = m` and `0` at every `y != m`), and a concrete verified `N = 4` instance over `ℤ[i]` (`gaussIntRoot4`).
+- **Proof Architecture & Axioms:** Telescoping `(x - 1) * ∑_{k=0}^{N-1} x^k = x^N - 1 = 0` over an integral domain forces off-diagonal QFT/QPE amplitudes to vanish whenever `ω^{m - y} != 1`, while diagonal terms sum to `N · 1`. Axioms: standard Lean 4 core (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`).
+
 ---
 
 ## Formalization Roadmap
 
-All **175/175** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
+All **200/200** theorems are formalized as self-contained, zero-dependency Lean 4 modules organized by area:
 
 ### Computability, Logic & Formal Languages
 - [x] Undecidability of the Halting Problem & Post's Theorem (`01-undecidability-of-halting`)
@@ -1619,6 +1819,9 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Löb's Theorem & Gödel's Second Incompleteness Theorem (`151-lob-godel-second-incompleteness`)
 - [x] Ackermann Function & Primitive Recursive Separation (`152-ackermann-primitive-recursive-separation`)
 - [x] Propositional Compactness & König's Lemma Core (`153-propositional-compactness-konig`)
+- [x] Context-Free Languages: Closure Properties & Chomsky Normal Form (`176-cfl-closure-chomsky-normal-form`)
+- [x] Pushdown Automata (PDA) ↔ Context-Free Grammar Equivalence Core (`177-pda-cfg-equivalence-core`)
+- [x] Horn-SAT Unit-Propagation Completeness & Minimal Model Characterization (`178-horn-sat-unit-propagation`)
 
 ### Time, Space, Hierarchies & Structural Complexity
 - [x] 2-SAT Implication Graph Characterization (`02-2sat-implication-graph`)
@@ -1659,6 +1862,11 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Karp's 3-SAT → Subset-Sum → Partition Reductions (`156-karp-subset-sum-partition`)
 - [x] Comparison Sorting Lower Bound & Adversary Bound (`157-comparison-sorting-lower-bound`)
 - [x] Fine-Grained APSP ↔ Min-Plus Product ↔ Negative Triangle Equivalence (`158-apsp-negative-triangle-equivalence`)
+- [x] Fine-Grained 3-SUM Reductions (3-SUM ↔ 3-Array 3-SUM ↔ Target-Sum) (`179-fine-grained-3sum-reductions`)
+- [x] Karp's Set Cover, Hitting Set Duality & Exact Cover Reductions (`180-karp-set-cover-hitting-set-x3c`)
+- [x] Linear Programming Weak Duality & Complementary Slackness (`181-lp-weak-duality-complementary-slackness`)
+- [x] Max-Flow Min-Cut Theorem (Ford–Fulkerson Augmenting-Path Core) (`182-max-flow-min-cut-ford-fulkerson`)
+- [x] Hall's Marriage Theorem & König's Bipartite Matching–Vertex Cover Duality (`183-hall-marriage-konig-bipartite`)
 
 ### Circuit Complexity, Non-Uniformity & Barriers
 - [x] Shannon Counting Lower Bound & Circuit Prefix Embedding (`11-shannon-counting-circuit-hierarchy`)
@@ -1691,6 +1899,10 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Minsky–Papert Perceptrons Theorem (Parity PTF Degree ≥ n) (`160-minsky-papert-perceptrons`)
 - [x] Gate-Elimination Circuit Lower Bounds (Schnorr 2n − 2) (`161-gate-elimination-circuit-lower-bound`)
 - [x] Ben-Or–Cleve Algebraic Formulas via 3×3 Iterated Matrix Products (`162-ben-or-cleve-algebraic-formulas`)
+- [x] Monotone Karchmer–Wigderson Games (Monotone Formula Depth = Monotone KW Communication) (`184-monotone-karchmer-wigderson-games`)
+- [x] Constant-Depth Threshold Circuits (TC⁰): Symmetric Functions & PARITY via Majority Gates (`185-tc0-threshold-circuits-symmetric-parity`)
+- [x] Alon's Combinatorial Nullstellensatz (Non-Vanishing Theorem on Finite Grids) (`186-alon-combinatorial-nullstellensatz`)
+- [x] Algebraic Branching Programs (ABPs) & Valiant's Formula-to-ABP Simulation (`187-algebraic-branching-programs-valiant`)
 
 ### Randomness, Derandomization, Expanders & Counting Complexity
 - [x] The Schwartz–Zippel Lemma (`05-schwartz-zippel-lemma`)
@@ -1725,6 +1937,11 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Johnson–Lindenstrauss Rademacher Moment Core & Concentration (`165-johnson-lindenstrauss-moment-core`)
 - [x] Blum–Micali PRG Length Extension via Hybrid Argument (`166-blum-micali-prg-extension`)
 - [x] k-Wise Independent Moment & Tail Bounds (Pairwise & 4-Wise) (`167-kwise-independent-tail-bounds`)
+- [x] Hoeffding-Style Integer MGF Concentration for Bounded Independent Sums (`188-hoeffding-integer-mgf-concentration`)
+- [x] Mantel's & Turán's Extremal Graph Theorems (`189-mantel-turan-extremal-graph-theorems`)
+- [x] Ramsey's Theorem & the Erdős–Szekeres Binomial Upper Bound (`190-ramsey-erdos-szekeres-bound`)
+- [x] Carter–Wegman 2-Universal Hashing & Expected Collision Bound (`191-carter-wegman-2universal-hashing`)
+- [x] Pedersen Commitment Scheme (Perfect Hiding & Discrete-Log Binding) (`192-pedersen-commitment-hiding-binding`)
 
 ### Interactive Proofs, Zero-Knowledge & PCPs
 - [x] Linearity Testing: The Blum–Luby–Rubinfeld (BLR) Test (`19-blr-linearity-testing`)
@@ -1741,6 +1958,8 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Babai's Round-Collapse Theorem (MA ⊆ AM) (`142-babai-am-round-collapse`)
 - [x] Schnorr Sigma Protocol (Completeness, Special Soundness & Perfect HVZK) (`168-schnorr-sigma-protocol-hvzk`)
 - [x] Pointcheval–Stern / Bellare–Neven Forking & Heavy-Row Splitting Lemma (`169-forking-heavy-row-splitting-lemma`)
+- [x] Cramer–Damgård–Schoenmakers (CDS) OR-Composition of Sigma Protocols (`193-cds-sigma-or-composition`)
+- [x] 1-out-of-2 Oblivious Transfer & Yao's Garbled Gate Correctness Core (`194-oblivious-transfer-yao-garbled-gate`)
 
 ### Communication, Query, Average-Case, Proof & Descriptive Complexity
 - [x] Deterministic Communication Complexity: Rectangles, Fooling Sets & $D(\mathrm{EQ}_n) \ge n$ (`06-communication-complexity-fooling-sets`)
@@ -1772,6 +1991,9 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Nullstellensatz Proof System (Soundness & Parity Degree Lower Bound) (`170-nullstellensatz-proof-system`)
 - [x] Sum-of-Squares (Positivstellensatz) Soundness & Pseudo-Expectation Duality Barrier (`171-sum-of-squares-pseudo-expectation`)
 - [x] Ehrenfeucht–Fraïssé Games, Hanf Locality & Graph Connectivity ∉ FO (`172-hanf-locality-connectivity-not-fo`)
+- [x] Büchi–Elgot–Trakhtenbrot Core (DFA Acceptance Defined in Existential MSO Logic) (`195-buchi-elgot-trakhtenbrot-mso-regular`)
+- [x] Randomized Query Complexity Lower Bound for PARITY (Yao's Minimax Core) (`196-randomized-query-parity-lower-bound`)
+- [x] DPLL Soundness, Completeness & Equivalence to Tree-Like Resolution (`197-dpll-soundness-completeness-resolution`)
 
 ### Quantum Complexity
 - [x] Ambainis's Quantum Adversary Bound (`65-ambainis-quantum-adversary`)
@@ -1787,6 +2009,9 @@ All **175/175** theorems are formalized as self-contained, zero-dependency Lean 
 - [x] Superdense Coding & Bell-Basis Orthonormality (`173-superdense-coding-bell-basis`)
 - [x] Shor's Order-Finding-to-Factoring Reduction & QFT Interference Core (`174-shor-order-finding-factoring-core`)
 - [x] Gottesman–Knill Theorem (Clifford Simulation in Symplectic GF(2)^{2n}) (`175-gottesman-knill-clifford-simulation`)
+- [x] Clifford+T Gate Algebra over ℤ[√2, i] & Non-Cliffordness of the T Gate (`198-clifford-t-gate-algebra-non-clifford`)
+- [x] Quantum Error Correction: 3-Qubit Bit/Phase-Flip Codes & 9-Qubit Shor Code Core (`199-quantum-error-correction-shor-code`)
+- [x] Quantum Phase Estimation (QPE) Exact Dyadic Eigenphase Recovery (`200-quantum-phase-estimation-dyadic`)
 
 ---
 
